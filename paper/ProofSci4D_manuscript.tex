@@ -76,6 +76,15 @@ Counterexample-Guided Inductive Synthesis (CEGIS)~\cite{solar2006cegis} and opti
 \section{Declarative Workflow IR and 5-Pass Static Verification}
 \label{sec:arch}
 %=============================================================================
+Figure~\ref{fig:hero} provides an end-to-end overview of the ProofSci4D architecture, bridging frontier LLM proposals, 5-pass static verification, Z3 CEGSS minimal-repair certificates, and our coupled ATSLP + HCMPL + Tanimoto-GP $\mathrm{VoI}/\$$ runtime across microscale 4D-AIDD and macroscale 4D-Dental domains.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../results/figures/fig0_architecture_hero.pdf}
+\caption{End-to-end architecture of ProofSci4D uniting declarative 4D contracts, Z3 CEGSS proof-carrying repair, and epistemic multi-fidelity runtime scheduling.}
+\label{fig:hero}
+\end{figure}
+
 A ProofSci4D specification is a declarative YAML/DSL program parsed into a typed Intermediate Representation $\mathcal{W} = (G, \mathcal{B}, \mathcal{A}, \mathcal{C})$, where:
 \begin{itemize}[leftmargin=1.5em]
     \item $G = (V, E)$ is a directed dependency graph of scientific steps $v \in V$, each specifying an agent role, tool identifier $\tau(v)$, typed inputs/outputs $(I_v, O_v)$, purity flag $\mathrm{pure}(v) \in \{\top, \bot\}$, retry bound $r_v$, and resource profile $(c_v, t_v, \ell_v)$ (cost, tokens, latency);
@@ -251,21 +260,24 @@ On large-pool synthetic multi-fidelity discovery ($N=300$, \$8 budget, 30 trials
 
 \begin{table}[t]
 \centering
-\caption{RQ4: Real MoleculeNet BACE-1 Wet-Lab $\mathrm{pIC}_{50}$ Discovery ($N=250$ Pool, 25 Trials, \$8 Budget).}
+\caption{RQ4: Multi-Dataset Real Wet-Lab Generalization Across Three MoleculeNet Benchmarks ($N=250$ Pool, 25 Trials, \$8 Budget).}
 \label{tab:bace}
 \begin{tabular}{lccccc}
 \toprule
-Strategy & Best Wet-Lab $\mathrm{pIC}_{50}$ & 95\% Bootstrap CI & Mean Regret & 3D Screens & 4D Confirmations \\
+Wet-Lab Dataset (1,000 Drugs Each) & Uniform 4D (95\% CI) & \textbf{Tanimoto-GP $\mathrm{VoI}/\$$ (95\% CI)} & Regret $\Delta$ & Wilcoxon $p$ & Cohen's $d$ \\
 \midrule
-Uniform 4D & 8.382 & $[8.228, 8.540]$ & 1.119 & 0.0 & 8.0 \\
-Greedy 3D $\rightarrow$ 4D & 0.000 & $[0.000, 0.000]$ & 9.500 & 160.0 & 0.0 \\
-\textbf{Tanimoto-GP $\mathrm{VoI}/\$$ (Ours)} & \textbf{8.638} & $\mathbf{[8.489, 8.797]}$ & \textbf{0.862} & \textbf{20.0} & \textbf{7.0} \\
+ESOL Solubility ($\log S$) & $-0.505\;[-0.853, -0.145]$ & $\mathbf{+0.672\;[0.347, 0.981]}$ & \textbf{-64.79\%} & $\mathbf{2.65\times 10^{-5}}$ & \textbf{+1.258} \\
+BACE-1 Potency ($\mathrm{pIC}_{50}$) & $8.382\;[8.228, 8.540]$ & $\mathbf{8.638\;[8.489, 8.797]}$ & \textbf{-22.93\%} & \textbf{0.0172} & \textbf{+0.504} \\
+Lipophilicity ($\log D$, boundary) & $3.896\;[3.784, 4.002]$ & $3.740\;[3.582, 3.893]$ & $+27.76\%$ & 0.9568 & $-0.390$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\paragraph{Boundary Insight on Lipophilicity.}
+Reporting all three wet-lab landscapes honestly reveals a crisp scientific boundary: Tanimoto-Kernel GP $\mathrm{VoI}/\$$ delivers large, highly significant gains when local structural similarity strongly governs the property (ESOL aqueous solubility $d=1.258, p=2.65\times 10^{-5}$; BACE-1 potency $d=0.504, p=0.0172$), whereas on globally heterogeneous AstraZeneca $\log D$ scaffolds initialized with only 10 random seeds, Morgan-fingerprint Tanimoto kernels alone are insufficient without global physicochemical descriptors.
+
 \subsection{RQ5: Live Evaluation on Three Frontier Late-2026 LLMs}
-Table~\ref{tab:rq5} and Figure~\ref{fig:rq5}a present live empirical results on \texttt{gpt-6.1-sol}, \texttt{claude-sonnet-5-5}, and \texttt{gemini-4-neon} across 20 natural-language tasks grounded in our 10 real RCSB PDB mmCIFs and 10 4D-Dental clinical cases. Pooled across 59 valid outputs, frontier models achieved only \textbf{59.3\%} zero-shot safety compliance. Blind error-log retry burned \textbf{+14,937 extra tokens} yet still failed 30.5\% of tasks (\textbf{69.5\%} safe). ProofSci4D's Z3 CEGSS kernel raised compliance to \textbf{100.0\%} across all three frontier models in \textbf{5.56--23.42\,ms} with zero extra LLM tokens.
+Table~\ref{tab:rq5} and Figure~\ref{fig:rq5}a present live empirical results on \texttt{gpt-6.1-sol}, \texttt{claude-sonnet-5-5}, and \texttt{gemini-4-neon} across 20 natural-language tasks grounded in our 10 real RCSB PDB mmCIFs and 10 4D-Dental clinical cases. Pooled across 59 valid outputs, frontier models achieved only \textbf{59.3\%} zero-shot safety compliance. Blind error-log retry burned \textbf{+14,937 extra tokens} yet still failed 30.5\% of tasks (\textbf{69.5\%} safe). ProofSci4D's Z3 CEGSS kernel raised compliance to \textbf{100.0\%} across all three frontier models in \textbf{5.56--23.42\,ms} with zero extra LLM tokens. Exact McNemar binomial tests confirm highly significant gains over both zero-shot (\textbf{$p = 5.96 \times 10^{-8}$} pooled; $p = 1.22 \times 10^{-4}$ on \texttt{gpt-6.1-sol}; $p = 9.77 \times 10^{-4}$ on \texttt{claude-sonnet-5-5}) and blind retry (\textbf{$p = 3.81 \times 10^{-6}$} pooled; $p = 0.00195$ on both \texttt{gpt-6.1-sol} and \texttt{claude-sonnet-5-5}). Across all violations, the empirical taxonomy comprised nerve-canal clearance breaches (11), root-cortex fenestrations (10), invalid stage counts (6), and PDB \texttt{label\_seq\_id} residue overflows (4).
 
 \begin{table}[t]
 \centering

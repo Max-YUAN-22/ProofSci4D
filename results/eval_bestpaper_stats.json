@@ -1,0 +1,87 @@
+{
+  "three_dataset_wetlab_generalization": {
+    "BACE-1 (pIC50)": {
+      "n_loaded": 1000,
+      "uniform_4d_mean": 8.382,
+      "uniform_4d_ci95": [
+        8.2282,
+        8.5401
+      ],
+      "epistemic_gp_mean": 8.638,
+      "epistemic_gp_ci95": [
+        8.4893,
+        8.7972
+      ],
+      "regret_reduction_pct": 22.93,
+      "wilcoxon_p_vs_uniform": 0.017245435881983708,
+      "cohens_d_vs_uniform": 0.504
+    },
+    "Lipophilicity (logD)": {
+      "n_loaded": 1000,
+      "uniform_4d_mean": 3.896,
+      "uniform_4d_ci95": [
+        3.7836,
+        4.002
+      ],
+      "epistemic_gp_mean": 3.74,
+      "epistemic_gp_ci95": [
+        3.5824,
+        3.8932
+      ],
+      "regret_reduction_pct": -27.76,
+      "wilcoxon_p_vs_uniform": 0.9567939781839092,
+      "cohens_d_vs_uniform": -0.39
+    },
+    "ESOL Solubility (logS)": {
+      "n_loaded": 1000,
+      "uniform_4d_mean": -0.505,
+      "uniform_4d_ci95": [
+        -0.8525,
+        -0.1447
+      ],
+      "epistemic_gp_mean": 0.672,
+      "epistemic_gp_ci95": [
+        0.3468,
+        0.9808
+      ],
+      "regret_reduction_pct": 64.79,
+      "wilcoxon_p_vs_uniform": 2.6501617032726907e-05,
+      "cohens_d_vs_uniform": 1.258
+    }
+  },
+  "rq5_statistical_rigor": {
+    "violation_taxonomy": {
+      "root_cortex_fenestration": 10,
+      "target_label_seq_id_bounds": 4,
+      "nerve_canal_safety_violation": 11,
+      "stage_count_bounds": 6
+    },
+    "mcnemar_exact_tests": {
+      "claude-sonnet-5-5": {
+        "discordant_zs_to_proofsci": 10,
+        "mcnemar_p_vs_zs": 0.0009765625,
+        "discordant_retry_to_proofsci": 9,
+        "mcnemar_p_vs_retry": 0.001953125
+      },
+      "gemini-4-neon": {
+        "discordant_zs_to_proofsci": 1,
+        "mcnemar_p_vs_zs": 0.5,
+        "discordant_retry_to_proofsci": 0,
+        "mcnemar_p_vs_retry": 1.0
+      },
+      "gpt-6.1-sol": {
+        "discordant_zs_to_proofsci": 13,
+        "mcnemar_p_vs_zs": 0.0001220703125,
+        "discordant_retry_to_proofsci": 9,
+        "mcnemar_p_vs_retry": 0.001953125
+      },
+      "pooled": {
+        "valid_n": 59,
+        "discordant_zs_to_proofsci": 24,
+        "mcnemar_p_vs_zs": 5.960464477539063e-08,
+        "discordant_retry_to_proofsci": 18,
+        "mcnemar_p_vs_retry": 3.814697265625e-06
+      }
+    }
+  }
+}
