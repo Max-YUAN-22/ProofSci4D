@@ -1,0 +1,73 @@
+{
+  "cache_capacity": {
+    "8": {
+      "hit_rate": 0.4583,
+      "total_cost_usd": 4.6886
+    },
+    "16": {
+      "hit_rate": 0.7917,
+      "total_cost_usd": 2.3995
+    },
+    "32": {
+      "hit_rate": 0.7917,
+      "total_cost_usd": 2.0755
+    },
+    "64": {
+      "hit_rate": 0.7917,
+      "total_cost_usd": 2.0755
+    },
+    "256": {
+      "hit_rate": 0.7917,
+      "total_cost_usd": 2.0755
+    }
+  },
+  "dag_width_scaling": {
+    "8": {
+      "fifo_ms": 132.09,
+      "atslp_ms": 103.24,
+      "reduction_pct": 21.85
+    },
+    "16": {
+      "fifo_ms": 146.93,
+      "atslp_ms": 116.54,
+      "reduction_pct": 20.68
+    },
+    "24": {
+      "fifo_ms": 158.06,
+      "atslp_ms": 128.81,
+      "reduction_pct": 18.51
+    },
+    "32": {
+      "fifo_ms": 174.6,
+      "atslp_ms": 144.07,
+      "reduction_pct": 17.48
+    }
+  },
+  "bace_budget_curve": {
+    "4": {
+      "uniform_4d": 8.036,
+      "greedy_3d_then_4d": 0.0,
+      "epistemic_tanimoto_gp": 8.416
+    },
+    "6": {
+      "uniform_4d": 8.234,
+      "greedy_3d_then_4d": 0.0,
+      "epistemic_tanimoto_gp": 8.547
+    },
+    "8": {
+      "uniform_4d": 8.518,
+      "greedy_3d_then_4d": 0.0,
+      "epistemic_tanimoto_gp": 8.627
+    },
+    "12": {
+      "uniform_4d": 8.61,
+      "greedy_3d_then_4d": 0.0,
+      "epistemic_tanimoto_gp": 8.63
+    },
+    "16": {
+      "uniform_4d": 8.772,
+      "greedy_3d_then_4d": 8.243,
+      "epistemic_tanimoto_gp": 8.808
+    }
+  }
+}
