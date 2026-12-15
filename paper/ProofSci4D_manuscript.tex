@@ -80,8 +80,8 @@ Figure~\ref{fig:hero} provides an end-to-end overview of the ProofSci4D architec
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.98\textwidth]{../results/figures/fig0_architecture_hero.pdf}
-\caption{End-to-end architecture of ProofSci4D uniting declarative 4D contracts, Z3 CEGSS proof-carrying repair, and epistemic multi-fidelity runtime scheduling.}
+\includegraphics[width=0.99\textwidth]{../results/figures/fig1_nature_architecture_master.pdf}
+\caption{End-to-end architecture of ProofSci4D uniting frontier LLM workflow proposals, 5-pass static verification, Z3 CEGSS proof-carrying repair, and epistemic multi-fidelity runtime scheduling across 4D-AIDD and 4D-Dental domains.}
 \label{fig:hero}
 \end{figure}
 
@@ -231,32 +231,18 @@ ProofSci4D (NoATSLP) & 24 & 6 & 0 & 86.18 & 2.0755 & 22,744 & 20 & 79.17\% \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.98\textwidth]{../results/figures/fig1_campaign_comparison.pdf}
-\caption{RQ2 campaign cost, executed real scientific tool invocations, and silent fault leaks across baselines and ablations.}
+\includegraphics[width=0.99\textwidth]{../results/figures/fig3_nature_wetlab_and_systems.pdf}
+\caption{\textbf{Multi-dataset wet-lab generalization and systems scalability.} (\textbf{A--C}) 3-dataset MoleculeNet wet-lab evaluation ($N=250$ pool, 25 trials, \$8 budget; mean $\pm$ 95\% bootstrap CI, one-sided Wilcoxon tests) across ESOL aqueous solubility, BACE-1 potency, and Lipophilicity boundary behavior. (\textbf{D}) Real BACE-1 discovery curve across \$4--\$16 compute budgets. (\textbf{E}) ATSLP critical-path makespan scaling on wide heterogeneous DAGs (8--32 branches). (\textbf{F}) 30-round real RDKit + Trimesh campaign cost and silent fault leaks.}
 \label{fig:campaign}
 \end{figure}
 
 \subsection{RQ3: Wide Heterogeneous DAG Scheduling (ATSLP vs.\ FIFO)}
-On wide heterogeneous DAGs (12 fast branches + 3 deep 4-stage critical chains, 5 trials; Figure~\ref{fig:wide}), ATSLP reduced mean makespan by \textbf{20.91\%} at 2 workers ($205.89 \rightarrow 162.84\,\mathrm{ms}$) and \textbf{14.19\%} at 4 workers ($106.96 \rightarrow 91.78\,\mathrm{ms}$).
+On wide heterogeneous DAGs (12 fast branches + 3 deep 4-stage critical chains, 5 trials), ATSLP reduced mean makespan by \textbf{20.91\%} at 2 workers ($205.89 \rightarrow 162.84\,\mathrm{ms}$) and \textbf{14.19\%} at 4 workers ($106.96 \rightarrow 91.78\,\mathrm{ms}$), scaling cleanly from 8 to 32 concurrent branches (Figure~\ref{fig:campaign}E).
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.56\textwidth]{../results/figures/fig2_atslp_wide_dag.pdf}
-\caption{RQ3: ATSLP critical-path scheduling vs.\ FIFO makespan under worker contention.}
-\label{fig:wide}
-\end{figure}
+\subsection{RQ4: Real RCSB PDB Z3 Repair, UNSAT Boundaries, and 3-Dataset Wet-Lab Generalization}
+Across 100 faulty proposals grounded in the 10 real RCSB PDB mmCIF structures (Figure~\ref{fig:rq5}A), Z3 CEGSS achieved \textbf{100.0\%} minimal repair in \textbf{3.95\,ms} mean latency (P95 $8.22\,\mathrm{ms}$); on 50 faulty 4D-Dental clinical proposals, Z3 achieved \textbf{100.0\%} repair in \textbf{29.70\,ms} (P95 $39.60\,\mathrm{ms}$). Crucially, on 40 intentionally infeasible UNSAT boundary tests (20 AIDD with insufficient \$0.20 budget + 20 Dental with impossible stage limits), ProofSci4D achieved \textbf{100.0\%} UNSAT detection with zero hallucinated repairs.
 
-\subsection{RQ4: Real RCSB PDB Z3 Repair, UNSAT Boundaries, and Real MoleculeNet BACE-1 Discovery}
-Across 100 faulty proposals grounded in the 10 real RCSB PDB mmCIF structures, Z3 CEGSS achieved \textbf{100.0\%} minimal repair in \textbf{3.95\,ms} mean latency (P95 $8.22\,\mathrm{ms}$); on 50 faulty 4D-Dental clinical proposals, Z3 achieved \textbf{100.0\%} repair in \textbf{29.70\,ms} (P95 $39.60\,\mathrm{ms}$, Figure~\ref{fig:2027}a). Crucially, on 40 intentionally infeasible UNSAT boundary tests (20 AIDD with insufficient \$0.20 budget + 20 Dental with impossible stage limits), ProofSci4D achieved \textbf{100.0\%} UNSAT detection with zero hallucinated repairs.
-
-On large-pool synthetic multi-fidelity discovery ($N=300$, \$8 budget, 30 trials; Figure~\ref{fig:2027}b), Epistemic $\mathrm{VoI}/\$$ achieved \textbf{0.9495} best quality (\textbf{0.0037 regret}, $-99.1\%$ vs.\ Uniform 4D). More importantly, on \textbf{1,000 real MoleculeNet BACE-1 human drugs} (Table~\ref{tab:bace}, Figure~\ref{fig:rq5}b), we discovered that naive QED-based screening fails to outperform random 4D ($p=0.814$) due to BACE-1's peptidomimetic SAR; upgrading to our online \textbf{Tanimoto-Kernel GP $\mathrm{VoI}/\$$} allocator yielded mean best confirmed wet-lab $\mathrm{pIC}_{50}=\mathbf{8.638}$ (95\% bootstrap CI $[8.489, 8.797]$), significantly outperforming both Uniform 4D ($8.382$, Wilcoxon $p=0.01725$) and Greedy 3D$\rightarrow$4D ($0.000$, $p=2.98\times 10^{-8}$).
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.94\textwidth]{../results/figures/fig3_2027_4d_proof_and_voi.pdf}
-\caption{(a) Z3 CEGSS 4D proof and minimal repair latency; (b) Large-pool ($N=300$, \$8 budget) 4D discovery quality.}
-\label{fig:2027}
-\end{figure}
+On large-pool synthetic multi-fidelity discovery ($N=300$, \$8 budget, 30 trials), Epistemic $\mathrm{VoI}/\$$ achieved \textbf{0.9495} best quality (\textbf{0.0037 regret}, $-99.1\%$ vs.\ Uniform 4D). More importantly, across \textbf{3,000 real wet-lab drug molecules from three MoleculeNet benchmarks} (Table~\ref{tab:bace}, Figure~\ref{fig:campaign}A--D), we discovered that naive QED-based screening fails to outperform random 4D on BACE-1 ($p=0.814$) due to peptidomimetic SAR; upgrading to our online \textbf{Tanimoto-Kernel GP $\mathrm{VoI}/\$$} allocator yielded significant gains on both \textbf{ESOL solubility} ($+0.672$ vs.\ $-0.505$, Wilcoxon $p=2.65\times 10^{-5}$, Cohen's $d=+1.258$) and \textbf{BACE-1 potency} ($8.638$ vs.\ $8.382$, $p=0.0172$, $d=+0.504$).
 
 \begin{table}[t]
 \centering
@@ -277,7 +263,7 @@ Lipophilicity ($\log D$, boundary) & $3.896\;[3.784, 4.002]$ & $3.740\;[3.582, 3
 Reporting all three wet-lab landscapes honestly reveals a crisp scientific boundary: Tanimoto-Kernel GP $\mathrm{VoI}/\$$ delivers large, highly significant gains when local structural similarity strongly governs the property (ESOL aqueous solubility $d=1.258, p=2.65\times 10^{-5}$; BACE-1 potency $d=0.504, p=0.0172$), whereas on globally heterogeneous AstraZeneca $\log D$ scaffolds initialized with only 10 random seeds, Morgan-fingerprint Tanimoto kernels alone are insufficient without global physicochemical descriptors.
 
 \subsection{RQ5: Live Evaluation on Three Frontier Late-2026 LLMs}
-Table~\ref{tab:rq5} and Figure~\ref{fig:rq5}a present live empirical results on \texttt{gpt-6.1-sol}, \texttt{claude-sonnet-5-5}, and \texttt{gemini-4-neon} across 20 natural-language tasks grounded in our 10 real RCSB PDB mmCIFs and 10 4D-Dental clinical cases. Pooled across 59 valid outputs, frontier models achieved only \textbf{59.3\%} zero-shot safety compliance. Blind error-log retry burned \textbf{+14,937 extra tokens} yet still failed 30.5\% of tasks (\textbf{69.5\%} safe). ProofSci4D's Z3 CEGSS kernel raised compliance to \textbf{100.0\%} across all three frontier models in \textbf{5.56--23.42\,ms} with zero extra LLM tokens. Exact McNemar binomial tests confirm highly significant gains over both zero-shot (\textbf{$p = 5.96 \times 10^{-8}$} pooled; $p = 1.22 \times 10^{-4}$ on \texttt{gpt-6.1-sol}; $p = 9.77 \times 10^{-4}$ on \texttt{claude-sonnet-5-5}) and blind retry (\textbf{$p = 3.81 \times 10^{-6}$} pooled; $p = 0.00195$ on both \texttt{gpt-6.1-sol} and \texttt{claude-sonnet-5-5}). Across all violations, the empirical taxonomy comprised nerve-canal clearance breaches (11), root-cortex fenestrations (10), invalid stage counts (6), and PDB \texttt{label\_seq\_id} residue overflows (4).
+Figure~\ref{fig:rq5}B--D and Table~\ref{tab:rq5} present live empirical results on \texttt{gpt-6.1-sol}, \texttt{claude-sonnet-5-5}, and \texttt{gemini-4-neon} across 20 natural-language tasks grounded in our 10 real RCSB PDB mmCIFs and 10 4D-Dental clinical cases. Pooled across 59 valid outputs, frontier models achieved only \textbf{59.3\%} zero-shot safety compliance. Blind error-log retry burned \textbf{+14,937 extra tokens} yet still failed 30.5\% of tasks (\textbf{69.5\%} safe). ProofSci4D's Z3 CEGSS kernel raised compliance to \textbf{100.0\%} across all three frontier models in \textbf{5.56--23.42\,ms} with zero extra LLM tokens. Exact McNemar binomial tests confirm highly significant gains over both zero-shot (\textbf{$p = 5.96 \times 10^{-8}$} pooled; $p = 1.22 \times 10^{-4}$ on \texttt{gpt-6.1-sol}; $p = 9.77 \times 10^{-4}$ on \texttt{claude-sonnet-5-5}) and blind retry (\textbf{$p = 3.81 \times 10^{-6}$} pooled; $p = 0.00195$ on both \texttt{gpt-6.1-sol} and \texttt{claude-sonnet-5-5}). Across all violations, the empirical taxonomy comprised nerve-canal clearance breaches (11), root-cortex fenestrations (10), invalid stage counts (6), and PDB \texttt{label\_seq\_id} residue overflows (4).
 
 \begin{table}[t]
 \centering
@@ -298,20 +284,13 @@ Frontier Model & Valid & Zero-Shot Safe & Blind-Retry Safe & Extra Retry Tokens 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.98\textwidth]{../results/figures/fig4_real_llm_rq5_and_bace.pdf}
-\caption{(a) RQ5 live frontier LLM safety compliance; (b) Real MoleculeNet BACE-1 wet-lab $\mathrm{pIC}_{50}$ discovery (95\% CI, Wilcoxon $p=0.017$).}
+\includegraphics[width=0.99\textwidth]{../results/figures/fig2_nature_llm_audit_atlas.pdf}
+\caption{\textbf{Real RCSB PDB atlas and live three-frontier-LLM audit.} (\textbf{A}) Parsed mmCIF \texttt{label\_seq\_id} residue spans and 3D $\mathrm{C}\alpha$ extent across 10 real RCSB PDB targets (100\% Z3 repaired in 3.95\,ms mean). (\textbf{B}) Taxonomy of 31 observed frontier-LLM violations. (\textbf{C}) Per-task audit matrix across 60 proposals from \texttt{gpt-6.1-sol}, \texttt{claude-sonnet-5-5}, and \texttt{gemini-4-neon}. (\textbf{D}) Pooled safety compliance trajectory with exact McNemar significance tests.}
 \label{fig:rq5}
 \end{figure}
 
 \subsection{Sensitivity, Scalability, and Verbatim Real Case Studies}
-Figure~\ref{fig:sens} confirms robustness across three axes: (a) HCMPL hit rate saturates at $79.17\%$ once L1/L2 capacity reaches 32 entries; (b) ATSLP maintains a $17.5\%$--$21.9\%$ makespan reduction as DAG width scales from 8 to 32 concurrent branches; and (c) Tanimoto-GP $\mathrm{VoI}/\$$ dominates Uniform 4D and Greedy 3D$\rightarrow$4D at every compute budget from \$4 to \$16 on real BACE-1 molecules.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.98\textwidth]{../results/figures/fig5_sensitivity_and_scalability.pdf}
-\caption{Sensitivity and scalability ablations: (a) HCMPL cache capacity; (b) Wide-DAG scaling (8--32 branches); (c) Real MoleculeNet BACE-1 budget curve (\$4--\$16).}
-\label{fig:sens}
-\end{figure}
+Beyond the budget curve and wide-DAG scaling shown in Figure~\ref{fig:campaign}D--E, HCMPL cache hit rate saturates cleanly at $79.17\%$ once L1/L2 capacity reaches 32 entries (reducing 30-round cost from \$4.69 at capacity 8 to \$2.08 at capacity $\ge 32$).
 
 \paragraph{Verbatim Case Study 1 (4D-AIDD PD-L1 \texttt{5O45}, \texttt{claude-sonnet-5-5}).}
 The frontier model proposed \texttt{\{binder\_len: 85, target\_start: 1, target\_end: 144, num\_designs: 4, md\_ns: 20\}}. Parsed directly from RCSB PDB \texttt{5O45.cif}, chain A ends at \texttt{label\_seq\_id = 129}, making \texttt{target\_end = 144} invalid. Blind retry burned 432 extra tokens, whereas Z3 CEGSS synthesized the exact minimal witness \texttt{target\_end = 129} in \textbf{15.34\,ms} with zero extra tokens, preserving all other parameters.
