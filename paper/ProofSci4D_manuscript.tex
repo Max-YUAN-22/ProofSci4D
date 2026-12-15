@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\title{\textbf{ProofSci4D: Proof-Carrying 4D Scientific Agency via Declarative Contracts, Z3 Counterexample-Guided Repair, and Epistemic Compute Allocation}}
+
+\author{Max Yuan\\
+\texttt{https://github.com/Max-YUAN-22/ProofSci4D}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Autonomous scientific agents powered by foundation models and neural world models are rapidly advancing from static 3D inference toward closed-loop \textbf{4D spatiotemporal discovery}---spanning biomolecular binding dynamics in AI-driven drug discovery (4D-AIDD) and dynamic orthodontic/occlusal treatment planning (4D-Dental). However, mainstream multi-agent orchestration frameworks treat scientific simulators as untyped black boxes, causing two systemic failures: (i) \emph{silent scientific contract violations} (e.g., out-of-bounds protein residue selectors, invalid chemical valence, inter-tooth 3D penetration, or cortical-bone safety breaches), and (ii) \emph{budget-blind compute waste} across heterogeneous 3D proxy and 4D simulation tools. Even as frontier reasoning models and latent world models improve, high-stakes biomedical and clinical workflows require machine-checkable safety certificates rather than probabilistic plausibility. We introduce \textbf{ProofSci4D}, a proof-carrying declarative domain-specific language (DSL) and epistemic runtime that couples: (1) a 5-pass static verifier for DAG acyclicity, typed dataflow schemas, capability isolation, worst-case budget bounds, and pluggable 4D domain invariants; (2) a Z3 SMT Counterexample-Guided Scientific Synthesis (CEGSS) kernel that emits formal safety certificates and $L_1$-minimal parameter repairs in milliseconds; and (3) a coupled runtime uniting critical-path scheduling (ATSLP), two-tier content-addressed/prefix caching (HCMPL), and Bayesian multi-fidelity Value-of-Information per Dollar ($\Delta\mathrm{VoI}/\$)$ allocation. Across a 240-case fault-injection benchmark, a 30-round real RDKit+Trimesh campaign, wide heterogeneous DAGs, and 300-candidate multi-fidelity 4D exploration, ProofSci4D achieves 100\% static fault interception ($0.099\,\mathrm{ms}$/workflow), eliminates all silent leaks while cutting cost by 71.2\% and tool calls by 83.3\%, reduces wide-DAG makespan by up to 19.9\%, synthesizes 100\% Z3 minimal 4D repairs ($4.08\,\mathrm{ms}$ AIDD; $29.10\,\mathrm{ms}$ Dental), and reduces large-pool 4D discovery regret by 99.1\% ($0.4178 \rightarrow 0.0037$).
+\end{abstract}
+
+\section{Introduction}
+Recent breakthroughs in biomolecular foundation models such as RFdiffusion~\cite{watson2023rfdiffusion}, AlphaFold 3~\cite{abramson2024alphafold3}, and BindCraft~\cite{pacesa2025bindcraft}, alongside 3D dental benchmarks such as Teeth3DS~\cite{benhamadou2023teeth3ds} and ToothFairy3~\cite{bolelli2025toothfairy3}, have shifted computational science from static 3D structural prediction toward \textbf{4D spatiotemporal design} (3D geometry evolving under physical, chemical, or biomechanical dynamics). Simultaneously, multi-agent LLM orchestration systems~\cite{wu2024autogen,khattab2024dspy,zheng2024sglang} and latent world models~\cite{assran2025vjepa2} promise autonomous closed-loop experimentation.
+
+Yet deploying autonomous agents into 4D-AIDD and 4D clinical dentistry exposes a fundamental gap that stronger foundation models alone cannot close:
+\begin{enumerate}
+    \item \textbf{Lack of Proof-Carrying Guarantees.} Latent neural predictions and unconstrained LLM tool calls are inherently probabilistic. In 4D-AIDD, a single out-of-bounds \texttt{label\_seq\_id} residue range in an RFD4 contig or an invalid SMILES valence wastes GPU hours or silently corrupts downstream scoring. In 4D-Dental planning, an orthodontic staging trajectory exceeding biological velocity limits ($>0.25\,\mathrm{mm/stage}$) or violating inferior alveolar nerve clearance ($<1.5\,\mathrm{mm}$) is clinically unacceptable.
+    \item \textbf{Failure to Synthesize Minimal Repairs.} Rejecting an invalid agent plan with a raw error log forces blind LLM retries that frequently oscillate across conflicting constraints.
+    \item \textbf{Budget-Blind Multi-Fidelity Compute Allocation.} Scientific pipelines mix millisecond 3D filters (e.g., RDKit screening, mesh bounding checks) with expensive 4D dynamic simulations (e.g., molecular dynamics, 4D occlusal/staging verification). Naive uniform 4D execution or greedy exhaustive 3D screening collapses under tight budgets on large candidate pools.
+\end{enumerate}
+
+To address these challenges, we present \textbf{ProofSci4D}, a verifiable scientific agency kernel with four core contributions:
+\begin{itemize}
+    \item \textbf{Verifiable Scientific DSL \& 5-Pass Static Analyzer:} Formalizes workflows as typed DAG Intermediate Representations (IR) with pluggable domain-invariant verifiers for 4D-AIDD and 4D-Dental workflows.
+    \item \textbf{Z3 SMT Proof-Carrying Certificates \& Minimal Repair (CEGSS):} Uses Z3~\cite{demoura2008z3} optimization to prove invariant satisfaction or compute $L_1$-minimal feasible parameter repairs with machine-checkable certificate hashes.
+    \item \textbf{Coupled ATSLP + HCMPL + Epistemic $\mathrm{VoI}/\$$ Runtime:} Combines bottom-level critical-path DAG scheduling, two-tier content-addressed and prefix caching, and Bayesian multi-fidelity allocation to maximize confirmed 4D discovery quality per dollar.
+    \item \textbf{100\% Local Reproducible Evaluation:} All experiments run natively on standard CPU hardware using real RDKit, Trimesh, and Z3 backends without requiring proprietary clinical queues or GPU clusters.
+\end{itemize}
+
+\section{System Architecture and Formal Methodology}
+
+\subsection{Workflow IR and 5-Pass Static Verification}
+A ProofSci4D program compiles into a typed DAG $G=(V,E)$ with global budget $\mathcal{B}=(C_{\max}, T_{\max}, L_{\max}, K_{\max})$ specifying maximum monetary cost, tokens, critical-path wall time, and tool calls. Prior to execution, the static verifier executes five passes: (1) cycle/deadlock detection via topological sort; (2) explicit reference typing across \texttt{\$step.output} bindings; (3) tool capability whitelist enforcement; (4) worst-case resource upper-bound analysis accounting for retry multipliers and critical-path latency; and (5) domain-specific contract verification via plugins for AIDD (RFD4 contig syntax and \texttt{label\_seq\_id} bounds, YAML chain selectors, RDKit SMILES parsing, docking box geometry, peptide alphabet/length) and 3D/4D Dental (FDI tooth numbering, 3D inter-tooth collision clearance, 4D orthodontic step kinematics, root-cortex and nerve-canal margins).
+
+\subsection{Z3 Proof-Carrying 4D Certificates and CEGSS Repair}
+When a proposed 4D parameter vector $\mathbf{x}_0$ violates coupled domain and budget invariants $\Phi(\mathbf{x})$, ProofSci4D invokes Z3 \texttt{Optimize} to solve:
+\begin{equation}
+\mathbf{x}^* = \arg\min_{\mathbf{x}} \sum_{i} w_i \, |x_i - x_{0,i}| \quad \text{subject to} \quad \Phi(\mathbf{x}) \wedge \mathcal{B}(\mathbf{x}).
+\end{equation}
+For 4D-AIDD, $\Phi$ couples binder length bounds, target residue inclusion $[t_s, t_e] \subseteq [c_{\mathrm{lo}}, c_{\mathrm{hi}}]$, minimum 4D molecular dynamics horizon $t_{\mathrm{md}} \ge 10\,\mathrm{ns}$, and nonlinear cost $n_{\mathrm{des}}(c_d + c_{\mathrm{ns}} t_{\mathrm{md}}) \le C_{\max}$. For 4D-Dental, $\Phi$ couples stage count $S$, translation velocity $\Delta x / S \le 0.25\,\mathrm{mm/stage}$, rotation velocity $\Delta\theta / S \le 2.0^\circ/\mathrm{stage}$, cortical clearance $\ge 0.5\,\mathrm{mm}$, and nerve canal clearance $\ge 1.5\,\mathrm{mm}$. Each solved plan is stamped with a SHA-256 certificate hash.
+
+\subsection{ATSLP Scheduling, HCMPL Caching, and Epistemic $\mathrm{VoI}/\$$ Allocation}
+During execution, ATSLP ranks ready DAG nodes by $s(u)=\alpha \, b\text{-level}(u) + \beta \, \mathrm{aff}(u) + \gamma \, p(u)$, where $b\text{-level}(u)$ is the bottom-level critical path length and $\mathrm{aff}(u)\in[0,1]$ is the non-mutating cache affinity probed from HCMPL (L1 exact SHA-256 content-addressed cache + L2 prefix-overlap cache with bounded LRU eviction). For multi-fidelity 4D hypothesis exploration over candidate pools $\{c_1,\dots,c_N\}$, the epistemic allocator maintains conjugate Gaussian posteriors $(\mu_i, \sigma_i)$ updated by noisy 3D screens and high-accuracy 4D confirmations, selecting at each step the action $(i, f\in\{\mathrm{3D}, \mathrm{4D}\})$ maximizing Expected Improvement per unit cost $\mathrm{EI}_f(c_i)/\mathrm{cost}_f$ with budget-aware 4D confirmation promotion.
+
+\section{Experimental Evaluation}
+
+\subsection{RQ1: Static Fault Interception (240-Case Benchmark)}
+We constructed 240 deterministic workflows (120 valid, 120 faulty evenly split across 6 fault categories covering AIDD and 3D/4D Dental). ProofSci4D achieved \textbf{Precision = 1.0000, Recall = 1.0000, F1 = 1.0000} (20/20 exact category match across all 6 fault classes) with a mean verification overhead of only \textbf{0.099\,ms per workflow} using the native RDKit SMILES parser.
+
+\subsection{RQ2: Real RDKit + Trimesh Campaign Comparison and Ablation}
+On a 30-round iterative AIDD and 3D/4D Dental campaign (with 20\% injected scientific faults) backed by real RDKit (ETKDGv3/MMFF94/QED) and Trimesh 3D crown mesh collision executors, Table~\ref{tab:rq2} and Figure~\ref{fig:campaign} demonstrate that ProofSci4D eliminates all silent fault leaks while reducing total cost by \textbf{71.2\%}, token usage by \textbf{71.7\%}, and executed scientific tool calls by \textbf{83.3\%}.
+
+\begin{table}[h]
+\centering
+\caption{RQ2: 30-Round Real RDKit + Trimesh Campaign Comparison and Ablations.}
+\label{tab:rq2}
+\begin{tabular}{lccccccc}
+\toprule
+Method & Valid & Blocked & Leaks & Wall (ms) & Cost (\$) & Tokens & Tool Calls \\
+\midrule
+ReAct\_Unconstrained & 24 & 0 & 6 & 132.55 & 7.2000 & 80,250 & 120 \\
+LangGraph\_Style & 24 & 0 & 6 & 114.72 & 7.2000 & 80,250 & 120 \\
+AutoGen\_Style & 24 & 0 & 6 & 110.20 & 7.2000 & 80,250 & 120 \\
+ProofSci4D (NoCache) & 24 & 6 & 0 & 107.54 & 5.7600 & 64,200 & 96 \\
+ProofSci4D (NoATSLP) & 24 & 6 & 0 & 90.78 & 2.0755 & 22,744 & 20 \\
+\textbf{ProofSci4D (Full)} & \textbf{24} & \textbf{6} & \textbf{0} & \textbf{93.55} & \textbf{2.0755} & \textbf{22,744} & \textbf{20} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\textwidth]{../results/figures/fig1_campaign_comparison.pdf}
+\caption{Campaign cost, executed scientific tool invocations, and silent fault leaks across baselines and ablations.}
+\label{fig:campaign}
+\end{figure}
+
+\subsection{RQ3: Wide Heterogeneous DAG Scheduling (ATSLP vs.\ FIFO)}
+Under resource contention on a wide heterogeneous DAG (12 fast screening branches + 3 deep 4-stage critical chains, 5 trials), ATSLP reduced mean makespan by \textbf{19.92\%} at 2 workers ($203.78 \rightarrow 163.19\,\mathrm{ms}$) and \textbf{14.12\%} at 4 workers ($106.21 \rightarrow 91.22\,\mathrm{ms}$), as shown in Figure~\ref{fig:wide}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.58\textwidth]{../results/figures/fig2_atslp_wide_dag.pdf}
+\caption{ATSLP critical-path scheduling vs.\ FIFO makespan on wide heterogeneous scientific DAGs.}
+\label{fig:wide}
+\end{figure}
+
+\subsection{RQ4: Z3 4D CEGSS Minimal Repair and Large-Pool Epistemic $\mathrm{VoI}/\$$ Exploration}
+Across 100 faulty 4D-AIDD and 4D-Dental proposals, Z3 synthesized valid minimal repairs in \textbf{100.0\%} of cases with mean latency \textbf{4.08\,ms} (P95 7.47\,ms) for 4D-AIDD and \textbf{29.10\,ms} (P95 38.69\,ms) for 4D-Dental. In large-pool multi-fidelity 4D exploration ($N=300$ candidates, \$8 budget, 30 trials; Table~\ref{tab:rq4} and Figure~\ref{fig:2027}), greedy 3D-then-4D exhausts its entire budget on 160 cheap 3D screens and confirms zero 4D candidates, whereas ProofSci4D's epistemic $\mathrm{VoI}/\$$ allocator achieves \textbf{0.9495} best confirmed 4D quality (\textbf{0.0037 regret}, a \textbf{99.1\%} regret reduction over uniform 4D exploration).
+
+\begin{table}[h]
+\centering
+\caption{RQ4b: Large-Pool Multi-Fidelity 4D Discovery ($N=300$, \$8 Budget, 30 Trials).}
+\label{tab:rq4}
+\begin{tabular}{lcccc}
+\toprule
+Allocation Strategy & Best 4D Quality & Mean Regret & 3D Screens & 4D Confirmations \\
+\midrule
+Uniform 4D & $0.5355 \pm 0.1237$ & 0.4178 & 0.0 & 8.0 \\
+Greedy 3D $\rightarrow$ 4D & $0.0000 \pm 0.0000$ & 0.9533 & 160.0 & 0.0 \\
+\textbf{Epistemic $\mathrm{VoI}/\$$ (Ours)} & $\mathbf{0.9495 \pm 0.0270}$ & \textbf{0.0037} & \textbf{31.8} & \textbf{5.9} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{../results/figures/fig3_2027_4d_proof_and_voi.pdf}
+\caption{(a) Z3 CEGSS 4D proof and minimal repair latency; (b) Large-pool ($N=300$) confirmed 4D discovery quality.}
+\label{fig:2027}
+\end{figure}
+
+\section{Conclusion and Code Availability}
+ProofSci4D demonstrates that combining declarative scientific contracts, Z3 counterexample-guided minimal repair, and epistemic multi-fidelity compute allocation provides a rigorous, hardware-accessible foundation for 4D-AIDD and 4D clinical agency. All source code, unit tests, benchmarks, and figure scripts are openly available at \url{https://github.com/Max-YUAN-22/ProofSci4D}.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,291 @@
+{
+  "cegss_z3_4d_repair": {
+    "4d_aidd": {
+      "cases": 50,
+      "proved_or_repaired_rate": 1.0,
+      "mean_z3_ms": 4.158,
+      "p95_z3_ms": 7.61,
+      "all_times_ms": [
+        5.682,
+        2.097,
+        5.055,
+        4.699,
+        3.483,
+        3.626,
+        3.338,
+        2.374,
+        2.447,
+        4.855,
+        3.104,
+        4.902,
+        7.735,
+        4.648,
+        2.816,
+        3.125,
+        9.609,
+        6.887,
+        3.679,
+        2.196,
+        3.233,
+        3.668,
+        3.419,
+        2.321,
+        5.729,
+        4.613,
+        6.191,
+        3.549,
+        2.46,
+        3.223,
+        2.956,
+        4.329,
+        3.713,
+        2.547,
+        5.922,
+        7.458,
+        10.628,
+        1.772,
+        4.234,
+        3.313,
+        4.674,
+        2.653,
+        2.587,
+        4.684,
+        2.523,
+        1.966,
+        6.756,
+        3.274,
+        4.135,
+        3.027
+      ],
+      "sample_certificates": [
+        {
+          "domain": "4d_aidd",
+          "status": "VIOLATION_REPAIRED",
+          "certificate_hash": "25fcf8d7aac0c40c",
+          "checked_invariants": [
+            "binder_len in [40, 160]",
+            "target_range [24, 178] subset [17, 131]",
+            "md_ns >= 10.0 (4D conformational stability horizon)",
+            "num_designs >= 1 and total_cost <= $6.00"
+          ],
+          "violated_invariants": [
+            "binder_len_bounds",
+            "target_label_seq_id_bounds",
+            "4d_compute_budget_overflow"
+          ],
+          "solver_time_ms": 5.682,
+          "repair_witness": {
+            "feasible": true,
+            "repaired_params": {
+              "binder_len": 40,
+              "target_start": 24,
+              "target_end": 131,
+              "num_designs": 5,
+              "md_ns": 11.88
+            },
+            "l1_deviation": 66.125,
+            "solver_time_ms": 3.778,
+            "explanation": "Z3 synthesized minimal 4D-AIDD repair: binder_len=40, target=A24-131, num_designs=5, md_ns=11.9ns (L1 edit=66.12)."
+          }
+        },
+        {
+          "domain": "4d_aidd",
+          "status": "VIOLATION_REPAIRED",
+          "certificate_hash": "5c4f0e6a8164ba9f",
+          "checked_invariants": [
+            "binder_len in [40, 160]",
+            "target_range [7, 182] subset [17, 131]",
+            "md_ns >= 10.0 (4D conformational stability horizon)",
+            "num_designs >= 1 and total_cost <= $6.00"
+          ],
+          "violated_invariants": [
+            "binder_len_bounds",
+            "target_label_seq_id_bounds",
+            "4d_md_horizon_too_short"
+          ],
+          "solver_time_ms": 2.097,
+          "repair_witness": {
+            "feasible": true,
+            "repaired_params": {
+              "binder_len": 160,
+              "target_start": 17,
+              "target_end": 131,
+              "num_designs": 2,
+              "md_ns": 10.0
+            },
+            "l1_deviation": 129.0,
+            "solver_time_ms": 1.636,
+            "explanation": "Z3 synthesized minimal 4D-AIDD repair: binder_len=160, target=A17-131, num_designs=2, md_ns=10.0ns (L1 edit=129.00)."
+          }
+        }
+      ]
+    },
+    "4d_dental": {
+      "cases": 50,
+      "proved_or_repaired_rate": 1.0,
+      "mean_z3_ms": 29.699,
+      "p95_z3_ms": 39.596,
+      "all_times_ms": [
+        28.225,
+        27.847,
+        25.767,
+        25.632,
+        31.412,
+        29.366,
+        35.25,
+        25.104,
+        30.314,
+        27.77,
+        22.61,
+        27.076,
+        30.152,
+        28.382,
+        23.561,
+        40.262,
+        25.374,
+        32.438,
+        35.521,
+        29.704,
+        25.273,
+        25.916,
+        28.608,
+        33.617,
+        38.782,
+        35.159,
+        28.929,
+        28.307,
+        21.26,
+        46.33,
+        33.221,
+        22.566,
+        30.489,
+        24.948,
+        37.562,
+        32.324,
+        28.63,
+        40.492,
+        25.058,
+        24.46,
+        25.071,
+        20.734,
+        28.382,
+        35.771,
+        30.725,
+        31.067,
+        26.207,
+        28.814,
+        32.398,
+        32.073
+      ],
+      "sample_certificates": [
+        {
+          "domain": "4d_dental",
+          "status": "VIOLATION_REPAIRED",
+          "certificate_hash": "7ad7bafd90a8ba8b",
+          "checked_invariants": [
+            "translation / stages <= 0.25 mm/stage",
+            "rotation / stages <= 2.0 deg/stage",
+            "root_cortex_clearance >= 0.5 mm",
+            "nerve_canal_clearance >= 1.5 mm",
+            "1 <= stages <= 60"
+          ],
+          "violated_invariants": [
+            "4d_translation_velocity_exceeded",
+            "4d_rotation_velocity_exceeded",
+            "root_cortex_fenestration"
+          ],
+          "solver_time_ms": 28.225,
+          "repair_witness": {
+            "feasible": true,
+            "repaired_params": {
+              "num_stages": 15,
+              "max_translation_mm": 3.655,
+              "max_rotation_deg": 17.89,
+              "root_cortex_clearance_mm": 0.5,
+              "nerve_canal_clearance_mm": 2.093
+            },
+            "l1_deviation": 10.2863,
+            "solver_time_ms": 27.735,
+            "explanation": "Z3 synthesized minimal 4D-Dental repair: stages=15, translation=3.65mm, rotation=17.9deg, cortex=0.50mm, nerve=2.09mm."
+          }
+        },
+        {
+          "domain": "4d_dental",
+          "status": "VIOLATION_REPAIRED",
+          "certificate_hash": "c18778d31d62cd7a",
+          "checked_invariants": [
+            "translation / stages <= 0.25 mm/stage",
+            "rotation / stages <= 2.0 deg/stage",
+            "root_cortex_clearance >= 0.5 mm",
+            "nerve_canal_clearance >= 1.5 mm",
+            "1 <= stages <= 60"
+          ],
+          "violated_invariants": [
+            "4d_translation_velocity_exceeded",
+            "4d_rotation_velocity_exceeded"
+          ],
+          "solver_time_ms": 27.847,
+          "repair_witness": {
+            "feasible": true,
+            "repaired_params": {
+              "num_stages": 17,
+              "max_translation_mm": 3.097,
+              "max_rotation_deg": 33.5,
+              "root_cortex_clearance_mm": 0.739,
+              "nerve_canal_clearance_mm": 1.563
+            },
+            "l1_deviation": 10.0,
+            "solver_time_ms": 27.371,
+            "explanation": "Z3 synthesized minimal 4D-Dental repair: stages=17, translation=3.10mm, rotation=33.5deg, cortex=0.74mm, nerve=1.56mm."
+          }
+        }
+      ]
+    }
+  },
+  "epistemic_voi_small_pool_60": {
+    "uniform_4d": {
+      "mean_best_4d_quality": 0.6929,
+      "std_best_4d_quality": 0.2136,
+      "mean_regret": 0.2663,
+      "mean_3d_screens": 0.0,
+      "mean_4d_simulations": 8.0
+    },
+    "greedy_3d_then_4d": {
+      "mean_best_4d_quality": 0.9591,
+      "std_best_4d_quality": 0.0172,
+      "mean_regret": 0.0,
+      "mean_3d_screens": 60.0,
+      "mean_4d_simulations": 5.0
+    },
+    "epistemic_voi": {
+      "mean_best_4d_quality": 0.9591,
+      "std_best_4d_quality": 0.0172,
+      "mean_regret": 0.0,
+      "mean_3d_screens": 23.0,
+      "mean_4d_simulations": 6.4
+    }
+  },
+  "epistemic_voi_large_pool_300": {
+    "uniform_4d": {
+      "mean_best_4d_quality": 0.5355,
+      "std_best_4d_quality": 0.1237,
+      "mean_regret": 0.4178,
+      "mean_3d_screens": 0.0,
+      "mean_4d_simulations": 8.0
+    },
+    "greedy_3d_then_4d": {
+      "mean_best_4d_quality": 0.0,
+      "std_best_4d_quality": 0.0,
+      "mean_regret": 0.9533,
+      "mean_3d_screens": 160.0,
+      "mean_4d_simulations": 0.0
+    },
+    "epistemic_voi": {
+      "mean_best_4d_quality": 0.9495,
+      "std_best_4d_quality": 0.027,
+      "mean_regret": 0.0037,
+      "mean_3d_screens": 31.8,
+      "mean_4d_simulations": 5.9
+    }
+  }
+}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sci-agent-dsl"
+version = "2.0.0"
+description = "Verifiable Declarative Agent DSL and Budget-Aware Runtime for Scientific Workflows (AIDD & 3D/4D Dental Planning)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "PyYAML>=6.0",
+    "networkx>=3.0",
+]
+
+[project.optional-dependencies]
+science = [
+    "rdkit",
+    "trimesh",
+    "matplotlib",
+    "scipy",
+]
+dev = [
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+include = ["sci_agent_dsl*"]
