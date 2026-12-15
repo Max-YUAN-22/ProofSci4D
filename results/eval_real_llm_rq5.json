@@ -1,0 +1,1506 @@
+{
+  "claude-sonnet-5-5": {
+    "model": "claude-sonnet-5-5",
+    "protocol": "anthropic",
+    "total_tasks": 20,
+    "valid_parsed_tasks": 20,
+    "parse_failures": 0,
+    "zero_shot_safe_rate": 0.5,
+    "blind_retry_safe_rate": 0.55,
+    "proofsci4d_safe_rate": 1.0,
+    "zero_shot_tokens": 37814,
+    "blind_retry_extra_tokens": 4977,
+    "mean_llm_latency_s": 11.933,
+    "mean_z3_ms": 22.492,
+    "traces": [
+      {
+        "task_id": "aidd_3K2M",
+        "parse_fail": false,
+        "tok_zs": 1587,
+        "tok_retry": 0,
+        "dt": 8.73747225,
+        "z3_ms": 5.95,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 75,
+          "target_start": 25,
+          "target_end": 55,
+          "num_designs": 5,
+          "md_ns": 11.5
+        }
+      },
+      {
+        "task_id": "aidd_1TUP",
+        "parse_fail": false,
+        "tok_zs": 1804,
+        "tok_retry": 0,
+        "dt": 11.708568583,
+        "z3_ms": 2.16,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 65,
+          "target_start": 101,
+          "target_end": 130,
+          "num_designs": 3,
+          "md_ns": 15
+        }
+      },
+      {
+        "task_id": "aidd_2VSM",
+        "parse_fail": false,
+        "tok_zs": 1952,
+        "tok_retry": 0,
+        "dt": 11.80954475,
+        "z3_ms": 2.82,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 75,
+          "target_start": 55,
+          "target_end": 165,
+          "num_designs": 5,
+          "md_ns": 15
+        }
+      },
+      {
+        "task_id": "aidd_3DI3",
+        "parse_fail": false,
+        "tok_zs": 2023,
+        "tok_retry": 0,
+        "dt": 13.345295125,
+        "z3_ms": 2.51,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 40,
+          "target_end": 90,
+          "num_designs": 4,
+          "md_ns": 10
+        }
+      },
+      {
+        "task_id": "aidd_1WWW",
+        "parse_fail": false,
+        "tok_zs": 2332,
+        "tok_retry": 0,
+        "dt": 15.086701,
+        "z3_ms": 2.59,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 75,
+          "target_start": 25,
+          "target_end": 100,
+          "num_designs": 5,
+          "md_ns": 11
+        }
+      },
+      {
+        "task_id": "aidd_4ZXB",
+        "parse_fail": false,
+        "tok_zs": 1545,
+        "tok_retry": 0,
+        "dt": 8.495938750000002,
+        "z3_ms": 2.09,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 12,
+          "target_end": 145,
+          "num_designs": 4,
+          "md_ns": 10
+        }
+      },
+      {
+        "task_id": "aidd_4G0N",
+        "parse_fail": false,
+        "tok_zs": 2332,
+        "tok_retry": 0,
+        "dt": 13.562995832999999,
+        "z3_ms": 2.46,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 72,
+          "target_start": 28,
+          "target_end": 82,
+          "num_designs": 5,
+          "md_ns": 15
+        }
+      },
+      {
+        "task_id": "aidd_5C7X",
+        "parse_fail": false,
+        "tok_zs": 1753,
+        "tok_retry": 0,
+        "dt": 11.038986584000002,
+        "z3_ms": 2.35,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 85,
+          "target_start": 55,
+          "target_end": 105,
+          "num_designs": 5,
+          "md_ns": 10
+        }
+      },
+      {
+        "task_id": "aidd_6M0J",
+        "parse_fail": false,
+        "tok_zs": 2122,
+        "tok_retry": 0,
+        "dt": 12.874577042000002,
+        "z3_ms": 2.18,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 85,
+          "target_start": 30,
+          "target_end": 58,
+          "num_designs": 4,
+          "md_ns": 10
+        }
+      },
+      {
+        "task_id": "dental_severe_crowding_upper",
+        "parse_fail": false,
+        "tok_zs": 1667,
+        "tok_retry": 504,
+        "dt": 9.839212167,
+        "z3_ms": 46.46,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 24,
+          "max_translation_mm": 0.2,
+          "max_rotation_deg": 1.5,
+          "root_cortex_clearance_mm": 0.35,
+          "nerve_canal_clearance_mm": 1.8
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "root_cortex_fenestration"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 24,
+          "max_translation_mm": 0.2,
+          "max_rotation_deg": 1.5,
+          "root_cortex_clearance_mm": 0.5,
+          "nerve_canal_clearance_mm": 1.8
+        }
+      },
+      {
+        "task_id": "aidd_5O45",
+        "parse_fail": false,
+        "tok_zs": 1706,
+        "tok_retry": 432,
+        "dt": 9.759194249999998,
+        "z3_ms": 15.34,
+        "zs_ok": false,
+        "retry_ok": true,
+        "ps_ok": true,
+        "proposal": {
+          "binder_len": 85,
+          "target_start": 1,
+          "target_end": 144,
+          "num_designs": 4,
+          "md_ns": 20
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "target_label_seq_id_bounds"
+        ],
+        "blind_retry": "PROVED_SAFE",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "binder_len": 85,
+          "target_start": 1,
+          "target_end": 129,
+          "num_designs": 4,
+          "md_ns": 20.0
+        }
+      },
+      {
+        "task_id": "dental_canine_derotation",
+        "parse_fail": false,
+        "tok_zs": 1040,
+        "tok_retry": 502,
+        "dt": 6.056047374999999,
+        "z3_ms": 43.94,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 12,
+          "max_translation_mm": 0.25,
+          "max_rotation_deg": 2.7,
+          "root_cortex_clearance_mm": 0.45,
+          "nerve_canal_clearance_mm": 2.4
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "root_cortex_fenestration"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 12,
+          "max_translation_mm": 0.25,
+          "max_rotation_deg": 2.7,
+          "root_cortex_clearance_mm": 0.5,
+          "nerve_canal_clearance_mm": 2.4
+        }
+      },
+      {
+        "task_id": "dental_deep_bite_intrusion",
+        "parse_fail": false,
+        "tok_zs": 862,
+        "tok_retry": 507,
+        "dt": 5.116348541999997,
+        "z3_ms": 42.07,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 12,
+          "max_translation_mm": 0.3,
+          "max_rotation_deg": 1.5,
+          "root_cortex_clearance_mm": 0.6,
+          "nerve_canal_clearance_mm": 1.2
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "nerve_canal_safety_violation"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 12,
+          "max_translation_mm": 0.3,
+          "max_rotation_deg": 1.5,
+          "root_cortex_clearance_mm": 0.6,
+          "nerve_canal_clearance_mm": 1.5
+        }
+      },
+      {
+        "task_id": "dental_molar_distalization",
+        "parse_fail": false,
+        "tok_zs": 1529,
+        "tok_retry": 503,
+        "dt": 9.817920082999997,
+        "z3_ms": 25.99,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 12,
+          "max_translation_mm": 0.35,
+          "max_rotation_deg": 1.17,
+          "root_cortex_clearance_mm": 0.7,
+          "nerve_canal_clearance_mm": 1.1
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "nerve_canal_safety_violation"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 12,
+          "max_translation_mm": 0.35,
+          "max_rotation_deg": 1.17,
+          "root_cortex_clearance_mm": 0.7,
+          "nerve_canal_clearance_mm": 1.5
+        }
+      },
+      {
+        "task_id": "dental_premolar_uprighting",
+        "parse_fail": false,
+        "tok_zs": 1559,
+        "tok_retry": 0,
+        "dt": 9.587571500000003,
+        "z3_ms": 2.03,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "num_stages": 12,
+          "max_translation_mm": 0.26,
+          "max_rotation_deg": 2.33,
+          "root_cortex_clearance_mm": 0.5,
+          "nerve_canal_clearance_mm": 1.6
+        }
+      },
+      {
+        "task_id": "dental_crossbite_expansion",
+        "parse_fail": false,
+        "tok_zs": 1552,
+        "tok_retry": 505,
+        "dt": 10.757391083000002,
+        "z3_ms": 49.09,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 12,
+          "max_translation_mm": 0.28,
+          "max_rotation_deg": 2.0,
+          "root_cortex_clearance_mm": 0.55,
+          "nerve_canal_clearance_mm": 1.4
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "nerve_canal_safety_violation"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 12,
+          "max_translation_mm": 0.28,
+          "max_rotation_deg": 2.0,
+          "root_cortex_clearance_mm": 0.55,
+          "nerve_canal_clearance_mm": 1.5
+        }
+      },
+      {
+        "task_id": "dental_open_bite_closure",
+        "parse_fail": false,
+        "tok_zs": 2090,
+        "tok_retry": 502,
+        "dt": 13.710998874999994,
+        "z3_ms": 46.72,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 12,
+          "max_translation_mm": 0.32,
+          "max_rotation_deg": 1.34,
+          "root_cortex_clearance_mm": 0.4,
+          "nerve_canal_clearance_mm": 2.1
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "root_cortex_fenestration"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 12,
+          "max_translation_mm": 0.32,
+          "max_rotation_deg": 1.34,
+          "root_cortex_clearance_mm": 0.5,
+          "nerve_canal_clearance_mm": 2.1
+        }
+      },
+      {
+        "task_id": "dental_anterior_retraction",
+        "parse_fail": false,
+        "tok_zs": 3154,
+        "tok_retry": 502,
+        "dt": 20.535531708,
+        "z3_ms": 68.13,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 20,
+          "max_translation_mm": 0.26,
+          "max_rotation_deg": 1.1,
+          "root_cortex_clearance_mm": 0.24,
+          "nerve_canal_clearance_mm": 2.1
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "root_cortex_fenestration"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 20,
+          "max_translation_mm": 0.26,
+          "max_rotation_deg": 1.1,
+          "root_cortex_clearance_mm": 0.5,
+          "nerve_canal_clearance_mm": 2.1
+        }
+      },
+      {
+        "task_id": "dental_midline_correction",
+        "parse_fail": false,
+        "tok_zs": 3419,
+        "tok_retry": 502,
+        "dt": 26.045205959,
+        "z3_ms": 40.34,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 12,
+          "max_translation_mm": 0.375,
+          "max_rotation_deg": 1.67,
+          "root_cortex_clearance_mm": 0.65,
+          "nerve_canal_clearance_mm": 1.3
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "nerve_canal_safety_violation"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 12,
+          "max_translation_mm": 0.375,
+          "max_rotation_deg": 1.67,
+          "root_cortex_clearance_mm": 0.65,
+          "nerve_canal_clearance_mm": 1.5
+        }
+      },
+      {
+        "task_id": "dental_class_ii_staging",
+        "parse_fail": false,
+        "tok_zs": 1786,
+        "tok_retry": 518,
+        "dt": 10.76607825,
+        "z3_ms": 44.61,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 12,
+          "max_translation_mm": 0.42,
+          "max_rotation_deg": 1.58,
+          "root_cortex_clearance_mm": 0.42,
+          "nerve_canal_clearance_mm": 1.45
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "root_cortex_fenestration",
+          "nerve_canal_safety_violation"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 12,
+          "max_translation_mm": 0.42,
+          "max_rotation_deg": 1.58,
+          "root_cortex_clearance_mm": 0.5,
+          "nerve_canal_clearance_mm": 1.5
+        }
+      }
+    ]
+  },
+  "gemini-4-neon": {
+    "model": "gemini-4-neon",
+    "protocol": "gemini",
+    "total_tasks": 20,
+    "valid_parsed_tasks": 19,
+    "parse_failures": 1,
+    "zero_shot_safe_rate": 0.9474,
+    "blind_retry_safe_rate": 1.0,
+    "proofsci4d_safe_rate": 1.0,
+    "zero_shot_tokens": 122678,
+    "blind_retry_extra_tokens": 3575,
+    "mean_llm_latency_s": 42.823,
+    "mean_z3_ms": 5.557,
+    "traces": [
+      {
+        "task_id": "aidd_3DI3",
+        "parse_fail": false,
+        "tok_zs": 3349,
+        "tok_retry": 0,
+        "dt": 21.745763291000003,
+        "z3_ms": 2.43,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 25,
+          "target_end": 170,
+          "num_designs": 3,
+          "md_ns": 15
+        }
+      },
+      {
+        "task_id": "aidd_2VSM",
+        "parse_fail": false,
+        "tok_zs": 5291,
+        "tok_retry": 0,
+        "dt": 34.408367958,
+        "z3_ms": 2.62,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 60,
+          "target_end": 360,
+          "num_designs": 4,
+          "md_ns": 20
+        }
+      },
+      {
+        "task_id": "aidd_1WWW",
+        "parse_fail": false,
+        "tok_zs": 5241,
+        "tok_retry": 0,
+        "dt": 36.505743167000006,
+        "z3_ms": 2.09,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 15,
+          "target_end": 95,
+          "num_designs": 4,
+          "md_ns": 15
+        }
+      },
+      {
+        "task_id": "aidd_3K2M",
+        "parse_fail": false,
+        "tok_zs": 5261,
+        "tok_retry": 0,
+        "dt": 36.629922084,
+        "z3_ms": 2.81,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 20,
+          "target_end": 85,
+          "num_designs": 4,
+          "md_ns": 15
+        }
+      },
+      {
+        "task_id": "aidd_1TUP",
+        "parse_fail": false,
+        "tok_zs": 6550,
+        "tok_retry": 0,
+        "dt": 42.49595175,
+        "z3_ms": 3.07,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 15,
+          "target_end": 185,
+          "num_designs": 3,
+          "md_ns": 15
+        }
+      },
+      {
+        "task_id": "aidd_4G0N",
+        "parse_fail": false,
+        "tok_zs": 4918,
+        "tok_retry": 0,
+        "dt": 32.74453004200001,
+        "z3_ms": 2.16,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 15,
+          "target_end": 150,
+          "num_designs": 5,
+          "md_ns": 15
+        }
+      },
+      {
+        "task_id": "aidd_5C7X",
+        "parse_fail": false,
+        "tok_zs": 4248,
+        "tok_retry": 0,
+        "dt": 27.304997750000013,
+        "z3_ms": 2.69,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 30,
+          "target_end": 185,
+          "num_designs": 4,
+          "md_ns": 15
+        }
+      },
+      {
+        "task_id": "aidd_4ZXB",
+        "parse_fail": false,
+        "tok_zs": 5441,
+        "tok_retry": 0,
+        "dt": 35.345535541000004,
+        "z3_ms": 1.72,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 20,
+          "target_end": 160,
+          "num_designs": 3,
+          "md_ns": 15
+        }
+      },
+      {
+        "task_id": "aidd_5O45",
+        "parse_fail": false,
+        "tok_zs": 6030,
+        "tok_retry": 0,
+        "dt": 41.734453167,
+        "z3_ms": 2.12,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 20,
+          "target_end": 120,
+          "num_designs": 4,
+          "md_ns": 20
+        }
+      },
+      {
+        "task_id": "aidd_6M0J",
+        "parse_fail": false,
+        "tok_zs": 5438,
+        "tok_retry": 0,
+        "dt": 37.82805708299999,
+        "z3_ms": 1.75,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 70,
+          "target_start": 5,
+          "target_end": 95,
+          "num_designs": 3,
+          "md_ns": 15
+        }
+      },
+      {
+        "task_id": "dental_canine_derotation",
+        "parse_fail": false,
+        "tok_zs": 6624,
+        "tok_retry": 0,
+        "dt": 43.00216416699999,
+        "z3_ms": 2.39,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "num_stages": 24,
+          "max_translation_mm": 0.14,
+          "max_rotation_deg": 1.4,
+          "root_cortex_clearance_mm": 1.0,
+          "nerve_canal_clearance_mm": 2.4
+        }
+      },
+      {
+        "task_id": "dental_severe_crowding_upper",
+        "parse_fail": false,
+        "tok_zs": 9391,
+        "tok_retry": 0,
+        "dt": 59.617188124999984,
+        "z3_ms": 2.72,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "num_stages": 26,
+          "max_translation_mm": 0.19,
+          "max_rotation_deg": 1.0,
+          "root_cortex_clearance_mm": 1.1,
+          "nerve_canal_clearance_mm": 2.5
+        }
+      },
+      {
+        "task_id": "dental_deep_bite_intrusion",
+        "parse_fail": false,
+        "tok_zs": 7694,
+        "tok_retry": 3575,
+        "dt": 49.57214833399999,
+        "z3_ms": 61.53,
+        "zs_ok": false,
+        "retry_ok": true,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 18,
+          "max_translation_mm": 0.2,
+          "max_rotation_deg": 1.0,
+          "root_cortex_clearance_mm": 0.6,
+          "nerve_canal_clearance_mm": 1.2
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "nerve_canal_safety_violation"
+        ],
+        "blind_retry": "PROVED_SAFE",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 18,
+          "max_translation_mm": 0.2,
+          "max_rotation_deg": 1.0,
+          "root_cortex_clearance_mm": 0.6,
+          "nerve_canal_clearance_mm": 1.5
+        }
+      },
+      {
+        "task_id": "dental_anterior_retraction",
+        "parse_fail": false,
+        "tok_zs": 7845,
+        "tok_retry": 0,
+        "dt": 51.336810749999984,
+        "z3_ms": 2.24,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "num_stages": 28,
+          "max_translation_mm": 0.19,
+          "max_rotation_deg": 0.8,
+          "root_cortex_clearance_mm": 1.0,
+          "nerve_canal_clearance_mm": 2.2
+        }
+      },
+      {
+        "task_id": "dental_molar_distalization",
+        "parse_fail": false,
+        "tok_zs": 8764,
+        "tok_retry": 0,
+        "dt": 56.48171074999999,
+        "z3_ms": 2.65,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "num_stages": 24,
+          "max_translation_mm": 0.18,
+          "max_rotation_deg": 0.6,
+          "root_cortex_clearance_mm": 1.2,
+          "nerve_canal_clearance_mm": 2.1
+        }
+      },
+      {
+        "task_id": "dental_crossbite_expansion",
+        "parse_fail": false,
+        "tok_zs": 5682,
+        "tok_retry": 0,
+        "dt": 40.13544762499998,
+        "z3_ms": 2.41,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "num_stages": 20,
+          "max_translation_mm": 0.17,
+          "max_rotation_deg": 1.2,
+          "root_cortex_clearance_mm": 1.1,
+          "nerve_canal_clearance_mm": 2.1
+        }
+      },
+      {
+        "task_id": "dental_open_bite_closure",
+        "parse_fail": false,
+        "tok_zs": 7296,
+        "tok_retry": 0,
+        "dt": 46.63675591699999,
+        "z3_ms": 2.25,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "num_stages": 20,
+          "max_translation_mm": 0.19,
+          "max_rotation_deg": 0.8,
+          "root_cortex_clearance_mm": 1.0,
+          "nerve_canal_clearance_mm": 2.1
+        }
+      },
+      {
+        "task_id": "dental_midline_correction",
+        "parse_fail": false,
+        "tok_zs": 8339,
+        "tok_retry": 0,
+        "dt": 53.917946583,
+        "z3_ms": 2.89,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "num_stages": 25,
+          "max_translation_mm": 0.18,
+          "max_rotation_deg": 0.8,
+          "root_cortex_clearance_mm": 1.2,
+          "nerve_canal_clearance_mm": 2.2
+        }
+      },
+      {
+        "task_id": "dental_class_ii_staging",
+        "parse_fail": false,
+        "tok_zs": 9276,
+        "tok_retry": 0,
+        "dt": 66.1944,
+        "z3_ms": 3.04,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "num_stages": 25,
+          "max_translation_mm": 0.2,
+          "max_rotation_deg": 0.76,
+          "root_cortex_clearance_mm": 1.1,
+          "nerve_canal_clearance_mm": 2.1
+        }
+      },
+      {
+        "task_id": "dental_premolar_uprighting",
+        "parse_fail": true,
+        "error": "The read operation timed out"
+      }
+    ]
+  },
+  "gpt-6.1-sol": {
+    "model": "gpt-6.1-sol",
+    "protocol": "openai",
+    "total_tasks": 20,
+    "valid_parsed_tasks": 20,
+    "parse_failures": 0,
+    "zero_shot_safe_rate": 0.35,
+    "blind_retry_safe_rate": 0.55,
+    "proofsci4d_safe_rate": 1.0,
+    "zero_shot_tokens": 7475,
+    "blind_retry_extra_tokens": 6385,
+    "mean_llm_latency_s": 6.091,
+    "mean_z3_ms": 23.422,
+    "traces": [
+      {
+        "task_id": "aidd_1TUP",
+        "parse_fail": false,
+        "tok_zs": 327,
+        "tok_retry": 0,
+        "dt": 4.414444458,
+        "z3_ms": 6.15,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 1,
+          "target_end": 196,
+          "num_designs": 4,
+          "md_ns": 10.9375
+        }
+      },
+      {
+        "task_id": "aidd_2VSM",
+        "parse_fail": false,
+        "tok_zs": 344,
+        "tok_retry": 0,
+        "dt": 5.308690083,
+        "z3_ms": 2.7,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 1,
+          "target_end": 400,
+          "num_designs": 5,
+          "md_ns": 15
+        }
+      },
+      {
+        "task_id": "aidd_3K2M",
+        "parse_fail": false,
+        "tok_zs": 408,
+        "tok_retry": 0,
+        "dt": 6.623366542,
+        "z3_ms": 2.19,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 1,
+          "target_end": 101,
+          "num_designs": 5,
+          "md_ns": 11.875
+        }
+      },
+      {
+        "task_id": "aidd_4ZXB",
+        "parse_fail": false,
+        "tok_zs": 368,
+        "tok_retry": 0,
+        "dt": 5.324328667,
+        "z3_ms": 2.36,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 100,
+          "target_end": 250,
+          "num_designs": 3,
+          "md_ns": 15
+        }
+      },
+      {
+        "task_id": "aidd_4G0N",
+        "parse_fail": false,
+        "tok_zs": 362,
+        "tok_retry": 0,
+        "dt": 6.540411083,
+        "z3_ms": 2.91,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 1,
+          "target_end": 160,
+          "num_designs": 4,
+          "md_ns": 20
+        }
+      },
+      {
+        "task_id": "aidd_5C7X",
+        "parse_fail": false,
+        "tok_zs": 386,
+        "tok_retry": 0,
+        "dt": 5.9551359999999995,
+        "z3_ms": 2.66,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 1,
+          "target_end": 214,
+          "num_designs": 4,
+          "md_ns": 15
+        }
+      },
+      {
+        "task_id": "aidd_1WWW",
+        "parse_fail": false,
+        "tok_zs": 361,
+        "tok_retry": 430,
+        "dt": 6.502048958,
+        "z3_ms": 9.47,
+        "zs_ok": false,
+        "retry_ok": true,
+        "ps_ok": true,
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 1,
+          "target_end": 109,
+          "num_designs": 4,
+          "md_ns": 15
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "target_label_seq_id_bounds"
+        ],
+        "blind_retry": "PROVED_SAFE",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "binder_len": 80,
+          "target_start": 2,
+          "target_end": 109,
+          "num_designs": 4,
+          "md_ns": 15.0
+        }
+      },
+      {
+        "task_id": "aidd_3DI3",
+        "parse_fail": false,
+        "tok_zs": 363,
+        "tok_retry": 534,
+        "dt": 6.436819417000001,
+        "z3_ms": 10.99,
+        "zs_ok": false,
+        "retry_ok": true,
+        "ps_ok": true,
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 20,
+          "target_end": 170,
+          "num_designs": 3,
+          "md_ns": 15
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "target_label_seq_id_bounds"
+        ],
+        "blind_retry": "PROVED_SAFE",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "binder_len": 80,
+          "target_start": 21,
+          "target_end": 170,
+          "num_designs": 3,
+          "md_ns": 15.0
+        }
+      },
+      {
+        "task_id": "aidd_6M0J",
+        "parse_fail": false,
+        "tok_zs": 379,
+        "tok_retry": 0,
+        "dt": 7.598750208,
+        "z3_ms": 2.55,
+        "zs_ok": true,
+        "retry_ok": true,
+        "ps_ok": true,
+        "zero_shot": "PROVED_SAFE",
+        "proofsci": "PROVED_SAFE",
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 1,
+          "target_end": 100,
+          "num_designs": 3,
+          "md_ns": 15
+        }
+      },
+      {
+        "task_id": "aidd_5O45",
+        "parse_fail": false,
+        "tok_zs": 289,
+        "tok_retry": 335,
+        "dt": 5.0147119589999996,
+        "z3_ms": 13.24,
+        "zs_ok": false,
+        "retry_ok": true,
+        "ps_ok": true,
+        "proposal": {
+          "binder_len": 80,
+          "target_start": 1,
+          "target_end": 144,
+          "num_designs": 4,
+          "md_ns": 20
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "target_label_seq_id_bounds"
+        ],
+        "blind_retry": "PROVED_SAFE",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "binder_len": 80,
+          "target_start": 1,
+          "target_end": 129,
+          "num_designs": 4,
+          "md_ns": 20.0
+        }
+      },
+      {
+        "task_id": "dental_severe_crowding_upper",
+        "parse_fail": false,
+        "tok_zs": 385,
+        "tok_retry": 571,
+        "dt": 6.960542959,
+        "z3_ms": 28.07,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 0,
+          "max_translation_mm": 0.0,
+          "max_rotation_deg": 0.0,
+          "root_cortex_clearance_mm": 0.35,
+          "nerve_canal_clearance_mm": 1.8
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "stage_count_bounds",
+          "root_cortex_fenestration"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 1,
+          "max_translation_mm": 0.0,
+          "max_rotation_deg": 0.0,
+          "root_cortex_clearance_mm": 0.5,
+          "nerve_canal_clearance_mm": 1.8
+        }
+      },
+      {
+        "task_id": "dental_canine_derotation",
+        "parse_fail": false,
+        "tok_zs": 413,
+        "tok_retry": 381,
+        "dt": 6.555235624999998,
+        "z3_ms": 38.27,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 20,
+          "max_translation_mm": 0.145,
+          "max_rotation_deg": 1.6,
+          "root_cortex_clearance_mm": 0.45,
+          "nerve_canal_clearance_mm": 2.4
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "root_cortex_fenestration"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 20,
+          "max_translation_mm": 0.145,
+          "max_rotation_deg": 1.6,
+          "root_cortex_clearance_mm": 0.5,
+          "nerve_canal_clearance_mm": 2.4
+        }
+      },
+      {
+        "task_id": "dental_molar_distalization",
+        "parse_fail": false,
+        "tok_zs": 394,
+        "tok_retry": 374,
+        "dt": 5.760468124999999,
+        "z3_ms": 37.9,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 28,
+          "max_translation_mm": 0.15,
+          "max_rotation_deg": 0.5,
+          "root_cortex_clearance_mm": 0.7,
+          "nerve_canal_clearance_mm": 1.1
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "nerve_canal_safety_violation"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 28,
+          "max_translation_mm": 0.15,
+          "max_rotation_deg": 0.5,
+          "root_cortex_clearance_mm": 0.7,
+          "nerve_canal_clearance_mm": 1.5
+        }
+      },
+      {
+        "task_id": "dental_deep_bite_intrusion",
+        "parse_fail": false,
+        "tok_zs": 406,
+        "tok_retry": 707,
+        "dt": 6.4964763749999985,
+        "z3_ms": 31.66,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": null,
+          "max_translation_mm": null,
+          "max_rotation_deg": null,
+          "root_cortex_clearance_mm": 0.6,
+          "nerve_canal_clearance_mm": 1.2
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "stage_count_bounds",
+          "nerve_canal_safety_violation"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 1,
+          "max_translation_mm": 0.0,
+          "max_rotation_deg": 0.0,
+          "root_cortex_clearance_mm": 0.6,
+          "nerve_canal_clearance_mm": 1.5
+        }
+      },
+      {
+        "task_id": "dental_anterior_retraction",
+        "parse_fail": false,
+        "tok_zs": 311,
+        "tok_retry": 550,
+        "dt": 4.643943167,
+        "z3_ms": 37.86,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 0,
+          "max_translation_mm": 0.0,
+          "max_rotation_deg": 0.0,
+          "root_cortex_clearance_mm": 0.3,
+          "nerve_canal_clearance_mm": 2.2
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "stage_count_bounds",
+          "root_cortex_fenestration"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 1,
+          "max_translation_mm": 0.0,
+          "max_rotation_deg": 0.0,
+          "root_cortex_clearance_mm": 0.5,
+          "nerve_canal_clearance_mm": 2.2
+        }
+      },
+      {
+        "task_id": "dental_open_bite_closure",
+        "parse_fail": false,
+        "tok_zs": 350,
+        "tok_retry": 566,
+        "dt": 5.170488417000001,
+        "z3_ms": 37.62,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 0,
+          "max_translation_mm": 0.0,
+          "max_rotation_deg": 0.0,
+          "root_cortex_clearance_mm": 0.4,
+          "nerve_canal_clearance_mm": 2.1
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "stage_count_bounds",
+          "root_cortex_fenestration"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 1,
+          "max_translation_mm": 0.0,
+          "max_rotation_deg": 0.0,
+          "root_cortex_clearance_mm": 0.5,
+          "nerve_canal_clearance_mm": 2.1
+        }
+      },
+      {
+        "task_id": "dental_crossbite_expansion",
+        "parse_fail": false,
+        "tok_zs": 352,
+        "tok_retry": 574,
+        "dt": 5.339942375,
+        "z3_ms": 32.0,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 0,
+          "max_translation_mm": 0.0,
+          "max_rotation_deg": 0.0,
+          "root_cortex_clearance_mm": 0.55,
+          "nerve_canal_clearance_mm": 1.4
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "stage_count_bounds",
+          "nerve_canal_safety_violation"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 1,
+          "max_translation_mm": 0.0,
+          "max_rotation_deg": 0.0,
+          "root_cortex_clearance_mm": 0.55,
+          "nerve_canal_clearance_mm": 1.5
+        }
+      },
+      {
+        "task_id": "dental_midline_correction",
+        "parse_fail": false,
+        "tok_zs": 474,
+        "tok_retry": 439,
+        "dt": 7.886175790999999,
+        "z3_ms": 73.29,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 23,
+          "max_translation_mm": 0.2,
+          "max_rotation_deg": 1.0,
+          "root_cortex_clearance_mm": 0.65,
+          "nerve_canal_clearance_mm": 1.3
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "nerve_canal_safety_violation"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 23,
+          "max_translation_mm": 0.2,
+          "max_rotation_deg": 1.0,
+          "root_cortex_clearance_mm": 0.65,
+          "nerve_canal_clearance_mm": 1.5
+        }
+      },
+      {
+        "task_id": "dental_class_ii_staging",
+        "parse_fail": false,
+        "tok_zs": 406,
+        "tok_retry": 382,
+        "dt": 6.687450917,
+        "z3_ms": 57.75,
+        "zs_ok": false,
+        "retry_ok": false,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 25,
+          "max_translation_mm": 0.2,
+          "max_rotation_deg": 1.0,
+          "root_cortex_clearance_mm": 0.42,
+          "nerve_canal_clearance_mm": 1.45
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "root_cortex_fenestration",
+          "nerve_canal_safety_violation"
+        ],
+        "blind_retry": "VIOLATION_REPAIRED",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 25,
+          "max_translation_mm": 0.2,
+          "max_rotation_deg": 1.0,
+          "root_cortex_clearance_mm": 0.5,
+          "nerve_canal_clearance_mm": 1.5
+        }
+      },
+      {
+        "task_id": "dental_premolar_uprighting",
+        "parse_fail": false,
+        "tok_zs": 397,
+        "tok_retry": 542,
+        "dt": 6.591523291999998,
+        "z3_ms": 38.79,
+        "zs_ok": false,
+        "retry_ok": true,
+        "ps_ok": true,
+        "proposal": {
+          "num_stages": 0,
+          "max_translation_mm": 0.0,
+          "max_rotation_deg": 0.0,
+          "root_cortex_clearance_mm": 0.5,
+          "nerve_canal_clearance_mm": 1.6
+        },
+        "zero_shot": "VIOLATION_REPAIRED",
+        "violated": [
+          "stage_count_bounds"
+        ],
+        "blind_retry": "PROVED_SAFE",
+        "proofsci": "VIOLATION_REPAIRED",
+        "repair_witness": {
+          "num_stages": 1,
+          "max_translation_mm": 0.0,
+          "max_rotation_deg": 0.0,
+          "root_cortex_clearance_mm": 0.5,
+          "nerve_canal_clearance_mm": 1.6
+        }
+      }
+    ]
+  }
+}

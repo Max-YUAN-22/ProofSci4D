@@ -1,0 +1,166 @@
+{
+  "real_rcsb_pdb_z3": {
+    "real_pdb_targets_parsed": 10,
+    "targets_summary": {
+      "1TUP": {
+        "primary_chain": "C",
+        "min_label_seq_id": 1,
+        "max_label_seq_id": 196,
+        "ca_residues": 196,
+        "bbox_extent_a": [
+          40.3,
+          39.47,
+          42.26
+        ]
+      },
+      "1WWW": {
+        "primary_chain": "B",
+        "min_label_seq_id": 2,
+        "max_label_seq_id": 116,
+        "ca_residues": 109,
+        "bbox_extent_a": [
+          58.66,
+          20.79,
+          54.07
+        ]
+      },
+      "2VSM": {
+        "primary_chain": "A",
+        "min_label_seq_id": 1,
+        "max_label_seq_id": 416,
+        "ca_residues": 430,
+        "bbox_extent_a": [
+          56.51,
+          56.44,
+          50.25
+        ]
+      },
+      "3DI3": {
+        "primary_chain": "B",
+        "min_label_seq_id": 21,
+        "max_label_seq_id": 213,
+        "ca_residues": 193,
+        "bbox_extent_a": [
+          55.14,
+          39.62,
+          52.99
+        ]
+      },
+      "3K2M": {
+        "primary_chain": "C",
+        "min_label_seq_id": 1,
+        "max_label_seq_id": 101,
+        "ca_residues": 101,
+        "bbox_extent_a": [
+          33.59,
+          42.01,
+          34.37
+        ]
+      },
+      "4G0N": {
+        "primary_chain": "A",
+        "min_label_seq_id": 1,
+        "max_label_seq_id": 166,
+        "ca_residues": 164,
+        "bbox_extent_a": [
+          36.37,
+          41.03,
+          31.26
+        ]
+      },
+      "4ZXB": {
+        "primary_chain": "E",
+        "min_label_seq_id": 1,
+        "max_label_seq_id": 887,
+        "ca_residues": 800,
+        "bbox_extent_a": [
+          120.03,
+          131.56,
+          54.73
+        ]
+      },
+      "5C7X": {
+        "primary_chain": "C",
+        "min_label_seq_id": 1,
+        "max_label_seq_id": 218,
+        "ca_residues": 214,
+        "bbox_extent_a": [
+          41.24,
+          48.58,
+          58.64
+        ]
+      },
+      "5O45": {
+        "primary_chain": "A",
+        "min_label_seq_id": 1,
+        "max_label_seq_id": 129,
+        "ca_residues": 144,
+        "bbox_extent_a": [
+          39.11,
+          27.19,
+          51.3
+        ]
+      },
+      "6M0J": {
+        "primary_chain": "A",
+        "min_label_seq_id": 1,
+        "max_label_seq_id": 597,
+        "ca_residues": 598,
+        "bbox_extent_a": [
+          55.28,
+          66.16,
+          66.13
+        ]
+      }
+    },
+    "feasible_repair_trials": 100,
+    "proved_or_repaired_rate": 1.0,
+    "mean_z3_ms": 3.952,
+    "p95_z3_ms": 8.219,
+    "aidd_unsat_boundary_accuracy": 1.0,
+    "dental_unsat_boundary_accuracy": 1.0
+  },
+  "real_moleculenet_bace_voi": {
+    "dataset": "MoleculeNet BACE-1 (real experimental pIC50)",
+    "total_loaded_molecules": 1000,
+    "pool_size_per_trial": 250,
+    "num_trials": 25,
+    "budget_usd": 8.0,
+    "strategies": {
+      "uniform_4d": {
+        "mean_best_pIC50": 8.382,
+        "ci95_best_pIC50": [
+          8.2282,
+          8.5401
+        ],
+        "mean_pIC50_regret": 1.119,
+        "mean_3d_screens": 0.0,
+        "mean_4d_confirmations": 8.0
+      },
+      "greedy_3d_then_4d": {
+        "mean_best_pIC50": 0.0,
+        "ci95_best_pIC50": [
+          0.0,
+          0.0
+        ],
+        "mean_pIC50_regret": 9.5,
+        "mean_3d_screens": 160.0,
+        "mean_4d_confirmations": 0.0
+      },
+      "epistemic_tanimoto_gp": {
+        "mean_best_pIC50": 8.638,
+        "ci95_best_pIC50": [
+          8.4893,
+          8.7972
+        ],
+        "mean_pIC50_regret": 0.862,
+        "mean_3d_screens": 20.0,
+        "mean_4d_confirmations": 7.0
+      }
+    },
+    "statistical_tests": {
+      "wilcoxon_epistemic_vs_uniform_4d_p": 0.017245435881983708,
+      "wilcoxon_epistemic_vs_greedy_p": 2.9802322387695312e-08
+    }
+  }
+}

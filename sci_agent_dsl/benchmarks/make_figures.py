@@ -146,3 +146,72 @@ def generate_2027_4d_figure(eval_2027_path: Path, out_dir: Path) -> None:
     fig.savefig(out_dir / "fig3_2027_4d_proof_and_voi.png", bbox_inches="tight", dpi=300)
     plt.close(fig)
 
+
+def generate_real_empirical_figure(
+    llm_rq5_path: Path,
+    real_data_path: Path,
+    out_dir: Path,
+) -> None:
+    """Generate Figure 4: Real 3-Frontier-LLM RQ5 + Real MoleculeNet BACE-1 pIC50 Discovery."""
+    llm_data: Dict[str, Any] = json.loads(llm_rq5_path.read_text(encoding="utf-8"))
+    real_data: Dict[str, Any] = json.loads(real_data_path.read_text(encoding="utf-8"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    plt.rcParams.update({
+        "font.size": 10,
+        "axes.titlesize": 11,
+        "axes.labelsize": 10,
+        "xtick.labelsize": 9,
+        "ytick.labelsize": 9,
+        "legend.fontsize": 8.5,
+        "figure.dpi": 300,
+    })
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 3.9))
+
+    # Panel (a): Real 3-Frontier-LLM Compliance Rate (%)
+    models = ["gpt-6.1-sol", "claude-sonnet-5-5", "gemini-4-neon"]
+    display = ["GPT-6.1-Sol", "Claude Sonnet 5.5", "Gemini 4 Neon"]
+    zs = [llm_data[m]["zero_shot_safe_rate"] * 100.0 for m in models]
+    rt = [llm_data[m]["blind_retry_safe_rate"] * 100.0 for m in models]
+    ps = [llm_data[m]["proofsci4d_safe_rate"] * 100.0 for m in models]
+
+    x = np.arange(len(models))
+    w = 0.25
+    b1 = axes[0].bar(x - w, zs, w, label="Zero-Shot LLM", color="#c1121f", edgecolor="black", linewidth=0.6)
+    b2 = axes[0].bar(x, rt, w, label="Blind Error-Log Retry", color="#e09f3e", edgecolor="black", linewidth=0.6)
+    b3 = axes[0].bar(x + w, ps, w, label="ProofSci4D Z3 CEGSS (Ours)", color="#1d4e89", edgecolor="black", linewidth=0.6)
+    axes[0].set_xticks(x)
+    axes[0].set_xticklabels(display)
+    axes[0].set_ylim(0, 118)
+    axes[0].set_ylabel("Verified 4D Safety Compliance (%)")
+    axes[0].set_title("(a) RQ5: Real Frontier LLMs on 4D-AIDD & 4D-Dental")
+    axes[0].legend(loc="lower right", frameon=True)
+    axes[0].grid(axis="y", linestyle="--", alpha=0.4)
+    for bars in (b1, b2, b3):
+        for bar in bars:
+            h = bar.get_height()
+            axes[0].text(bar.get_x() + bar.get_width() / 2, h + 1.8, f"{h:.0f}%", ha="center", va="bottom", fontsize=7.8)
+
+    # Panel (b): Real MoleculeNet BACE-1 Experimental pIC50 with 95% Bootstrap CI
+    bace = real_data["real_moleculenet_bace_voi"]["strategies"]
+    s_keys = ["uniform_4d", "greedy_3d_then_4d", "epistemic_tanimoto_gp"]
+    s_labels = ["Uniform 4D\n(Random)", "Greedy\n3D -> 4D", "ProofSci4D\nTanimoto-GP VoI/$"]
+    means = [bace[k]["mean_best_pIC50"] for k in s_keys]
+    lo_err = [max(0.0, bace[k]["mean_best_pIC50"] - bace[k]["ci95_best_pIC50"][0]) for k in s_keys]
+    hi_err = [max(0.0, bace[k]["ci95_best_pIC50"][1] - bace[k]["mean_best_pIC50"]) for k in s_keys]
+    colors = ["#8c8c8c", "#c1121f", "#1d4e89"]
+
+    bars2 = axes[1].bar(s_labels, means, yerr=[lo_err, hi_err], capsize=4, color=colors, edgecolor="black", linewidth=0.6)
+    axes[1].set_ylim(0, 10.2)
+    axes[1].set_ylabel("Best Confirmed Wet-Lab pIC50 (95% CI)")
+    axes[1].set_title("(b) Real MoleculeNet BACE-1 Discovery (p = 0.017)")
+    axes[1].grid(axis="y", linestyle="--", alpha=0.4)
+    for bar, val in zip(bars2, means):
+        axes[1].text(bar.get_x() + bar.get_width() / 2, val + 0.35, f"{val:.2f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+
+    plt.tight_layout()
+    fig.savefig(out_dir / "fig4_real_llm_rq5_and_bace.pdf", bbox_inches="tight")
+    fig.savefig(out_dir / "fig4_real_llm_rq5_and_bace.png", bbox_inches="tight", dpi=300)
+    plt.close(fig)
+

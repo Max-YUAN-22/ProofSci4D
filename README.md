@@ -23,6 +23,8 @@ Unlike unconstrained LLM agent wrappers (ReAct, LangGraph, AutoGen) or purely ne
 | **RQ3: Wide Heterogeneous DAG** (12 fast + 3 heavy chains) | Makespan (2w / 4w) | 203.8 ms / 106.2 ms (FIFO) | **163.2 ms (-19.9%) / 91.2 ms (-14.1%)** |
 | **RQ4a: Z3 4D CEGSS Repair** (100 faulty 4D-AIDD + 4D-Dental) | Proved/Repaired Rate & Latency | Manual retry | **100.0%** (`4.08 ms` AIDD / `29.10 ms` Dental) |
 | **RQ4b: Large-Pool 4D Discovery** (`N=300`, \$8 budget, 30 trials) | Best 4D Quality (Regret) | 0.5355 (0.4178) Uniform 4D;<br>0.0000 (0.9533) Greedy 3D→4D | **0.9495 (0.0037 regret, -99.1%)** |
+| **RQ4c: Real MoleculeNet BACE-1 Wet-Lab `pIC50`** (`N=250`, 25 trials) | Best `pIC50` (Wilcoxon $p$) | 8.382 Uniform 4D;<br>0.000 Greedy 3D→4D | **8.638** ($p=0.017$ vs Uniform, $p=2.98\times 10^{-8}$ vs Greedy) |
+| **RQ5: Real Frontier LLMs** (`gpt-6.1-sol`, `claude-sonnet-5-5`, `gemini-4-neon`) | Verified 4D Safety Compliance | 59.3% Zero-Shot;<br>69.5% Blind Retry (+14,937 tok) | **100.0%** (`5.56–23.42 ms`, 0 extra tokens) |
 
 ---
 
