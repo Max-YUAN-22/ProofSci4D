@@ -114,6 +114,22 @@ Model (Leave-One-Patient-Out) & 3D Root Chamfer (mm, $\downarrow$) & Decision Re
 \label{fig:3d_ce}
 \end{figure}
 
+\section{4D Orthodontic Intrusion and Decision Reliability Horizon ($T^*$)}
+To evaluate partial observability under true 4D spatiotemporal evolution without observation tampering, we apply rigid-body molar intrusion trajectories $T_t(z) = z - 0.25\,t\,\mathrm{mm}$ ($t=0,\dots,16$ stages, $0.0\rightarrow 4.0\,\mathrm{mm}$) directly to the 3D surfaces of all \textbf{521 strictly unseen hemijaws} and their $K=6$ counterfactual donor worlds, computing nerve-canal clearance $d_t = \operatorname{dist}(T_t(M), \mathcal{C})$ against the clinical $1.5\,\mathrm{mm}$ safety threshold. We define each patient's \textbf{Decision Reliability Horizon} $T^* = \inf\{t : \exists k_1, k_2 \text{ with } S(X_t^{(k_1)}) \neq S(X_t^{(k_2)})\}$.
+
+As shown in Figure~\ref{fig:4d_horizon}:
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Rapid Collapse of 4D Identifiability:} Within $4.0\,\mathrm{mm}$ of intrusion, \textbf{88.87\%} of unseen patients experience counterfactual safety conflict; conflict-free survival drops from 44.3\% at $t=0$ to 11.1\% at $4.0\,\mathrm{mm}$, while true nerve-canal breaches rise from 25.5\% to 80.4\% (Figure~\ref{fig:4d_horizon}B).
+    \item \textbf{4D False-Safe Certification:} Unanimous 6-donor safe certification suffers an \textbf{11.63\%} false-safe FCR at $2.0\,\mathrm{mm}$ (8 stages) and \textbf{22.22\%} at $4.0\,\mathrm{mm}$ (16 stages). ProofSci4D V2's margin- and missing-world-support-guarded certification slashes false-safe FCR to \textbf{0.0\%} at both $2.0\,\mathrm{mm}$ and $4.0\,\mathrm{mm}$ (Figure~\ref{fig:4d_horizon}C).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.99\textwidth]{../results/v2_tf3/fig_v2_4d_horizon.pdf}
+\caption{\textbf{3D reconstruction--decision inversion and 4D Decision Reliability Horizon ($N=521$ unseen CBCTs).} (\textbf{A}) Perfect monotonic rank inversion (Spearman $\rho=-1.00$) between 3D root Chamfer distance and downstream decision reliability across four deterministic 3D models vs.\ ProofSci4D V2 (94.15\% reliability, 5.85\% FCR). (\textbf{B}) Survival curve of conflict-free patients ($T^*>t$) vs.\ true nerve-canal breach rate across $0$--$4.0\,\mathrm{mm}$ molar intrusion. (\textbf{C}) 4D false-safe certification rate: unanimous 6-donor safe vs.\ ProofSci4D V2 margin+support guarded certification.}
+\label{fig:4d_horizon}
+\end{figure}
+
 \section{Limitations and Future Work}
 Our study uses crown truncation from CBCT segmentations as a controlled proxy for intraoral surface scans and assumes known ipsilateral mandibular canal position to isolate hidden-root ambiguity; incorporating paired IOS--CBCT scans with uncertain canal localization and conditional 3D generative root models is the immediate next step.
 
