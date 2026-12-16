@@ -61,7 +61,21 @@ We present a systematic empirical and theoretical refutation of both assumptions
 %=============================================================================
 \section{Related Work}
 %=============================================================================
-Large-scale dental benchmarks such as Teeth3DS~\cite{benhamadou2023teeth3ds} and ToothFairy3~\cite{bolelli2025toothfairy3} have accelerated 3D maxillofacial segmentation and CBCT--IOS registration, yet evaluation remains dominated by geometric overlap metrics (Dice, Hausdorff, Chamfer) rather than downstream decision reliability. In uncertainty quantification, Deep Ensembles~\cite{lakshminarayanan2017ensembles}, MC Dropout~\cite{gal2016dropout}, and selective prediction~\cite{geifman2017selective} treat ensemble agreement as epistemic confidence. Our findings expose a structural blind spot---missing-world false consensus---where unanimous models share an unmodeled anatomical bias. Classical Value of Information (VoI)~\cite{howard1966voi} and multi-fidelity acquisition~\cite{kandasamy2017mfbo,griffiths2024gauche} motivate our decision-aware VoI/\$ policy targeting low-cost verification specifically to unanimous yet thin-margin or crown-conflicting cases.
+\subsection{3D/4D Dental Imaging and Multimodal Orthodontics}
+Large-scale public maxillofacial benchmarks---notably Teeth3DS~\cite{benhamadou2023teeth3ds} for 3D intraoral surface segmentation and ToothFairy3~\cite{bolelli2025toothfairy3} for 77-class 3D CBCT maxillofacial anatomy including individual roots, pulp cavities, and bilateral inferior alveolar canals---have catalyzed rapid progress in automated dental segmentation, root completion, and CBCT--IOS registration. However, leaderboard evaluation remains overwhelmingly anchored to global geometric overlap metrics (Dice similarity, Hausdorff distance, and bidirectional Chamfer distance). Whether lower average 3D surface error actually translates into safer downstream nerve-canal clearance or orthodontic intrusion decisions under partial crown observability has not been systematically quantified.
+
+\subsection{Uncertainty Quantification, Ensembles, and Selective Prediction}
+Deep Ensembles~\cite{lakshminarayanan2017ensembles} and Monte Carlo Dropout~\cite{gal2016dropout} equate predictive agreement across independently trained neural networks or stochastic forward passes with epistemic confidence, while selective classification~\cite{geifman2017selective} trades abstention coverage for lower selective risk (measured via Area Under the Risk--Coverage curve, AURC). Our study exposes a deeper structural failure mode that persists even when all ensemble members or generative posterior samples unanimously agree: \emph{missing-world false consensus}, wherein partial observability causes an entire ensemble to concentrate on a shared, unmodeled anatomical or chemical bias.
+
+\subsection{Value of Information and Active Biomedical Evidence Acquisition}
+Classical Value of Information (VoI)~\cite{howard1966voi} and multi-fidelity Bayesian optimization~\cite{kandasamy2017mfbo,griffiths2024gauche} allocate costly experimental or imaging measurements to maximize expected decision utility per unit cost. Rather than maximizing global geometric entropy reduction across all patients, ProofSci4D V2 operationalizes decision-aware VoI/\$ specifically on unanimous yet thin-margin, crown-conflicting, or out-of-support cases---directing low-cost biometric verification or targeted limited-FOV CBCT only where it can flip a clinical decision (Fig.~\ref{fig:arch}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../../results/v2_tf3/fig_v2_overview_architecture.pdf}
+\caption{\textbf{Overview of the ProofSci4D V2 unified architecture across 3D/4D Dental CBCT and Wet-Lab AIDD.} Immutable partial observations $Y=\mathcal{H}(X)$ feed non-parametric real-anatomy counterfactuals, 5-fold PyTorch 3D deep models (\texttt{Deep\_3D\_CVAE}, \texttt{Deep\_3D\_Ensemble\_6}), and 16-stage 4D rigid-body rollouts. Dual-engine independent geometric verification and three-part support/margin guards separate certified safe decisions (0.0\% FCR on PyTorch Deep Ensemble and 4D intrusion) from ambiguous cases routed to decision-aware VoI/\$ active evidence acquisition.}
+\label{fig:arch}
+\end{figure*}
 
 %=============================================================================
 \section{Formal Framework: ProofSci4D V2}
@@ -124,7 +138,16 @@ Ranking unanimous cases in descending order of a risk proxy $R(Y)$ positively co
 %=============================================================================
 \section{Experimental Protocol and Anti-Leakage Controls}
 %=============================================================================
-We extracted all \textbf{527 real 3D CBCT label volumes} from ToothFairy3 v02~\cite{bolelli2025toothfairy3} (SHA-256 verified), yielding \textbf{529 eligible hemijaws across 309 distinct patients} containing ipsilateral mandibular first/second molars (FDI 36/37 or 46/47) and inferior alveolar canals in physical millimeter RAS coordinates. Five pilot scans (\texttt{F\_016}, \texttt{F\_051}, \texttt{P\_114}, \texttt{P\_433}, \texttt{S\_0026}; 8 hemijaws) were quarantined, leaving \textbf{521 strictly unseen held-out hemijaws}. Every experiment enforces zero same-patient leakage (excluding both L/R of the target patient from donor pools and grouping all 5-fold CV splits strictly by patient ID). Contralateral donors are sagittally mirrored and rigidly grafted below the immutable visible crown. Surface distances are cross-checked between \texttt{scipy.spatial.cKDTree} and an independent blockwise brute-force engine (\textbf{132/132 audited worlds agreed to $<10^{-4}\,\mathrm{mm}$}). All hypothesis tests use exact two-sided McNemar tests and 95\% Wilson CIs.
+\subsection{Cohort Partitioning and Dual-Engine Verification}
+We extracted all \textbf{527 real 3D CBCT label volumes} from ToothFairy3 v02~\cite{bolelli2025toothfairy3} (SHA-256 verified), yielding \textbf{529 eligible hemijaws across 309 distinct patients} containing ipsilateral mandibular first/second molars (FDI 36/37 or 46/47) and inferior alveolar canals in physical millimeter RAS coordinates. Five pilot scans (\texttt{F\_016}, \texttt{F\_051}, \texttt{P\_114}, \texttt{P\_433}, \texttt{S\_0026}; 8 hemijaws) were quarantined, leaving \textbf{521 strictly unseen held-out hemijaws}. Every experiment enforces zero same-patient leakage (excluding both L/R of the target patient from donor pools and grouping all 5-fold CV splits strictly by patient ID). Contralateral donors are sagittally mirrored ($x\mapsto 2\bar{x}-x$) and rigidly grafted below the immutable visible crown. Surface distances are extracted via 6-connected 3D boundary voxels and cross-checked between \texttt{scipy.spatial.cKDTree} and an independent blockwise brute-force engine (\textbf{132/132 audited worlds agreed to $<10^{-4}\,\mathrm{mm}$}). All hypothesis tests use exact two-sided McNemar tests and 95\% Wilson CIs.
+
+\subsection{PyTorch 3D Deep Learning Baselines and Training Protocol}
+To ensure our findings generalize beyond non-parametric libraries and linear statistical shape models, we implemented two modern 5-fold patient-grouped PyTorch 3D root predictors conditioned on an 18-dimensional strictly visible crown geometric vector $\psi_{18}(Y)$ (comprising per-tooth crown bounding spans, relative M1--M2 3D crown centroid vector, per-axis crown surface standard deviations, occlusal $z$-top differential, and visible surface point density):
+\begin{itemize}[leftmargin=1.2em]
+    \item \textbf{\texttt{Deep\_3D\_CVAE} (Conditional Point-VAE):} Encoder $\mathrm{Linear}(1554\!\rightarrow\!256)\!\rightarrow\!\mathrm{LN}\!\rightarrow\!\mathrm{GELU}\!\rightarrow\!\mathrm{Linear}(256\!\rightarrow\!128)\!\rightarrow\!\mathrm{LN}\!\rightarrow\!\mathrm{GELU}\!\rightarrow\!(\mu,\log\sigma^2)\in\mathbb{R}^{24}$; decoder $\mathrm{Linear}(42\!\rightarrow\!256\!\rightarrow\!512\!\rightarrow\!1536)$ reconstructing 256-point canonical $(M_1, M_2)$ 3D root surfaces. Trained 180 epochs per fold with AdamW ($\mathrm{lr}=2.5\times 10^{-3}$, cosine schedule, $\beta$-KL warmup $0\rightarrow 0.05$).
+    \item \textbf{\texttt{Deep\_3D\_Ensemble\_6} (6-Member Deep Ensemble):} Six independently initialized neural regressors ($\mathrm{Linear}(18\!\rightarrow\!128\!\rightarrow\!256\!\rightarrow\!1536)$ with LayerNorm, GELU, and 10\% dropout) trained 150 epochs on bootstrap-resampled patient folds, following Lakshminarayanan et al.~\cite{lakshminarayanan2017ensembles}.
+\end{itemize}
+All predicted roots are rigidly grafted onto each held-out patient's immutable 5\,mm visible crown prior to independent canal clearance verification.
 
 %=============================================================================
 \section{Empirical Results on 527 Real 3D CBCT Scans}
@@ -327,6 +350,62 @@ Jitter $\sigma$ & Naive FCR & \textbf{V2 (Strict) FCR} & Rel.\ Drop & V2 Err. \\
 \end{tabular}}
 \end{table}
 
+\begin{table}[t]
+\centering
+\caption{Study 8A: Failure-Detection AUROC Among Unanimous 6-Donor Consensus Hemijaws ($N=229$ Unseen, 25 False Consensus).}
+\label{tab:auroc}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lc}
+\toprule
+Failure-Risk Score & AUROC ($\uparrow$) \\
+\midrule
+Thin Counterfactual Margin ($-\min_k |\Delta_k|$) & 0.5743 \\
+Crown--Consensus Conflict ($\mathbb{I}[S_{\mathrm{crown}}\neq \hat{s}]$) & 0.5885 \\
+Classic Ensemble Uncertainty ($\mathrm{Std}(\Delta_k)$) & 0.6181 \\
+ProofSci4D V2 (Observable Only: Margin + Conflict) & 0.6185 \\
+Missing-World Height Out-of-Support & 0.6322 \\
+Input Crown OOD Distance & 0.6418 \\
+\textbf{ProofSci4D V2 Full Support (Margin + Conflict + Height)} & \textbf{0.6699} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Study 8C: Component-by-Component Ablation of Algorithm~\ref{alg:proofsci4d} ($N=521$ Strictly Unseen CBCT Hemijaws).}
+\label{tab:ablation}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Configuration & Cert. & Cov. & Wrong & FCR ($\downarrow$) & McNemar $p$ \\
+\midrule
+Naive 6-Donor Consensus & 229 & 44.0\% & 25 & 10.92\% & --- \\
++ Crown--Conflict Only & 201 & 38.6\% & 18 & 8.96\% & $1.56\times 10^{-2}$ \\
++ Height Support Only & 173 & 33.2\% & 13 & 7.51\% & $4.88\times 10^{-4}$ \\
++ Margin ($\ge 1.5$\,mm) Only & 51 & 9.8\% & 3 & 5.88\% & $4.77\times 10^{-7}$ \\
++ Margin + Conflict & 50 & 9.6\% & 3 & 6.00\% & $4.77\times 10^{-7}$ \\
+\textbf{V2 Strict (All 3 Guards)} & 31 & 6.0\% & \textbf{0} & \textbf{0.00\%} & $\mathbf{5.96\times 10^{-8}}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Study 9B: 4D Safety-Threshold Sensitivity at $2.0\,\mathrm{mm}$ Intrusion ($N=521$ Unseen CBCTs).}
+\label{tab:thresh4d}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Threshold $\tau_{\mathrm{safe}}$ & Naive Safe & Naive FCR & V2 Safe & \textbf{V2 FCR} \\
+\midrule
+$1.0$\,mm & 89 & 13.48\% (12) & 28 & \textbf{3.57\%} (1) \\
+$1.5$\,mm & 68 & 16.18\% (11) & 21 & \textbf{14.29\%} (3) \\
+$2.0$\,mm & 49 & 28.57\% (14) & 13 & \textbf{7.69\%} (1) \\
+$2.5$\,mm & 32 & 28.12\% (9) & 8 & \textbf{0.00\%} (0) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{../../results/v2_tf3/fig_v2_media_bestpaper_audit.pdf}
@@ -335,11 +414,30 @@ Jitter $\sigma$ & Naive FCR & \textbf{V2 (Strict) FCR} & Rel.\ Drop & V2 Err. \\
 \end{figure*}
 
 %=============================================================================
-\section{Discussion, Limitations, and Conclusion}
+\section{Discussion, Clinical Translation, and Limitations}
 %=============================================================================
-Across 527 real 3D CBCT scans and 5,713 wet-lab molecules (6,234 instances), we demonstrated that partial observability induces pervasive rank reversals (24.8\%), that $30\times$ cohort scaling and modern PyTorch 3D neural ensembles still incur 10.9\%--13.6\% unanimous false consensus, that sharper 3D reconstruction can monotonically degrade clinical decision reliability ($\rho=-1.00$), and that ProofSci4D V2 acts as a model-agnostic safety layer cutting neural Deep Ensemble FCR to \textbf{0.00\%} ($p=2.33\times 10^{-10}$) and 4D intrusion false-safe FCR to \textbf{0.00\%}. Key limitations---crown truncation vs.\ real paired IOS--CBCT, known canal localization, rigid-body 4D intrusion vs.\ longitudinal remodeling, and abstention--coverage trade-offs---define our next clinical validation phase on prospective paired IOS--CBCT cohorts.
+\subsection{Translational Clinical and DMTA Workflow Integration}
+Our results carry immediate operational implications for both digital dentistry and biomedical AI deployment. In contemporary clear-aligner orthodontics, clinicians routinely acquire radiation-free optical intraoral scans (IOS) at initial consultation and must decide whether an additional cone-beam CT (CBCT) is clinically justified to protect the inferior alveolar nerve during molar intrusion. Defaulting to CBCT for every patient increases cumulative ionizing radiation, whereas relying on unguarded 3D root completion models exposes 10.9\%--28.2\% of patients to silent proximity or nerve-breach errors. ProofSci4D V2 resolves this dilemma by operating as an auditable triage layer: patients passing unanimous multi-world consensus, margin, conflict, and support checks (e.g., 14.4\%--32.8\% coverage at 0.00\%--5.85\% FCR) can proceed without redundant radiation, while abstention triggers a targeted limited-FOV CBCT strictly where hidden anatomy can flip safety. Analogously, in drug-discovery Design--Make--Test--Analyze (DMTA) cycles, ProofSci4D V2 routes wet-lab $\log D$ or $\mathrm{IC}_{50}$ assay budget directly to the thin-margin false-consensus traps clustered along chemical decision boundaries (Fig.~\ref{fig:universal}e), cutting Lipophilicity false certifications by 93.8\%.
+
+\subsection{Limitations and Threats to Validity}
+We emphasize four explicit boundaries of the present study:
+\begin{enumerate}[leftmargin=1.2em]
+    \item \textbf{Crown Truncation Proxy vs.\ Paired IOS--CBCT:} Truncating CBCT tooth labels at 4--6\,mm isolates hidden-root ambiguity cleanly without optical scan noise; although Study~9 confirms robustness under 0.25--1.0\,mm 3D registration jitter, prospective validation on paired clinical IOS--CBCT cohorts remains essential.
+    \item \textbf{Known Mandibular Canal Localization:} Isolating root non-identifiability assumes known ipsilateral canal geometry; when canal position itself is uncertain from 2D panoramic radiographs, false-consensus risk will be even higher.
+    \item \textbf{Rigid-Body 4D Intrusion vs.\ Longitudinal Remodeling:} Study~5 models rigid-body aligner intrusion rather than finite-element periodontal ligament biomechanics or longitudinal follow-up CBCTs.
+    \item \textbf{Reliability--Coverage Trade-Off:} Achieving 0.00\% FCR on \texttt{Deep\_3D\_Ensemble\_6} (14.4\% coverage) or 5.85\% FCR on non-parametric donors (32.8\% coverage) requires abstaining on ambiguous patients---clinically appropriate when abstention serves as a safety referral trigger rather than an uncertified default.
+\end{enumerate}
+
+%=============================================================================
+\section{Conclusion}
+%=============================================================================
+Across 527 real 3D CBCT scans and 5,713 real wet-lab molecules (6,234 total instances), we proved that partial observability induces pervasive rank reversals (24.8\%), that $30\times$ cohort scaling and modern PyTorch 3D neural ensembles still incur 10.9\%--13.6\% unanimous false consensus, that sharper 3D reconstruction can monotonically degrade clinical decision reliability ($\rho=-1.00$), and that ProofSci4D V2 acts as a model-agnostic safety layer cutting PyTorch Deep Ensemble FCR to \textbf{0.00\%} ($p=2.33\times 10^{-10}$), 4D intrusion false-safe FCR to \textbf{0.00\%}, and wet-lab Lipophilicity FCR to \textbf{2.60\%} ($p=1.15\times 10^{-41}$).
 
 \bibliographystyle{IEEEtran}
 \bibliography{../references}
+
+\begin{IEEEbiographynophoto}{Max Yuan}
+is an independent researcher in digital dentistry, 3D/4D medical image analysis, and trustworthy scientific AI in Hong Kong SAR, China. His research focuses on partial observability, counterfactual anatomical world modeling, multimodal CBCT--IOS registration, and verifiable decision-aware AI agents for clinical planning and AI-driven drug discovery.
+\end{IEEEbiographynophoto}
 
 \end{document}
