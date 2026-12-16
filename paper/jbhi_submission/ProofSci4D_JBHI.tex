@@ -11,6 +11,7 @@
 \usepackage{enumitem}
 \usepackage{cite}
 \usepackage{xcolor}
+\usepackage{colortbl}
 
 \newtheorem{definition}{Definition}
 \newtheorem{proposition}{Proposition}
@@ -77,7 +78,7 @@ Paradigm / Representative Works & Multi-World & Support Guard & 4D Horizon & Act
 Prob.\ Seg.\ \& Ensembles~\cite{lakshminarayanan2017ensembles,kohl2018probunet,baumgartner2019phiseg} & Yes & No & No & No \\
 Selective \& Conformal~\cite{geifman2017selective,geifman2019selectivenet,angelopoulos2023conformal} & Partial & No & No & No \\
 Multi-Fidelity / VoI~\cite{howard1966voi,kandasamy2017mfbo,griffiths2024gauche} & Partial & No & No & Yes \\
-\textbf{ProofSci4D V2 (Ours)} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\
+\rowcolor{gray!14} \textbf{ProofSci4D V2 (Ours)} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -230,7 +231,7 @@ Crown-Only & 398 & 131 & 0 & 24.76\% & 24.76\% \\
 Naive 6-Donor Cons. & 205 & 25 & 299 & 10.87\% & 4.73\% \\
 Random Query (20\%) & 186 & 21 & 322 & 10.48\% & 3.97\% \\
 VoI/\$ Query (20\%) & 170 & 14 & 345 & 7.61\% & 2.65\% \\
-\textbf{ProofSci4D V2} & 162 & \textbf{10} & 357 & \textbf{5.81\%} & \textbf{1.89\%} \\
+\rowcolor{gray!14} \textbf{ProofSci4D V2} & 162 & \textbf{10} & 357 & \textbf{5.81\%} & \textbf{1.89\%} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -267,8 +268,8 @@ Model (Zero Patient Leakage) & Chamfer (mm) & Rel.\ ($\uparrow$) & FCR ($\downar
 \texttt{Ridge\_Crown2Root} (5-fold) & 1.908 & 74.09\% & 25.91\% & 100\% \\
 \texttt{Mean\_Root\_Template} & 2.090 & 75.43\% & 24.57\% & 100\% \\
 \midrule
-\textbf{ProofSci4D V2 (Non-Param+VoI)} & \textbf{0.857} & \textbf{94.15\%} & \textbf{5.85\%} & 32.8\% \\
-\textbf{ProofSci4D V2 + Deep\_3D\_Ens\_6} & 1.293 & \textbf{100.0\%} & \textbf{0.00\%} & 14.4\% \\
+\rowcolor{gray!14} \textbf{ProofSci4D V2 (Non-Param+VoI)} & \textbf{0.857} & \underline{94.15\%} & \underline{5.85\%} & 32.8\% \\
+\rowcolor{gray!14} \textbf{ProofSci4D V2 + Deep\_3D\_Ens\_6} & 1.293 & \textbf{100.0\%} & \textbf{0.00\%} & 14.4\% \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -368,7 +369,7 @@ Non-Parametric 6-Donor + KDTree & 0 & 111.70 & 9.0 / s \\
 Bayesian PCA-Gaussian ($K=12$) & 24.9K & 18.40 & 54.3 / s \\
 PyTorch \texttt{Deep\_3D\_CVAE} ($K=6$) & 1.37M & 14.36 & 69.6 / s \\
 PyTorch \texttt{Deep\_3D\_Ensemble\_6} & 2.59M & 14.35 & 69.7 / s \\
-\textbf{ProofSci4D V2 Guard Overhead} & \textbf{0} & \textbf{+0.08} & \textbf{$<0.6\%$ cost} \\
+\rowcolor{gray!14} \textbf{ProofSci4D V2 Guard Overhead} & \textbf{0} & \textbf{+0.08} & \textbf{$<0.6\%$ cost} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -405,7 +406,7 @@ Classic Ensemble Uncertainty ($\mathrm{Std}(\Delta_k)$) & 0.6181 \\
 ProofSci4D V2 (Observable Only: Margin + Conflict) & 0.6185 \\
 Missing-World Height Out-of-Support & 0.6322 \\
 Input Crown OOD Distance & 0.6418 \\
-\textbf{ProofSci4D V2 Full Support (Margin + Conflict + Height)} & \textbf{0.6699} \\
+\rowcolor{gray!14} \textbf{ProofSci4D V2 Full Support (Margin + Conflict + Height)} & \textbf{0.6699} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -424,7 +425,7 @@ Naive 6-Donor Consensus & 229 & 44.0\% & 25 & 10.92\% & --- \\
 + Height Support Only & 173 & 33.2\% & 13 & 7.51\% & $4.88\times 10^{-4}$ \\
 + Margin ($\ge 1.5$\,mm) Only & 51 & 9.8\% & 3 & 5.88\% & $4.77\times 10^{-7}$ \\
 + Margin + Conflict & 50 & 9.6\% & 3 & 6.00\% & $4.77\times 10^{-7}$ \\
-\textbf{V2 Strict (All 3 Guards)} & 31 & 6.0\% & \textbf{0} & \textbf{0.00\%} & $\mathbf{5.96\times 10^{-8}}$ \\
+\rowcolor{gray!14} \textbf{V2 Strict (All 3 Guards)} & 31 & 6.0\% & \textbf{0} & \textbf{0.00\%} & $\mathbf{5.96\times 10^{-8}}$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
