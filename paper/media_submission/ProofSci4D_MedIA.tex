@@ -368,6 +368,13 @@ Wet-Lab AIDD — MoleculeNet ESOL (PyTorch Mol Deep Ensemble) & 1,128 & 9.51\% (
 
 \begin{figure}[t]
 \centering
+\includegraphics[width=0.98\textwidth]{../../results/v2_tf3/fig_v2_multiorgan_sbdd.pdf}
+\caption{\textbf{Multi-organ 3D clinical imaging, 3D structure-based drug design, and unified 7-benchmark FCR collapse ($N=11{,}911$ real instances).} (\textbf{a}) LIDC-IDRI 3D lung CT nodule: observed 2D central slice ($z=14$) vs.\ hidden 3D MIP ($2.09\%\rightarrow 0.00\%$ FCR). (\textbf{b}) IntrA 3D brain MRA aneurysm: observed 2D slice vs.\ hidden 3D vessel MIP ($7.05\%\rightarrow 2.70\%$ FCR, $p=1.2\times 10^{-4}$). (\textbf{c}) 3D RCSB PDB crystal pocket (\texttt{6M0J}) overlaid with 12 RDKit ETKDGv3 ligand conformers ($40.8\%\rightarrow 9.1\%$ FCR, $p=3.8\times 10^{-6}$). (\textbf{d}) Horizontal dumbbell plot summarizing naive vs.\ ProofSci4D FCR across all 7 real benchmarks.}
+\label{fig:multiorgan}
+\end{figure}
+
+\begin{figure}[t]
+\centering
 \includegraphics[width=0.98\textwidth]{../../results/v2_tf3/fig_v2_universal_cvae_aidd.pdf}
 \caption{\textbf{PyTorch 3D deep baselines, cross-domain AIDD universality, and real RDKit molecular counterexamples.} (\textbf{a}) Bayesian PCA paradox vs.\ PyTorch \texttt{Deep\_3D\_CVAE} and \texttt{Deep\_3D\_Ensemble\_6} ($0.0\%$ FCR with V2 guard). (\textbf{b}) Cross-domain FCR collapse. (\textbf{c}) Cross-domain VoI/\$ Pareto curves. (\textbf{d}) Real RDKit 2D molecular counterexample: Clonazepam (\texttt{CHEMBL452}, $\log D=3.72$, UNSAFE) vs.\ LSSO counterfactuals Valdecoxib (\texttt{CHEMBL865}) and \texttt{CHEMBL1398535}. (\textbf{e}) 4,200-molecule wet-lab $\log D$ chemical-space landscape.}
 \label{fig:universal}
