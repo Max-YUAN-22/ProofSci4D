@@ -4,7 +4,7 @@
 Editor-in-Chief, *IEEE Journal of Biomedical and Health Informatics* (IEEE JBHI)  
 **Date:** December 17, 2026  
 **Manuscript Title:** *Beyond Consensus: Verifiable Scientific Decision-Making under Partial Observability in Biomedical AI*  
-**Author:** Max Yuan  
+**Author:** Max Yuan (University of Macau, Macau SAR, China)  
 **Manuscript Length:** 10 pages (IEEEtran two-column; within IEEE JBHI's 10-page free limit)  
 **Publishing Model:** Traditional / Subscription (Hybrid, \$0 APC)  
 **Open-Source Code & Audit Logs:** https://github.com/Max-YUAN-22/ProofSci4D
