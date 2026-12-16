@@ -17,6 +17,12 @@
 \newtheorem{proposition}{Proposition}
 \newtheorem{theorem}{Theorem}
 
+\setlength{\textfloatsep}{6pt plus 1.5pt minus 2pt}
+\setlength{\dbltextfloatsep}{6pt plus 1.5pt minus 2pt}
+\setlength{\floatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{1pt}
+
 \begin{document}
 
 \title{Beyond Consensus: Verifiable Scientific Decision-Making under Partial Observability in Biomedical AI}
@@ -190,16 +196,30 @@ All predicted roots are rigidly grafted onto each held-out patient's immutable 5
 %=============================================================================
 To verify domain- and model-independent universality across organs, modalities, and architectures, we benchmarked \textbf{eight SOTA uncertainty quantification (UQ) and selective-prediction methods} across \textbf{seven real multimodal cohorts} totaling \textbf{11,911 real instances} (Fig.~\ref{fig:v2_tf3}, Table~\ref{tab:crossdomain}):
 \begin{itemize}[leftmargin=1.2em]
-    \item \textbf{Multi-Organ 3D Clinical Imaging (\texttt{MedMNIST3D}~\cite{yang2023medmnist}):} On \textbf{IntrA 3D Brain MRA vessel/aneurysm segments} (\texttt{VesselMNIST3D}, $N=1{,}908$; 382 test) and \textbf{LIDC-IDRI 3D Lung CT nodule crops} (\texttt{NoduleMNIST3D}, $N=1{,}633$; 310 test), with all thresholds calibrated strictly on the official validation split, \textbf{ProofSci4D achieves 0.00\% FCR (0/69; exact Clopper--Pearson 95\% UCB 4.25\%) and the lowest AURC (0.0604) of all eight SOTA methods on Brain MRA}---outperforming all seven baselines even at \textbf{exact matched coverage $k^*=69$} (vs.\ 1.45\% Deep Ensemble/Conformal, 4.35\% Evidential DL, 5.80\% Temp.\ Scaling, 10.14\% MC-Dropout). Furthermore, 20\% VoI-prioritized 2D$\rightarrow$3D volume acquisition cuts unanimous 2D MRA error by 30\% (5.35\%$\rightarrow$3.74\% vs.\ 5.32\% random). On Lung CT, ProofSci4D achieves the lowest operating FCR (\textbf{1.28\%}, 1/78; $p=3.91\times 10^{-3}$ vs.\ Deep Ensemble 5.26\%; AURC 0.0430 vs.\ 0.0438).
+    \item \textbf{Multi-Organ 3D Clinical Imaging (\texttt{MedMNIST3D}~\cite{yang2023medmnist}; Single-Slice Partial-Observability Protocol):} On \textbf{IntrA 3D Brain MRA vessel/aneurysm segments} (\texttt{VesselMNIST3D}, $N=1{,}908$; 1,335 train / 191 val / 382 test) and \textbf{LIDC-IDRI 3D Lung CT nodule crops} (\texttt{NoduleMNIST3D}, $N=1{,}633$; 1,158 train / 165 val / 310 test), partial-observability models receive \emph{only the central 2D axial slice} ($z=14$, 3.6\% of 3D voxels, concealing 27 volumetric slices), while a Full 3D Volumetric CNN serves as the 100\%-visibility reference (13.87\% CT and 10.47\% MRA test error; Fig.~\ref{fig:multiorgan}). All thresholds, temperature $T^*$, conformal quantiles $\hat{q}_\alpha$, and ProofSci4D guards are calibrated strictly on the official validation split. \textbf{ProofSci4D achieves 0.00\% FCR (0/69; exact Clopper--Pearson 95\% UCB 4.25\%) and the lowest AURC (0.0604) of all eight SOTA methods on Brain MRA}---outperforming all seven baselines even at \textbf{exact matched coverage $k^*=69$} (vs.\ 1.45\% Deep Ensemble/Conformal, 4.35\% Evidential DL, 5.80\% Temp.\ Scaling, 10.14\% MC-Dropout). Moreover, 20\% VoI-prioritized 2D$\rightarrow$3D volume acquisition cuts unanimous 2D MRA error by 30\% (5.35\%$\rightarrow$3.74\% vs.\ 5.32\% random; Fig.~\ref{fig:multiorgan}C). On Lung CT, ProofSci4D achieves the lowest operating FCR (\textbf{1.28\%}, 1/78; $p=3.91\times 10^{-3}$ vs.\ Deep Ensemble 5.26\%; AURC 0.0430 vs.\ 0.0438).
     \item \textbf{3D Steric-Clash Auditing (10 Real RCSB PDB~\cite{berman2000pdb} Pockets $\times$ 100 Ligands $\times$ 12 RDKit ETKDGv3 Conformers = 1,000 Pairs):} Static single-conformer docking incurs \textbf{77.69\%} false-safe steric clash rate ($<2.2\,\text{\AA}$) and naive 6-conformer consensus incurs \textbf{40.82\%} FCR (20/49), whereas ProofSci4D cuts FCR to \textbf{9.09\%} (1/11; $p=3.81\times 10^{-6}$).
     \item \textbf{Wet-Lab Molecular AIDD ($N=6{,}841$; 5-Fold Bemis--Murcko Scaffold-Grouped CV with Internal Fold Calibration):} Across MoleculeNet~\cite{wu2018moleculenet,subramanian2016bace} \textbf{BACE-1} ($N=1{,}513$; activity-cliff \textbf{OR $=2.19$}, Fisher $p=3.44\times 10^{-5}$), \textbf{Lipophilicity} ($N=4{,}200$), and \textbf{ESOL} ($N=1{,}128$), ProofSci4D achieves the \textbf{lowest AURC of all eight SOTA methods} on \textbf{BACE-1 (0.1019 vs.\ 0.1056 Split Conformal, 0.1146 Deep Ensemble)} and \textbf{Lipophilicity (0.0718 vs.\ 0.0741 Split Conformal, 0.0784 Deep Ensemble)}, and beats Split Conformal and Deep Ensemble at \textbf{exact matched coverage $k^*=225$} on BACE-1 (4.44\% vs.\ 5.78\%--6.22\%). On small tabular ESOL, tree-based Random Forest achieves low variance (0.54\% FCR), while ProofSci4D achieves 0.00\% (0/103) at matched coverage $k^*=103$ and cuts Deep Ensemble certified errors from 96 to 3 ($p=2.02\times 10^{-28}$).
 \end{itemize}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.95\textwidth]{../../results/v2_tf3/fig_v3_universal_sota_atlas.pdf}
-\caption{\textbf{Universal Biomedical AI Benchmark Atlas: ProofSci4D vs.\ 7 SOTA UQ \& Selective-Prediction Methods ($N=11{,}911$).} (\textbf{A}) 5-domain $\times$ 7-cohort partial-observability bubble atlas. (\textbf{B}) Master 8-method $\times$ 6-benchmark FCR heatmap calibrated strictly on validation/internal folds, annotated with exact two-sided McNemar significance stars vs.\ ProofSci4D ($^*p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$). (\textbf{C1--C2}) Real selective Risk--Coverage curves on 3D Brain MRA ($N=1{,}908$) and wet-lab Lipophilicity ($N=4{,}200$). (\textbf{D}) Master 7-benchmark dumbbell summary (64\%--100\% FCR elimination).}
+\includegraphics[width=0.94\textwidth]{../../results/v2_tf3/fig_jbhi_fig2_sota_atlas.pdf}
+\caption{\textbf{Universal 8-Method SOTA Benchmark Across 7 Real Biomedical Cohorts ($N=11{,}911$).} (\textbf{A}) Master 8-method $\times$ 6-benchmark certified FCR (\%) heatmap calibrated strictly on held-out validation/internal folds, annotated with exact two-sided McNemar stars vs.\ ProofSci4D. (\textbf{B}) Real selective Risk--Coverage curves on 3D Brain MRA (\texttt{VesselMNIST3D}, $N=1{,}908$; best AURC 0.0604, 0.00\% FCR). (\textbf{C}) Master 7-cohort dumbbell summary showing 64\%--100\% FCR elimination.}
 \label{fig:v2_tf3}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{../../results/v2_tf3/fig_jbhi_fig3_aidd_counterexamples.pdf}
+\caption{\textbf{Wet-Lab AIDD Counterexamples, Selective Risk--Coverage, and 3D Structural Auditing.} (\textbf{A}) Real RDKit 2D molecular false-consensus trap: Clonazepam (\texttt{CHEMBL452}, wet-lab $\log D=3.72$, fails $\log D\le 3.0$ filter) vs.\ LSSO counterfactual Valdecoxib (\texttt{CHEMBL865}, $\log D=2.37$, PASS) where a 6-member ensemble unanimously predicts PASS. (\textbf{B}) Lipophilicity Risk--Coverage curves ($N=4{,}200$; ProofSci4D achieves lowest AURC 0.0718; BACE-1 activity-cliff OR$=2.19$). (\textbf{C}) Real 3D RCSB PDB pocket (\texttt{6M0J}) overlaid with 12 RDKit ETKDGv3 conformers ($40.8\%\rightarrow 9.1\%$ FCR, $p=3.8\times 10^{-6}$).}
+\label{fig:universal}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../../results/v2_tf3/fig_jbhi_fig4_multiorgan_3d.pdf}
+\caption{\textbf{Multi-Organ 3D Partial Observability (Single 2D Axial Slice vs.\ Hidden 3D Volume) and Active 2D$\rightarrow$3D Evidence Recovery.} (\textbf{A1--A2}) LIDC-IDRI 3D lung CT nodule crop (\texttt{NoduleMNIST3D}, $N=1{,}633$): observed central slice ($z=14$, 3.6\% voxels) vs.\ hidden 3D MIP ($5.26\%\rightarrow 1.28\%$ FCR). (\textbf{B1--B2}) IntrA 3D brain MRA vessel/aneurysm segment (\texttt{VesselMNIST3D}, $N=1{,}908$): observed 2D slice vs.\ hidden 3D MIP ($5.35\%\rightarrow 0.00\%$ FCR). (\textbf{C}) Active 2D$\rightarrow$3D evidence recovery on unanimous 2D Brain MRA cases: 20\% ProofSci4D VoI acquisition cuts error by 30\% ($5.35\%\rightarrow 3.74\%$ vs.\ 5.32\% random).}
+\label{fig:multiorgan}
 \end{figure*}
 
 \begin{table*}[t]
@@ -336,12 +356,7 @@ Model (Zero Patient Leakage) & Chamfer (mm) & Rel.\ ($\uparrow$) & FCR ($\downar
 \end{tabular}}
 \end{table}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{../../results/v2_tf3/fig_v2_3d_counterexamples.pdf}
-\caption{\textbf{Unseen 3D false-consensus counterexamples (\texttt{F\_059\_R}, \texttt{P\_338\_R}) in lateral buccal view.} Left: true complete CBCT (M2 closer to red canal). Right: identical immutable 5\,mm crown paired with matched donor roots where all 6 worlds unanimously predict M1 closer (flipping \texttt{P\_338\_R} by $7.68\,\mathrm{mm}$).}
-\label{fig:3d_ce}
-\end{figure}
+% (3D Counterexample merged into unified Fig.~\ref{fig:4d_horizon})
 
 \subsection{Study 5: 4D Orthodontic Intrusion Horizon ($T^*$)}
 \label{sec:s5}
@@ -367,16 +382,9 @@ $t=16$ (4\,mm) & 11.1\% & 80.2\% & 36 & 22.22\% (8) & \textbf{0.00\%} (0/7) \\
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{../../results/v2_tf3/fig_v2_4d_horizon.pdf}
-\caption{\textbf{4D Decision Reliability Horizon ($T^*$) and dual 2D stage $\times$ safety-threshold FCR heatmaps ($N=521$ unseen CBCTs).} (\textbf{a}) Survival of conflict-free patients ($T^*>t$) vs.\ true nerve-canal breach ($<1.5\,\mathrm{mm}$) across $0$--$4.0\,\mathrm{mm}$ intrusion. (\textbf{b}) 2D heatmap of naive 6-donor unanimous safe false-safe FCR (\%) across intrusion depth and safety threshold $\tau_{\mathrm{safe}}\in[1.0,2.5]\,\mathrm{mm}$. (\textbf{c}) ProofSci4D V2 guarded false-safe FCR (\%) on the identical color scale, collapsing deep-intrusion breach cells to 0.0\%.}
-\label{fig:4d_horizon}
-\end{figure*}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.92\textwidth]{../../results/v2_tf3/fig_v2_universal_cvae_aidd.pdf}
-\caption{\textbf{PyTorch 3D deep baselines, cross-domain wet-lab AIDD universality, and real RDKit molecular counterexamples.} (\textbf{a}) 5-fold Bayesian PCA-Gaussian paradox ($K=6\rightarrow 24$: $20.7\%\rightarrow 32.6\%$) alongside PyTorch \texttt{Deep\_3D\_CVAE} (13.6\%) and \texttt{Deep\_3D\_Ensemble\_6} (10.9\% $\rightarrow$ 0.0\% with V2 guard, $p=2.3\times 10^{-10}$). (\textbf{b}) Cross-domain FCR reduction. (\textbf{c}) Cross-domain VoI/\$ Pareto curves. (\textbf{d}) Real RDKit 2D molecular counterexample: Clonazepam (\texttt{CHEMBL452}, $\log D=3.72$, fails $\log D\le 3.0$ filter) vs.\ LSSO counterfactuals Valdecoxib (\texttt{CHEMBL865}) and \texttt{CHEMBL1398535}. (\textbf{e}) 4,200-molecule wet-lab $\log D$ chemical-space landscape.}
-\label{fig:universal}
+\includegraphics[width=0.94\textwidth]{../../results/v2_tf3/fig_jbhi_fig5_dental_3d_4d.pdf}
+\caption{\textbf{Mechanistic 3D/4D Dental CBCT Counterexample and 4D Orthodontic Intrusion Horizon ($N=521$ Unseen).} (\textbf{A}) Real unseen 3D CBCT counterexample (\texttt{F\_059\_R}): identical immutable 5\,mm visible crown conceals divergent sub-gingival roots where 6/6 worlds unanimously flip molar--canal proximity. (\textbf{B}) 16-stage 4D molar intrusion ($0\rightarrow 4.0\,\mathrm{mm}$, $\tau_{\mathrm{safe}}=1.5\,\mathrm{mm}$): 88.87\% of hemijaws hit conflict while ProofSci4D collapses 4D false-safe FCR from 11.63\%--22.22\% down to \textbf{0.00\%} at 2.0 and 4.0\,mm.}
+\label{fig:4d_horizon}\label{fig:3d_ce}
 \end{figure*}
 
 %=============================================================================
@@ -484,8 +492,8 @@ $2.5$\,mm & 32 & 28.12\% (9) & 8 & \textbf{0.00\%} (0) \\
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{../../results/v2_tf3/fig_v2_media_bestpaper_audit.pdf}
-\caption{\textbf{Selective risk--coverage, component ablation, and clinical registration noise robustness ($N=521$ unseen CBCTs).} (\textbf{a}) Selective risk--coverage curves (AURC). (\textbf{b}) Component-by-component ablation of Algorithm~\ref{alg:proofsci4d} reaching 0.0\% FCR ($p=6.0\times 10^{-8}$). (\textbf{c}) IOS--CBCT registration jitter stress test ($\sigma=0$--$1.0\,\mathrm{mm}$, mean $\pm$ s.d.).}
+\includegraphics[width=\textwidth]{../../results/v2_tf3/fig_jbhi_fig6_ablation_robustness.pdf}
+\caption{\textbf{Selective Calibration (AURC), Component Ablation, and Clinical Registration Noise Robustness ($N=521$ Unseen CBCTs).} (\textbf{A}) Selective Risk--Coverage curves (ProofSci4D achieves lowest AURC 0.1253). (\textbf{B}) Monotonic component ablation of Algorithm~\ref{alg:proofsci4d} reaching 0.00\% FCR ($p=5.96\times 10^{-8}$). (\textbf{C}) Clinical IOS--CBCT 3D registration jitter stress test ($\sigma=0$--$1.0\,\mathrm{mm}$, 25 trials; $>70\%$ FCR reduction across clinical 0.25--0.50\,mm noise at $+0.08\,\mathrm{ms}$ overhead).}
 \label{fig:media_audit}
 \end{figure*}
 
