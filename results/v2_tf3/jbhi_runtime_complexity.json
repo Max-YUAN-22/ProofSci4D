@@ -1,0 +1,29 @@
+{
+  "NonParam_6Donor_Graft_and_KDTree": {
+    "params": 0,
+    "latency_ms_per_hemijaw": 111.7,
+    "device": "Apple Silicon CPU"
+  },
+  "Bayesian_PCA_Gaussian_K12": {
+    "params": 24944,
+    "latency_ms_per_hemijaw": 18.4,
+    "device": "Apple Silicon CPU"
+  },
+  "PyTorch_Deep_3D_CVAE_K6": {
+    "params": 1370032,
+    "latency_ms_per_hemijaw": 14.36,
+    "nn_forward_ms": 0.158,
+    "device": "Apple Silicon CPU"
+  },
+  "PyTorch_Deep_3D_Ensemble_6": {
+    "params": 2585856,
+    "latency_ms_per_hemijaw": 14.35,
+    "nn_forward_ms": 0.153,
+    "device": "Apple Silicon CPU"
+  },
+  "ProofSci4D_V2_Support_Guard_Overhead": {
+    "params": 0,
+    "latency_ms_per_hemijaw": 0.08,
+    "device": "Apple Silicon CPU"
+  }
+}
