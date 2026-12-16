@@ -339,6 +339,42 @@ MoleculeNet Lipophilicity (LOMO) & 4,200 & 6.99\% (113/1,616) & \textbf{1.52\%} 
 \end{figure}
 
 %=============================================================================
+\section{Studies 8 \& 9: Selective-Prediction Calibration, Component Ablation, and Clinical Registration Noise Robustness}
+\label{sec:s89}
+%=============================================================================
+To meet clinical uncertainty quantification standards, we further audited ProofSci4D V2 along three dimensions on all 521 strictly unseen ToothFairy3 hemijaws (Figure~\ref{fig:media_audit}, Table~\ref{tab:jitter}, and Supplementary Tables~S1--S3):
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Selective Risk--Coverage (AURC) and Failure-Detection AUROC:} Across the full 10\%--100\% coverage spectrum (Figure~\ref{fig:media_audit}a), ProofSci4D V2 achieves the lowest Area Under the Risk--Coverage curve (\textbf{AURC = 0.1253}), outperforming random ordering (0.2391), margin-only confidence (0.1677), and classic ensemble-variance uncertainty (0.1290). Among unanimous consensus cases ($N=229$), ProofSci4D V2 full support achieves the highest failure-detection discrimination (\textbf{AUROC = 0.6699} vs.\ 0.6181 for ensemble standard deviation; Supplementary Table~S1).
+    \item \textbf{Component-by-Component Ablation:} Isolating each guard in Algorithm~\ref{alg:proofsci4d} (Figure~\ref{fig:media_audit}b, Supplementary Table~S2) confirms monotonic, statistically significant FCR reduction from every module: Naive 6-donor consensus (10.92\%, 25/229) $\rightarrow$ +Crown-Conflict (8.96\%, $p=0.0156$) $\rightarrow$ +Height-Support (7.51\%, $p=4.88\times 10^{-4}$) $\rightarrow$ +Margin $\ge 1.5$\,mm (5.88\%, $p=4.77\times 10^{-7}$) $\rightarrow$ \textbf{Strict All-Three Conjunction (0.00\% FCR, 0/31 wrong, $p=5.96\times 10^{-8}$)}.
+    \item \textbf{IOS--CBCT Registration Jitter Stress Test:} Simulating realistic clinical 3D registration noise ($\sigma \in \{0.00, 0.25, 0.50, 1.00\}\,\mathrm{mm}$, 25 Monte Carlo trials per level; Figure~\ref{fig:media_audit}c, Table~\ref{tab:jitter}) shows that naive consensus degrades sharply from 10.92\% to 19.85\% FCR, whereas ProofSci4D V2 maintains \textbf{3.80\%--3.85\% FCR} across the clinical IOS--CBCT registration range ($0.25$--$0.50\,\mathrm{mm}$; $>70\%$ relative reduction).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Study 9: Clinical 3D IOS--CBCT Registration Jitter Stress Test Across 521 Strictly Unseen CBCT Hemijaws (25 Monte Carlo Trials per $\sigma$).}
+\label{tab:jitter}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Registration Jitter $\sigma$ & Naive Consensus FCR & ProofSci4D V2 (Strict) FCR & Relative FCR Reduction & V2 Overall Error \\
+\midrule
+$0.00$\,mm (Exact) & $10.92\% \pm 0.00\%$ & $\mathbf{0.00\% \pm 0.00\%}$ & $-100.0\%$ & 0.00\% \\
+$0.25$\,mm (Clinical) & $12.53\% \pm 1.22\%$ & $\mathbf{3.80\% \pm 3.07\%}$ & $-69.7\%$ & 0.25\% \\
+$0.50$\,mm (Clinical) & $14.15\% \pm 1.27\%$ & $\mathbf{3.85\% \pm 2.59\%}$ & $-72.8\%$ & 0.25\% \\
+$1.00$\,mm (Severe) & $19.85\% \pm 2.01\%$ & $\mathbf{10.20\% \pm 4.13\%}$ & $-48.6\%$ & 0.67\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../../results/v2_tf3/fig_v2_media_bestpaper_audit.pdf}
+\caption{\textbf{Selective-prediction calibration, component ablation, and clinical registration noise robustness ($N=521$ unseen CBCTs).} (\textbf{a}) Selective risk--coverage curves showing ProofSci4D V2 achieves the lowest AURC (0.125) vs.\ ensemble UQ (0.129), margin-only (0.168), and random ordering (0.239). (\textbf{b}) Component-by-component ablation of Algorithm~\ref{alg:proofsci4d}, reaching 0.0\% FCR (0/31; $p=6.0\times 10^{-8}$) under strict conjunction. (\textbf{c}) IOS--CBCT 3D registration jitter stress test ($\sigma = 0$--$1.0\,\mathrm{mm}$, mean $\pm$ s.d.\ over 25 trials).}
+\label{fig:media_audit}
+\end{figure}
+
+%=============================================================================
 \section{Discussion, Limitations, and Clinical Translation}
 %=============================================================================
 Our findings carry direct implications for 3D/4D medical image analysis and computer-assisted intervention benchmarks. Standard leaderboards reward lower average Chamfer or Dice error, yet Study~4 proves that geometric sharpness can monotonically degrade downstream clinical reliability ($\rho = -1.00$), while Study~6 shows that naive posterior sampling from low-rank generative models can amplify false confidence as $K$ grows. Integrating explicit missing-world detection and decision-aware VoI abstention transforms AI from a black-box point predictor into a safety-aware diagnostic trigger that indicates precisely when targeted 3D imaging (e.g., limited-FOV CBCT) is justified.

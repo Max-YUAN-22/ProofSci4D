@@ -1,0 +1,89 @@
+%% Supplementary Material for Medical Image Analysis (MedIA)
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\title{\textbf{Supplementary Material}\\[4pt]
+\large Beyond Consensus: Detecting Missing Anatomical Hypotheses, 3D Reconstruction--Decision Inversion, and 4D Decision Horizons under Partial Observability}
+\author{Max Yuan}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Failure-Detection AUROC on Unanimous False Consensus ($N=229$ Unseen)}
+Table~\ref{tab:s1_auroc} compares single-signal uncertainty proxies against ProofSci4D V2 for detecting which unanimous 6-donor consensus cases ($N=229$ strictly unseen ToothFairy3 hemijaws; 25 true False Consensus failures) are actually wrong. Classic ensemble variance (\texttt{Ensemble\_Std\_UQ}) achieves only 0.6181 AUROC, whereas combining observable thin margin, crown--consensus conflict, and missing-world height support (\texttt{ProofSci4D\_V2\_Full\_Support}) achieves the highest discrimination (0.6699 AUROC).
+
+\begin{table}[h]
+\centering
+\caption{Failure-detection AUROC among unanimous 6-donor consensus hemijaws ($N=229$ unseen, 25 false consensus).}
+\label{tab:s1_auroc}
+\small
+\begin{tabular}{lc}
+\toprule
+Failure-Risk Score & AUROC ($\uparrow$) \\
+\midrule
+Thin Counterfactual Margin ($-\min_k |\Delta_k|$) & 0.5743 \\
+Crown--Consensus Conflict ($\mathbb{I}[S_{\mathrm{crown}}\neq \hat{s}]$) & 0.5885 \\
+Classic Ensemble Uncertainty ($\mathrm{Std}(\Delta_k)$) & 0.6181 \\
+ProofSci4D V2 (Observable Only: Margin + Conflict) & 0.6185 \\
+Missing-World Height Out-of-Support & 0.6322 \\
+Input Crown OOD Distance & 0.6418 \\
+\textbf{ProofSci4D V2 Full Support (Margin + Conflict + Height OOS)} & \textbf{0.6699} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Full Component-by-Component Ablation of Algorithm~1 ($N=521$ Unseen)}
+Table~\ref{tab:s2_ablation} isolates each individual guard in Algorithm~1. Every single component yields a statistically significant reduction in wrong certifications on the 521 strictly unseen hemijaws, and their strict conjunction eliminates False Consensus completely (0/31 FCR, two-sided exact McNemar $p=5.96\times 10^{-8}$).
+
+\begin{table}[h]
+\centering
+\caption{Component-by-component ablation of ProofSci4D V2 guards on 521 strictly unseen ToothFairy3 hemijaws.}
+\label{tab:s2_ablation}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Configuration & Certified ($n$) & Coverage & Wrong & FCR ($\downarrow$) & McNemar $p$ vs.\ Naive \\
+\midrule
+Naive 6-Donor Consensus & 229 & 44.0\% & 25 & 10.92\% & --- \\
++ Crown--Consensus Conflict Only & 201 & 38.6\% & 18 & 8.96\% & $1.56\times 10^{-2}$ \\
++ Height Support Guard Only & 173 & 33.2\% & 13 & 7.51\% & $4.88\times 10^{-4}$ \\
++ Margin Guard ($\ge 1.5$\,mm) Only & 51 & 9.8\% & 3 & 5.88\% & $4.77\times 10^{-7}$ \\
++ Margin ($\ge 1.5$\,mm) + Conflict & 50 & 9.6\% & 3 & 6.00\% & $4.77\times 10^{-7}$ \\
+\textbf{ProofSci4D V2 Strict (All 3 Guards)} & 31 & 6.0\% & \textbf{0} & \textbf{0.00\%} & $\mathbf{5.96\times 10^{-8}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Clinical Robustness: 4D Safety-Threshold Sensitivity ($\tau_{\mathrm{safe}} \in [1.0, 2.5]\,\mathrm{mm}$)}
+Table~\ref{tab:s3_thresh} sweeps the clinical mandibular nerve-canal safety threshold $\tau_{\mathrm{safe}}$ under $2.0\,\mathrm{mm}$ vertical intrusion (conservative lower-bound vertical clearance) across all 521 unseen hemijaws. ProofSci4D V2 consistently reduces false-safe certification rates across every clinically plausible margin threshold.
+
+\begin{table}[h]
+\centering
+\caption{4D safety-threshold sensitivity at $2.0\,\mathrm{mm}$ intrusion across 521 strictly unseen ToothFairy3 hemijaws.}
+\label{tab:s3_thresh}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Safety Threshold $\tau_{\mathrm{safe}}$ & Naive Safe ($n$) & Naive False-Safe FCR & V2 Guarded ($n$) & \textbf{V2 False-Safe FCR} \\
+\midrule
+$1.0$\,mm & 89 & 13.48\% (12/89) & 28 & \textbf{3.57\%} (1/28) \\
+$1.5$\,mm & 68 & 16.18\% (11/68) & 21 & \textbf{14.29\%} (3/21) \\
+$2.0$\,mm & 49 & 28.57\% (14/49) & 13 & \textbf{7.69\%} (1/13) \\
+$2.5$\,mm & 32 & 28.12\% (9/32) & 8 & \textbf{0.00\%} (0/8) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducibility Artifact Manifest}
+All experiments were executed locally on Apple Silicon CPU using deterministic seeds and dual-engine independent Euclidean distance verification (\texttt{scipy.spatial.cKDTree} cross-checked against brute-force pairwise distances, 132/132 exact agreement $<10^{-4}\,\mathrm{mm}$). Full scripts and per-case JSONL logs are archived at \url{https://github.com/Max-YUAN-22/ProofSci4D}.
+
+\end{document}

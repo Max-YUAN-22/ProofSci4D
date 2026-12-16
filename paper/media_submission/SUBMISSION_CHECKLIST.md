@@ -12,6 +12,8 @@
 | **Figure 2 (3D Counterexamples)** | `results/v2_tf3/fig_v2_3d_counterexamples.pdf` | ✅ Visually verified |
 | **Figure 3 (Inversion & 4D Horizon)** | `results/v2_tf3/fig_v2_4d_horizon.pdf` | ✅ Visually verified |
 | **Figure 4 (Learned Paradox & AIDD)** | `results/v2_tf3/fig_v2_universal_cvae_aidd.pdf` | ✅ Visually verified |
+| **Figure 5 (AURC, Ablation & Noise Audit)** | `results/v2_tf3/fig_v2_media_bestpaper_audit.pdf` | ✅ Visually verified |
+| **Supplementary Material (Tables S1–S3)** | `paper/media_submission/Supplementary_Material_MedIA.tex` | ✅ Ready |
 
 ## 2. One-Click Overleaf Compilation
 1. Open [Overleaf](https://www.overleaf.com) → **New Project** → **Import from GitHub** → select `Max-YUAN-22/ProofSci4D`.
