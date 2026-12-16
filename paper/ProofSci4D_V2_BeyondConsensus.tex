@@ -86,6 +86,34 @@ As shown in Tables~\ref{tab:tf3_s1}--\ref{tab:tf3_s2} and Figure~\ref{fig:v2_tf3
 \label{fig:v2_tf3}
 \end{figure}
 
+\section{3D Reconstruction Accuracy vs.\ Decision Reliability (Rank Reversal)}
+To test whether lower 3D reconstruction error guarantees higher downstream decision reliability, we evaluated four leave-one-patient-out deterministic 3D root predictors alongside ProofSci4D V2 on all \textbf{521 strictly unseen hemijaws} (Table~\ref{tab:recon_dec}). Across the four deterministic 3D models, bidirectional root Chamfer distance exhibits a \textbf{perfect monotonic rank inversion} with downstream decision reliability (Spearman $\rho = -1.00$): \texttt{Single\_Nearest\_Donor} achieves the sharpest 3D reconstruction ($0.857\,\mathrm{mm}$ Chamfer, $2.4\times$ lower than \texttt{Mean\_Root\_Template}'s $2.090\,\mathrm{mm}$), yet suffers the \emph{worst} decision reliability ($71.79\%$ vs.\ $75.43\%$; FCR $28.21\%$ vs.\ $24.57\%$). By combining counterfactual worlds with decision-aware VoI abstention, \textbf{ProofSci4D V2} elevates decision reliability to \textbf{94.15\%} (FCR \textbf{5.85\%}). Figure~\ref{fig:3d_ce} visualizes two severe unseen false-consensus counterexamples (\texttt{F\_059\_R} and \texttt{P\_338\_R}) directly in 3D physical space.
+
+\begin{table}[t]
+\centering
+\caption{Proposition 2: 3D Root Reconstruction Chamfer Distance vs.\ Downstream Decision Reliability ($N=521$ Unseen Hemijaws).}
+\label{tab:recon_dec}
+\begin{tabular}{lcccc}
+\toprule
+Model (Leave-One-Patient-Out) & 3D Root Chamfer (mm, $\downarrow$) & Decision Reliability ($\uparrow$) & FCR ($\downarrow$) & Coverage \\
+\midrule
+\texttt{Single\_Nearest\_Donor} & \textbf{0.857} & 71.79\% & 28.21\% & 100.0\% \\
+\texttt{kNN\_Crown\_Average} ($K=6$) & 1.315 & 73.32\% & 26.68\% & 100.0\% \\
+\texttt{Ridge\_Crown2Root} (5-fold CV) & 1.908 & 74.09\% & 25.91\% & 100.0\% \\
+\texttt{Mean\_Root\_Template} & 2.090 & 75.43\% & 24.57\% & 100.0\% \\
+\midrule
+\textbf{ProofSci4D V2 (Counterfactual + VoI)} & \textbf{0.857} & \textbf{94.15\%} & \textbf{5.85\%} & 32.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../results/v2_tf3/fig_v2_3d_counterexamples.pdf}
+\caption{\textbf{Real 3D anatomical false-consensus counterexamples (\texttt{F\_059\_R}, \texttt{P\_338\_R}).} Left: true complete 3D CBCT (M2 closer to mandibular canal). Right: exact same immutable 5\,mm visible crown paired with matched donor roots where all 6 counterfactual worlds unanimously predict M1 closer.}
+\label{fig:3d_ce}
+\end{figure}
+
 \section{Limitations and Future Work}
 Our study uses crown truncation from CBCT segmentations as a controlled proxy for intraoral surface scans and assumes known ipsilateral mandibular canal position to isolate hidden-root ambiguity; incorporating paired IOS--CBCT scans with uncertain canal localization and conditional 3D generative root models is the immediate next step.
 

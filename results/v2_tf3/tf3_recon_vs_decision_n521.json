@@ -1,0 +1,52 @@
+{
+  "Mean_Root_Template": {
+    "mean_3d_chamfer_mm": 2.09,
+    "std_3d_chamfer_mm": 0.346,
+    "correct": 393,
+    "wrong": 128,
+    "abstain": 0,
+    "coverage": 1.0,
+    "false_certification_rate": 0.2457,
+    "decision_reliability": 0.7543
+  },
+  "kNN_Crown_Average": {
+    "mean_3d_chamfer_mm": 1.315,
+    "std_3d_chamfer_mm": 0.305,
+    "correct": 382,
+    "wrong": 139,
+    "abstain": 0,
+    "coverage": 1.0,
+    "false_certification_rate": 0.2668,
+    "decision_reliability": 0.7332
+  },
+  "Ridge_Crown2Root": {
+    "mean_3d_chamfer_mm": 1.908,
+    "std_3d_chamfer_mm": 0.317,
+    "correct": 386,
+    "wrong": 135,
+    "abstain": 0,
+    "coverage": 1.0,
+    "false_certification_rate": 0.2591,
+    "decision_reliability": 0.7409
+  },
+  "Single_Nearest_Donor": {
+    "mean_3d_chamfer_mm": 0.857,
+    "std_3d_chamfer_mm": 0.445,
+    "correct": 374,
+    "wrong": 147,
+    "abstain": 0,
+    "coverage": 1.0,
+    "false_certification_rate": 0.2821,
+    "decision_reliability": 0.7179
+  },
+  "ProofSci4D_V2_Counterfactual_VoI": {
+    "mean_3d_chamfer_mm": 0.857,
+    "std_3d_chamfer_mm": 0.445,
+    "correct": 161,
+    "wrong": 10,
+    "abstain": 350,
+    "coverage": 0.3282,
+    "false_certification_rate": 0.0585,
+    "decision_reliability": 0.9415
+  }
+}
