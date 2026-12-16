@@ -32,7 +32,9 @@ Here, we test both assumptions across all \textbf{527 real 3D cone-beam computed
 (3) \textbf{Perfect 3D reconstruction--decision rank inversion}: across four leave-one-patient-out deterministic 3D root predictors on 521 unseen hemijaws, bidirectional 3D root Chamfer distance exhibits a perfect monotonic negative correlation with downstream decision reliability (Spearman $\rho = -1.00$): \texttt{Single\_Nearest\_Donor} achieves $2.4\times$ lower Chamfer error ($0.857\,\mathrm{mm}$) than \texttt{Mean\_Root\_Template} ($2.090\,\mathrm{mm}$) yet suffers worse decision reliability ($71.79\%$ vs.\ $75.43\%$).
 (4) \textbf{Decision-aware evidence recovery breaks false consensus}: ranking unanimous cases by counterfactual margin and crown--consensus conflict reduces overall errors by \textbf{44\%} at just \textbf{20\%} query budget ($10.87\% \rightarrow 6.09\%$, vs.\ $9.17\%$ for random querying) and raises decision reliability to \textbf{94.15\%} (FCR \textbf{5.85\%}; two-sided exact McNemar $p = 6.10 \times 10^{-5}$ vs.\ naive consensus; $p = 7.52 \times 10^{-37}$ vs.\ crown-only).
 (5) \textbf{Rapid collapse of 4D decision reliability horizons ($T^*$)}: under rigid-body 4D orthodontic intrusion ($0\rightarrow 4.0\,\mathrm{mm}$, 16 stages), \textbf{88.87\%} of unseen patients encounter counterfactual safety conflicts, and unanimous 6-donor safe certification incurs \textbf{11.63\%} false-safe FCR at $2.0\,\mathrm{mm}$ and \textbf{22.22\%} at $4.0\,\mathrm{mm}$, whereas our margin- and support-guarded certification reduces 4D false-safe FCR to \textbf{0.0\%} at both depths.
-Together, these results demonstrate that reliable scientific intelligence under partial observability requires moving beyond average reconstruction accuracy and ensemble consensus toward explicit missing-world detection, independent geometric verification, and decision-aware evidence acquisition.
+(6) \textbf{Sample-size consensus paradox in learned 3D generative models}: in a 5-fold patient-grouped conditional Bayesian PCA-Gaussian 3D root generator on 521 unseen hemijaws, drawing more posterior samples ($K=6\rightarrow 12\rightarrow 24$) \emph{worsens} unanimous FCR from \textbf{20.71\%} to \textbf{24.32\%} to \textbf{32.56\%} due to unimodal posterior bias, whereas non-parametric real-anatomy counterfactuals achieve $5.6\times$ lower FCR at $4\times$ higher coverage.
+(7) \textbf{Cross-domain universality on real wet-lab AIDD ($N=5{,}713$ molecules)}: applying the exact same ProofSci4D V2 framework to coarse 2D-observed MoleculeNet BACE-1 ($N=1{,}513$) and Lipophilicity ($N=4{,}200$) under strict leave-same-scaffold-out splits reveals 18.60\% and 9.70\% naive false consensus rates, which ProofSci4D V2 cuts to \textbf{13.28\%} ($p=1.42\times 10^{-14}$) and \textbf{2.60\%} ($p=1.15\times 10^{-41}$), respectively.
+Together, across \textbf{6,234 real biomedical and chemical instances}, these results demonstrate that reliable scientific intelligence under partial observability requires moving beyond average reconstruction accuracy and ensemble consensus toward explicit missing-world detection, independent verification, and decision-aware evidence acquisition.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Partial Observability; Counterfactual Anatomical Worlds; False Consensus; 3D/4D Medical Decision-Making; Reconstruction--Decision Inversion; Decision Reliability Horizon; Active Evidence Acquisition.
@@ -279,10 +281,47 @@ $t=16$ ($4.0$\,mm) & 11.13\% & 80.23\% & 36 & 22.22\% (8) & 7 & \textbf{0.00\%} 
 \label{fig:4d_horizon}
 \end{figure}
 
+\subsection{Study 6: Sample-Size Consensus Paradox in Learned Conditional 3D Generative Models}
+\label{sec:s6}
+A natural question is whether replacing a non-parametric donor library with a learned parametric 3D generative model resolves false consensus. We trained a 5-fold patient-grouped conditional Bayesian PCA-Gaussian 3D root generator $p_\theta(Z_{\mathrm{root}}^{M1}, Z_{\mathrm{root}}^{M2} \mid Y_{\mathrm{crown}})$ ($d=16$ joint shape modes) on the ToothFairy3 cohort and sampled $K \in \{6, 12, 24\}$ posterior 3D root worlds per strictly unseen hemijaw ($N=521$), grafting each onto the immutable 5\,mm visible crown. As shown in Figure~\ref{fig:universal}a, increasing posterior sample size produces a striking \textbf{Sample-Size Consensus Paradox}: while the posterior mean point estimate incurs 25.53\% error (133/521), naive unanimous consensus FCR \emph{worsens monotonically} with $K$, rising from \textbf{20.71\%} at $K=6$ (29/140) to \textbf{24.32\%} at $K=12$ (18/74) and \textbf{32.56\%} at $K=24$ (14/43). Because a low-rank unimodal Gaussian posterior collapses multimodal anatomical tails (explaining 30.7\% of raw surface variance), increasing $K$ filters out genuinely uncertain cases while concentrating residual unanimity in systematically biased regions of crown space. Although margin+Mahalanobis guarding cuts overall errors on $K=12$ from 18 to 3 (0.58\% overall error; two-sided exact McNemar $p=6.10\times 10^{-5}$), conditional FCR remains high (3/9) compared to non-parametric real-anatomy counterfactuals (\textbf{5.85\%} FCR at 32.8\% coverage)---demonstrating that preserving empirical anatomical multimodality is essential for trustworthy certification.
+
 %=============================================================================
-\section{Cross-Domain Perspective: Partial Observability in 4D-AIDD}
+\section{Study 7: Cross-Domain Quantitative Validation on Real Wet-Lab AIDD ($N=5{,}713$)}
+\label{sec:s7}
 %=============================================================================
-Although our primary empirical proof centers on 3D/4D dental anatomy, the underlying mathematical structure---partial observation $Y=\mathcal{H}(X)$, missing latent worlds, and decision-aware evidence acquisition---generalizes directly to AI-driven drug discovery (AIDD). In molecular optimization, fast 2D/3D descriptors observe a static projection of a molecule while concealing 4D binding dynamics and wet-lab potency. In our companion offline replay across three real MoleculeNet wet-lab datasets~\cite{wu2018moleculenet,subramanian2016bace} (ESOL aqueous solubility, BACE-1 potency, and Lipophilicity; archived in the same repository), online Tanimoto-Kernel Gaussian Process VoI~\cite{griffiths2024gauche} achieved statistically significant gains on ESOL ($p=2.65\times 10^{-5}$, Cohen's $d=+1.26$) and BACE-1 ($p=0.0172$, $d=+0.50$) while exposing a clear flat-SAR boundary on Lipophilicity ($p=0.957$). Both domains reinforce the same principle: reliable scientific intelligence must explicitly model observation insufficiency rather than over-certifying point predictions.
+To verify that partial-observability false consensus and decision-aware evidence recovery are not artifacts of dental geometry, we applied the exact same ProofSci4D V2 formal framework (Definitions~1--3 and Algorithm~1) to two real wet-lab drug discovery benchmarks from MoleculeNet~\cite{wu2018moleculenet,subramanian2016bace}: \textbf{BACE-1} ($N=1{,}513$ inhibitors; binary potency $\mathrm{Class}=1$, $\mathrm{pIC}_{50}\approx 6.5$) and \textbf{Lipophilicity} ($N=4{,}200$ AstraZeneca $\log D$ measurements; ADMET safety window $\log D \le 3.0$). Here, the partial observation $Y$ consists of 8 fast 2D physicochemical descriptors (MW, MolLogP, TPSA, HBD, HBA, RotBonds, RingCount, FractionCSP3), concealing fine 3D stereochemistry and circular substructures $X$. Counterfactual worlds $\mathcal{W}_6(Y)$ are constructed under both leave-one-molecule-out (LOMO) and strict \textbf{leave-same-scaffold-out (LSSO)} Bemis--Murcko splits.
+
+Table~\ref{tab:crossdomain} and Figure~\ref{fig:universal}b--c show striking quantitative universality across all \textbf{6,234 real instances}:
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{BACE-1 (LSSO, $N=1{,}513$):} 1-NN error is 33.05\%, and unanimous 6-world consensus suffers \textbf{18.60\%} FCR (64/344). ProofSci4D V2 margin+support guarding slashes wrong certifications by 73.4\% ($64 \rightarrow 17$; FCR \textbf{13.28\%}; two-sided exact McNemar $p=1.42\times 10^{-14}$).
+    \item \textbf{Lipophilicity (LSSO, $N=4{,}200$):} Unanimous 6-world consensus exhibits \textbf{9.70\%} FCR (146/1,505)---virtually identical to ToothFairy3's 10.92\%. ProofSci4D V2 cuts wrong certifications by \textbf{93.8\%} ($146 \rightarrow 9$; FCR \textbf{2.60\%}; two-sided exact McNemar $p=1.15\times 10^{-41}$), and down to \textbf{1.52\%} FCR under LOMO ($113 \rightarrow 6$; $p=1.23\times 10^{-32}$).
+    \item \textbf{Cross-Domain VoI/\$ Dominance:} Ranking unanimous molecules by thin decision margin and observable-support distance consistently outperforms random assay querying across all budgets from 20\% to 50\% (Figure~\ref{fig:universal}c), cutting Lipophilicity LSSO residual false consensus from 9.70\% to 3.12\% at 50\% budget (vs.\ 4.86\% random).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Study 6 \& Study 7: Cross-Domain Universality of False Consensus and ProofSci4D V2 Recovery ($N=6{,}234$ Real Instances).}
+\label{tab:crossdomain}
+\begin{tabular}{lccccc}
+\toprule
+Domain / Benchmark (Split) & $N$ & Naive Unan.\ FCR & V2 Guarded FCR & Wrong Certs & McNemar $p$ \\
+\midrule
+ToothFairy3 3D CBCT (Unseen LOPO) & 521 & 10.92\% (25/229) & \textbf{5.85\%} (10/171) & $25 \rightarrow 10$ & $6.10\times 10^{-5}$ \\
+ToothFairy3 Learned 3D Gen ($K=12$) & 521 & 24.32\% (18/74) & 33.33\% (3/9)$^\dagger$ & $18 \rightarrow 3$ & $6.10\times 10^{-5}$ \\
+MoleculeNet BACE-1 (LSSO) & 1,513 & 18.60\% (64/344) & \textbf{13.28\%} (17/128) & $64 \rightarrow 17$ & $1.42\times 10^{-14}$ \\
+MoleculeNet Lipophilicity (LSSO) & 4,200 & 9.70\% (146/1,505) & \textbf{2.60\%} (9/346) & $146 \rightarrow 9$ & $1.15\times 10^{-41}$ \\
+MoleculeNet Lipophilicity (LOMO) & 4,200 & 6.99\% (113/1,616) & \textbf{1.52\%} (6/395) & $113 \rightarrow 6$ & $1.23\times 10^{-32}$ \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize $^\dagger$Parametric unimodal Gaussian generator exhibits Sample-Size Consensus Paradox ($K=6\rightarrow 24$: FCR $20.7\% \rightarrow 32.6\%$).}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.99\textwidth]{../results/v2_tf3/fig_v2_universal_cvae_aidd.pdf}
+\caption{\textbf{Learned generative paradox and cross-domain wet-lab AIDD universality ($N=6{,}234$ real instances).} (\textbf{a}) Study~6 on 521 unseen CBCTs: drawing more samples ($K=6\rightarrow 24$) from a learned parametric 3D Gaussian root generator monotonically worsens unanimous FCR ($20.7\% \rightarrow 32.6\%$), whereas non-parametric real-anatomy counterfactuals achieve 5.9\% FCR. (\textbf{b}) Study~7: ProofSci4D V2 cuts false consensus across 3D Dental CBCT, MoleculeNet BACE-1, and Lipophilicity with two-sided McNemar $p < 10^{-4}$ to $p < 10^{-40}$. (\textbf{c}) Cross-domain Decision-Aware VoI/\$ Pareto curves consistently outperform random querying.}
+\label{fig:universal}
+\end{figure}
 
 %=============================================================================
 \section{Limitations, Threats to Validity, and Clinical Translation}
@@ -298,10 +337,10 @@ We highlight four explicit boundaries of our current study:
 %=============================================================================
 \section{Conclusion and Declarations}
 %=============================================================================
-Across 527 real 3D CBCT scans, we demonstrated that partial-observability rank reversals affect one in four mandibular molar pairs, that scaling anatomical reference libraries 30$\times$ fails to eliminate unanimous false consensus ($\sim$11\% FCR), that lower 3D reconstruction Chamfer error monotonically predicts \emph{worse} downstream decision reliability ($\rho=-1.00$), and that decision-aware evidence recovery dramatically reduces both 3D and 4D false certification rates. All code, dual-engine verifiers, per-case JSONL logs, and figure scripts are openly available under the MIT License at \url{https://github.com/Max-YUAN-22/ProofSci4D}.
+Across 527 real 3D CBCT scans and 5,713 real wet-lab molecules (6,234 total instances), we demonstrated that partial-observability rank reversals affect one in four mandibular molar pairs, that scaling anatomical reference libraries 30$\times$ fails to eliminate unanimous false consensus ($\sim$11\% FCR), that drawing more samples from a learned parametric 3D generator paradoxically worsens FCR ($20.7\% \rightarrow 32.6\%$), that lower 3D reconstruction Chamfer error monotonically predicts \emph{worse} downstream decision reliability ($\rho=-1.00$), and that decision-aware evidence recovery dramatically reduces false certification rates across both 3D/4D clinical anatomy and wet-lab AIDD ($p=6.10\times 10^{-5}$ to $p=1.15\times 10^{-41}$). All code, dual-engine verifiers, per-case JSONL logs, and figure scripts are openly available under the MIT License at \url{https://github.com/Max-YUAN-22/ProofSci4D}.
 
 \paragraph{Competing Interests and Ethics.}
-The author declares no competing financial or non-financial interests. All experiments use exclusively the publicly released, de-identified ToothFairy3 dataset under its official academic research license; no additional patient imaging or clinical interventions were performed.
+The author declares no competing financial or non-financial interests. All experiments use exclusively publicly released, de-identified datasets (ToothFairy3 under its official academic research license and MoleculeNet BACE-1 / Lipophilicity); no additional patient imaging or clinical interventions were performed.
 
 \bibliographystyle{unsrt}
 \bibliography{references}

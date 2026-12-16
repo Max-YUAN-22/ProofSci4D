@@ -1,0 +1,292 @@
+{
+  "bace1": {
+    "dataset": "MoleculeNet_BACE1",
+    "n_valid_molecules": 1513,
+    "K": 6,
+    "modes": {
+      "leave_one_molecule_out": {
+        "n_molecules": 1513,
+        "nn1_error_rate": 0.2590879048248513,
+        "naive_consensus": {
+          "unanimous": 435,
+          "coverage": 0.28750826173165894,
+          "wrong": 42,
+          "fcr": 0.09655172413793103,
+          "overall_error": 0.02775941837409121
+        },
+        "proofsci4d_v2_guarded": {
+          "margin_thresh": 0.5,
+          "dist_thresh": 0.8112620481195153,
+          "certified": 192,
+          "coverage": 0.12690019828155982,
+          "wrong": 19,
+          "fcr": 0.09895833333333333,
+          "overall_error": 0.01255783212161269,
+          "mcnemar_vs_naive": {
+            "n01": 0,
+            "n10": 23,
+            "p_two_sided": 2.384185791015625e-07
+          }
+        },
+        "voi_pareto": [
+          {
+            "query_fraction": 0.0,
+            "queries": 0,
+            "voi_remaining_wrong": 42,
+            "voi_overall_error": 0.09655172413793103,
+            "random_overall_error": 0.09655172413793103
+          },
+          {
+            "query_fraction": 0.1,
+            "queries": 44,
+            "voi_remaining_wrong": 37,
+            "voi_overall_error": 0.08505747126436781,
+            "random_overall_error": 0.08613793103448275
+          },
+          {
+            "query_fraction": 0.2,
+            "queries": 87,
+            "voi_remaining_wrong": 33,
+            "voi_overall_error": 0.07586206896551724,
+            "random_overall_error": 0.07600000000000001
+          },
+          {
+            "query_fraction": 0.3,
+            "queries": 130,
+            "voi_remaining_wrong": 29,
+            "voi_overall_error": 0.06666666666666667,
+            "random_overall_error": 0.06671264367816092
+          },
+          {
+            "query_fraction": 0.4,
+            "queries": 174,
+            "voi_remaining_wrong": 24,
+            "voi_overall_error": 0.05517241379310345,
+            "random_overall_error": 0.058367816091954024
+          },
+          {
+            "query_fraction": 0.5,
+            "queries": 218,
+            "voi_remaining_wrong": 22,
+            "voi_overall_error": 0.05057471264367816,
+            "random_overall_error": 0.04836781609195402
+          }
+        ]
+      },
+      "leave_same_scaffold_out": {
+        "n_molecules": 1513,
+        "nn1_error_rate": 0.3304692663582287,
+        "naive_consensus": {
+          "unanimous": 344,
+          "coverage": 0.22736285525446134,
+          "wrong": 64,
+          "fcr": 0.18604651162790697,
+          "overall_error": 0.04230006609385327
+        },
+        "proofsci4d_v2_guarded": {
+          "margin_thresh": 0.5,
+          "dist_thresh": 1.0319933357575009,
+          "certified": 128,
+          "coverage": 0.08460013218770654,
+          "wrong": 17,
+          "fcr": 0.1328125,
+          "overall_error": 0.011235955056179775,
+          "mcnemar_vs_naive": {
+            "n01": 0,
+            "n10": 47,
+            "p_two_sided": 1.4210854715202004e-14
+          }
+        },
+        "voi_pareto": [
+          {
+            "query_fraction": 0.0,
+            "queries": 0,
+            "voi_remaining_wrong": 64,
+            "voi_overall_error": 0.18604651162790697,
+            "random_overall_error": 0.18604651162790697
+          },
+          {
+            "query_fraction": 0.1,
+            "queries": 34,
+            "voi_remaining_wrong": 62,
+            "voi_overall_error": 0.18023255813953487,
+            "random_overall_error": 0.16840116279069767
+          },
+          {
+            "query_fraction": 0.2,
+            "queries": 69,
+            "voi_remaining_wrong": 47,
+            "voi_overall_error": 0.13662790697674418,
+            "random_overall_error": 0.14924418604651163
+          },
+          {
+            "query_fraction": 0.3,
+            "queries": 103,
+            "voi_remaining_wrong": 35,
+            "voi_overall_error": 0.10174418604651163,
+            "random_overall_error": 0.12953488372093025
+          },
+          {
+            "query_fraction": 0.4,
+            "queries": 138,
+            "voi_remaining_wrong": 31,
+            "voi_overall_error": 0.09011627906976744,
+            "random_overall_error": 0.11107558139534884
+          },
+          {
+            "query_fraction": 0.5,
+            "queries": 172,
+            "voi_remaining_wrong": 23,
+            "voi_overall_error": 0.06686046511627906,
+            "random_overall_error": 0.09270348837209302
+          }
+        ]
+      }
+    }
+  },
+  "lipophilicity": {
+    "dataset": "MoleculeNet_Lipophilicity",
+    "n_valid_molecules": 4200,
+    "K": 6,
+    "modes": {
+      "leave_one_molecule_out": {
+        "n_molecules": 4200,
+        "nn1_error_rate": 0.23476190476190475,
+        "naive_consensus": {
+          "unanimous": 1616,
+          "coverage": 0.38476190476190475,
+          "wrong": 113,
+          "fcr": 0.06992574257425743,
+          "overall_error": 0.026904761904761904
+        },
+        "proofsci4d_v2_guarded": {
+          "margin_thresh": 0.75,
+          "dist_thresh": 0.9050519865095129,
+          "certified": 395,
+          "coverage": 0.09404761904761905,
+          "wrong": 6,
+          "fcr": 0.015189873417721518,
+          "overall_error": 0.0014285714285714286,
+          "mcnemar_vs_naive": {
+            "n01": 0,
+            "n10": 107,
+            "p_two_sided": 1.232595164407831e-32
+          }
+        },
+        "voi_pareto": [
+          {
+            "query_fraction": 0.0,
+            "queries": 0,
+            "voi_remaining_wrong": 113,
+            "voi_overall_error": 0.06992574257425743,
+            "random_overall_error": 0.06992574257425743
+          },
+          {
+            "query_fraction": 0.1,
+            "queries": 162,
+            "voi_remaining_wrong": 99,
+            "voi_overall_error": 0.06126237623762376,
+            "random_overall_error": 0.06272277227722772
+          },
+          {
+            "query_fraction": 0.2,
+            "queries": 323,
+            "voi_remaining_wrong": 75,
+            "voi_overall_error": 0.04641089108910891,
+            "random_overall_error": 0.0557549504950495
+          },
+          {
+            "query_fraction": 0.3,
+            "queries": 485,
+            "voi_remaining_wrong": 55,
+            "voi_overall_error": 0.03403465346534654,
+            "random_overall_error": 0.04875
+          },
+          {
+            "query_fraction": 0.4,
+            "queries": 646,
+            "voi_remaining_wrong": 37,
+            "voi_overall_error": 0.022896039603960396,
+            "random_overall_error": 0.04170792079207921
+          },
+          {
+            "query_fraction": 0.5,
+            "queries": 808,
+            "voi_remaining_wrong": 22,
+            "voi_overall_error": 0.013613861386138614,
+            "random_overall_error": 0.03473391089108911
+          }
+        ]
+      },
+      "leave_same_scaffold_out": {
+        "n_molecules": 4200,
+        "nn1_error_rate": 0.2854761904761905,
+        "naive_consensus": {
+          "unanimous": 1505,
+          "coverage": 0.35833333333333334,
+          "wrong": 146,
+          "fcr": 0.09700996677740864,
+          "overall_error": 0.034761904761904765
+        },
+        "proofsci4d_v2_guarded": {
+          "margin_thresh": 0.75,
+          "dist_thresh": 1.0110896013008854,
+          "certified": 346,
+          "coverage": 0.08238095238095237,
+          "wrong": 9,
+          "fcr": 0.02601156069364162,
+          "overall_error": 0.002142857142857143,
+          "mcnemar_vs_naive": {
+            "n01": 0,
+            "n10": 137,
+            "p_two_sided": 1.1479437019748901e-41
+          }
+        },
+        "voi_pareto": [
+          {
+            "query_fraction": 0.0,
+            "queries": 0,
+            "voi_remaining_wrong": 146,
+            "voi_overall_error": 0.09700996677740864,
+            "random_overall_error": 0.09700996677740864
+          },
+          {
+            "query_fraction": 0.1,
+            "queries": 150,
+            "voi_remaining_wrong": 130,
+            "voi_overall_error": 0.08637873754152824,
+            "random_overall_error": 0.0872093023255814
+          },
+          {
+            "query_fraction": 0.2,
+            "queries": 301,
+            "voi_remaining_wrong": 106,
+            "voi_overall_error": 0.07043189368770764,
+            "random_overall_error": 0.0778139534883721
+          },
+          {
+            "query_fraction": 0.3,
+            "queries": 452,
+            "voi_remaining_wrong": 82,
+            "voi_overall_error": 0.05448504983388704,
+            "random_overall_error": 0.06784053156146179
+          },
+          {
+            "query_fraction": 0.4,
+            "queries": 602,
+            "voi_remaining_wrong": 61,
+            "voi_overall_error": 0.04053156146179402,
+            "random_overall_error": 0.05839202657807309
+          },
+          {
+            "query_fraction": 0.5,
+            "queries": 752,
+            "voi_remaining_wrong": 47,
+            "voi_overall_error": 0.03122923588039867,
+            "random_overall_error": 0.04857142857142857
+          }
+        ]
+      }
+    }
+  }
+}
