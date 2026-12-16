@@ -1,0 +1,101 @@
+{
+  "bace1": {
+    "dataset": "MoleculeNet_BACE1",
+    "n_molecules": 1513,
+    "elapsed_s": 10.1,
+    "n_activity_cliffs": 1003,
+    "cliff_fraction": 0.6629213483146067,
+    "ensemble_mean_rmse": 0.7240436673164368,
+    "ensemble_mean_error": 0.19233311302048908,
+    "naive_deep_ensemble_consensus": {
+      "unanimous": 1166,
+      "coverage": 0.7706543291473893,
+      "wrong": 175,
+      "fcr": 0.15008576329331047
+    },
+    "proofsci4d_v3_guarded": {
+      "margin_thresh": 0.65,
+      "sim_thresh": 0.709,
+      "certified": 398,
+      "coverage": 0.26305353602115006,
+      "wrong": 27,
+      "fcr": 0.0678391959798995,
+      "mcnemar_p_vs_naive": 5.605193857299268e-45
+    },
+    "activity_cliff_audit": {
+      "cliff_naive_fcr": 0.1816976127320955,
+      "noncliff_naive_fcr": 0.09223300970873786,
+      "odds_ratio": 2.1853621086752537,
+      "fisher_p": 3.4413021010655696e-05,
+      "cliff_v3_certified": 288,
+      "cliff_v3_wrong": 26,
+      "cliff_v3_fcr": 0.09027777777777778
+    }
+  },
+  "lipophilicity": {
+    "dataset": "MoleculeNet_Lipophilicity",
+    "n_molecules": 4200,
+    "elapsed_s": 27.28,
+    "n_activity_cliffs": 1228,
+    "cliff_fraction": 0.2923809523809524,
+    "ensemble_mean_rmse": 0.764594316482544,
+    "ensemble_mean_error": 0.1957142857142857,
+    "naive_deep_ensemble_consensus": {
+      "unanimous": 3017,
+      "coverage": 0.7183333333333334,
+      "wrong": 351,
+      "fcr": 0.116340735830295
+    },
+    "proofsci4d_v3_guarded": {
+      "margin_thresh": 0.8,
+      "sim_thresh": 0.475,
+      "certified": 839,
+      "coverage": 0.19976190476190475,
+      "wrong": 5,
+      "fcr": 0.0059594755661501785,
+      "mcnemar_p_vs_naive": 1.3952482803738708e-104
+    },
+    "activity_cliff_audit": {
+      "cliff_naive_fcr": 0.09732620320855614,
+      "noncliff_naive_fcr": 0.12487992315081652,
+      "odds_ratio": 0.7555687203791469,
+      "fisher_p": 0.03152729425761562,
+      "cliff_v3_certified": 397,
+      "cliff_v3_wrong": 4,
+      "cliff_v3_fcr": 0.010075566750629723
+    }
+  },
+  "esol": {
+    "dataset": "MoleculeNet_ESOL",
+    "n_molecules": 1128,
+    "elapsed_s": 6.9,
+    "n_activity_cliffs": 211,
+    "cliff_fraction": 0.1870567375886525,
+    "ensemble_mean_rmse": 1.1357088088989258,
+    "ensemble_mean_error": 0.1453900709219858,
+    "naive_deep_ensemble_consensus": {
+      "unanimous": 915,
+      "coverage": 0.8111702127659575,
+      "wrong": 87,
+      "fcr": 0.09508196721311475
+    },
+    "proofsci4d_v3_guarded": {
+      "margin_thresh": 1.0,
+      "sim_thresh": 0.303,
+      "certified": 287,
+      "coverage": 0.25443262411347517,
+      "wrong": 4,
+      "fcr": 0.013937282229965157,
+      "mcnemar_p_vs_naive": 2.0679515313825692e-25
+    },
+    "activity_cliff_audit": {
+      "cliff_naive_fcr": 0.12903225806451613,
+      "noncliff_naive_fcr": 0.0881578947368421,
+      "odds_ratio": 1.5323383084577114,
+      "fisher_p": 0.13183103597166362,
+      "cliff_v3_certified": 56,
+      "cliff_v3_wrong": 0,
+      "cliff_v3_fcr": 0.0
+    }
+  }
+}
