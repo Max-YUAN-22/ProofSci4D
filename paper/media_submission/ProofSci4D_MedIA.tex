@@ -172,6 +172,7 @@ Table~\ref{tab:study1} and Figure~\ref{fig:v2_tf3}A summarize the full 529-hemij
 \caption{Study 1: Prevalence of Crown-Only Rank Reversals and Unanimous 6-Donor False Consensus ($N=529$ Real CBCT Hemijaws; 132/132 Dual-Engine Verified).}
 \label{tab:study1}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
 Crown Depth & Rank Reversals (All) & Rank Reversals (Unseen) & Unanimous Cases & False Consensus Rate (95\% CI) \\
@@ -181,6 +182,7 @@ Crown Depth & Rank Reversals (All) & Rank Reversals (Unseen) & Unanimous Cases &
 6\,mm & 127/529 (24.01\%) & 125/521 (23.99\%) & 226 & 26/226 (\textbf{11.50\%}, $[7.97\%, 16.32\%]$) \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
 \subsection{Study 2: 30$\times$ Reference Cohort Scaling Law}
@@ -192,6 +194,7 @@ To test whether larger anatomical databases resolve false consensus, we scaled t
 \caption{Study 2: Scaling Leave-One-Patient-Out Donor Library $30\times$ ($M=10\rightarrow 309$ Patients) on 521 Strictly Unseen Hemijaws.}
 \label{tab:study2}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
 Donor Pool ($M$) & Unanimous & Wrong Certs & False Consensus Rate (FCR) & Overall Error & Height Out-of-Support \\
@@ -204,6 +207,7 @@ $M=250$ & 205 & 23 & 11.22\% & 4.41\% & 19.5\% \\
 Full ($M=309$) & 229 & 25 & \textbf{10.92\%} & 4.80\% & \textbf{20.5\%} \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
 \subsection{Study 3: Decision-Aware Evidence Recovery and Cost--Reliability Pareto}
@@ -215,6 +219,7 @@ Table~\ref{tab:study3} and Figure~\ref{fig:v2_tf3}C--D compare five evidence-acq
 \caption{Study 3: Evidence Recovery Policies and Two-Sided Exact McNemar Tests ($N=529$ Eligible Hemijaws, 5\,mm Crown).}
 \label{tab:study3}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
 Strategy & Correct & Wrong & Abstain & FCR ($\downarrow$) & Overall Error ($\downarrow$) \\
@@ -227,6 +232,7 @@ VoI/\$ Query (20\% of Unan.) & 170 & 14 & 345 & 7.61\% & 2.65\% \\
 \bottomrule
 \multicolumn{6}{l}{\footnotesize Two-sided exact McNemar: V2 vs.\ Naive Consensus $p=6.10\times 10^{-5}$; V2 vs.\ Crown-Only $p=7.52\times 10^{-37}$.}
 \end{tabular}
+}
 \end{table}
 
 \begin{figure}[t]
@@ -245,6 +251,7 @@ Table~\ref{tab:recon_dec} and Figure~\ref{fig:4d_horizon}A evaluate four leave-o
 \caption{Study 4: 3D Root Reconstruction Chamfer Distance vs.\ Downstream Decision Reliability ($N=521$ Unseen).}
 \label{tab:recon_dec}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
 Model (Leave-One-Patient-Out) & 3D Root Chamfer (mm, $\downarrow$) & Decision Reliability ($\uparrow$) & FCR ($\downarrow$) & Coverage \\
@@ -257,6 +264,7 @@ Model (Leave-One-Patient-Out) & 3D Root Chamfer (mm, $\downarrow$) & Decision Re
 \textbf{ProofSci4D V2 (Counterfactual + VoI)} & \textbf{0.857} & \textbf{94.15\%} & \textbf{5.85\%} & 32.8\% \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
 \begin{figure}[t]
@@ -275,6 +283,7 @@ Table~\ref{tab:4d_horizon} and Figure~\ref{fig:4d_horizon}B--C report the 16-sta
 \caption{Study 5: Stage-by-Stage 4D Orthodontic Intrusion Safety Audit Across 521 Strictly Unseen CBCT Hemijaws.}
 \label{tab:4d_horizon}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
 Stage $t$ (Intrusion) & Conflict-Free ($T^*>t$) & True Breach ($<1.5$\,mm) & Naive Safe ($n$) & Naive False-Safe FCR & V2 Guarded ($n$) & \textbf{V2 False-Safe FCR} \\
@@ -286,6 +295,7 @@ $t=12$ ($3.0$\,mm) & 15.36\% & 68.91\% & 56 & 26.79\% (15) & 13 & \textbf{7.69\%
 $t=16$ ($4.0$\,mm) & 11.13\% & 80.23\% & 36 & 22.22\% (8) & 7 & \textbf{0.00\%} (0) \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
 \begin{figure}[t]
@@ -317,6 +327,7 @@ Table~\ref{tab:crossdomain} and Figure~\ref{fig:universal}b--c reveal striking q
 \caption{Studies 6 \& 7: Cross-Domain Universality of False Consensus and ProofSci4D V2 Recovery ($N=6{,}234$ Real Instances).}
 \label{tab:crossdomain}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
 Domain / Benchmark (Split) & $N$ & Naive Unan.\ FCR & V2 Guarded FCR & Wrong Certs & McNemar $p$ \\
@@ -329,6 +340,7 @@ MoleculeNet Lipophilicity (LOMO) & 4,200 & 6.99\% (113/1,616) & \textbf{1.52\%} 
 \bottomrule
 \multicolumn{6}{l}{\footnotesize $^\dagger$Parametric unimodal Gaussian generator exhibits Sample-Size Consensus Paradox ($K=6\rightarrow 24$: FCR $20.7\% \rightarrow 32.6\%$).}
 \end{tabular}
+}
 \end{table}
 
 \begin{figure}[t]
@@ -355,6 +367,7 @@ To meet clinical uncertainty quantification standards, we further audited ProofS
 \caption{Study 9: Clinical 3D IOS--CBCT Registration Jitter Stress Test Across 521 Strictly Unseen CBCT Hemijaws (25 Monte Carlo Trials per $\sigma$).}
 \label{tab:jitter}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
 Registration Jitter $\sigma$ & Naive Consensus FCR & ProofSci4D V2 (Strict) FCR & Relative FCR Reduction & V2 Overall Error \\
@@ -365,6 +378,7 @@ $0.50$\,mm (Clinical) & $14.15\% \pm 1.27\%$ & $\mathbf{3.85\% \pm 2.59\%}$ & $-
 $1.00$\,mm (Severe) & $19.85\% \pm 2.01\%$ & $\mathbf{10.20\% \pm 4.13\%}$ & $-48.6\%$ & 0.67\% \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
 \begin{figure}[t]
