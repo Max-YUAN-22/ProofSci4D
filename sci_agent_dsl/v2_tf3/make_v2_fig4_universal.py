@@ -186,7 +186,7 @@ def main() -> None:
     rect_t = patches.FancyBboxPatch((0.01, 0.06), 0.46, 0.88, boxstyle="round,pad=0.01,rounding_size=0.03", facecolor="#FFF5F0", edgecolor=C_RED, lw=1.1)
     ax_d.add_patch(rect_t)
     ax_d.text(0.24, 0.87, "Target: CHEMBL452 (Clonazepam)", ha="center", va="center", fontsize=6.0, fontweight="bold", color=C_RED)
-    ax_d.text(0.24, 0.78, "Wet-lab logD = 3.72 (UNSAFE > 3.0)", ha="center", va="center", fontsize=5.6, fontweight="bold", color="#222222")
+    ax_d.text(0.24, 0.78, "Wet-lab logD = 3.72 (Fails Filter > 3.0)", ha="center", va="center", fontsize=5.5, fontweight="bold", color="#222222")
     ax_d.text(0.24, 0.12, "MW 316 · 6/6 LSSO CF say SAFE!", ha="center", va="center", fontsize=5.5, color=C_RED, fontweight="bold")
 
     # Inset RDKit image for Target

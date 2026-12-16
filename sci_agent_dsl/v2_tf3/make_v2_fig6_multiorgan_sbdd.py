@@ -97,7 +97,7 @@ def main() -> None:
     ax_a.text(
         0.5,
         0.06,
-        r"2D-Ens FCR: 2.09% $\rightarrow$ V3: 0.00% (0/79)",
+        r"2D-Ens FCR: 5.26% $\rightarrow$ V3.1: 1.28% ($p=3.9\times 10^{-3}$)",
         ha="center",
         va="center",
         fontsize=6.2,
@@ -140,7 +140,7 @@ def main() -> None:
     ax_b.text(
         0.5,
         0.06,
-        r"2D-Ens FCR: 7.05% $\rightarrow$ V3: 2.70% ($p=1.2\times 10^{-4}$)",
+        r"2D-Ens FCR: 5.35% $\rightarrow$ V3.1: 0.00% ($p=2.0\times 10^{-3}$)",
         ha="center",
         va="center",
         fontsize=6.2,
@@ -202,12 +202,12 @@ def main() -> None:
     rows_d = [
         ("3D SBDD · 10 RCSB PDB Pockets (N=1,000)", 40.82, 9.09, r"$-78\%$  ($p=3.8\times 10^{-6}$)"),
         ("3D Dental CBCT · PointNet MC-Drop (N=521)", 17.02, 4.76, r"$-72\%$  ($p=1.7\times 10^{-18}$)"),
-        ("Wet-Lab AIDD · BACE-1 Mol Ens-6 (N=1,513)", 15.01, 6.78, r"$-55\%$  ($p=5.6\times 10^{-45}$)"),
-        ("Wet-Lab AIDD · LogD Mol Ens-6 (N=4,200)", 11.63, 0.60, r"$-95\%$  ($p=1.4\times 10^{-104}$)"),
+        ("Wet-Lab AIDD · BACE-1 Mol Ens-6 (N=1,513)", 15.90, 5.78, r"$-64\%$  ($p=1.4\times 10^{-48}$)"),
+        ("Wet-Lab AIDD · LogD Mol Ens-6 (N=4,200)", 13.00, 1.68, r"$-87\%$  ($p=9.9\times 10^{-119}$)"),
         ("3D Dental CBCT · PyTorch 3D Ens-6 (N=521)", 10.89, 0.00, r"$-100\%$ ($p=2.3\times 10^{-10}$)"),
-        ("Wet-Lab AIDD · ESOL Mol Ens-6 (N=1,128)", 9.51, 1.39, r"$-85\%$  ($p=2.1\times 10^{-25}$)"),
-        ("3D Brain MRA · IntrA VesselMNIST3D (N=1,908)", 7.05, 2.70, r"$-62\%$  ($p=1.2\times 10^{-4}$)"),
-        ("3D Lung CT · LIDC NoduleMNIST3D (N=1,633)", 2.09, 0.00, r"$-100\%$ (0/79 FCR)"),
+        ("Wet-Lab AIDD · ESOL Mol Ens-6 (N=1,128)", 10.19, 2.91, r"$-71\%$  ($p=2.0\times 10^{-28}$)"),
+        ("3D Brain MRA · IntrA VesselMNIST3D (N=1,908)", 5.35, 0.00, r"$-100\%$ ($p=2.0\times 10^{-3}$)"),
+        ("3D Lung CT · LIDC NoduleMNIST3D (N=1,633)", 5.26, 1.28, r"$-76\%$  ($p=3.9\times 10^{-3}$)"),
     ]
     rows_d = rows_d[::-1]
     y_d = np.arange(len(rows_d))

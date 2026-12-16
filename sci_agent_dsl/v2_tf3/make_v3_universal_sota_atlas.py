@@ -35,11 +35,12 @@ def main() -> None:
     root = Path(__file__).resolve().parents[2]
     res_dir = root / "results" / "v2_tf3"
 
-    mo = json.loads((res_dir / "sota_multiorgan_3d_bench.json").read_text(encoding="utf-8"))
-    aidd = json.loads((res_dir / "sota_aidd_sbdd_bench.json").read_text(encoding="utf-8"))
-    sbdd = json.loads((res_dir / "sbdd_3d_pdb_audit.json").read_text(encoding="utf-8"))
-    pn = json.loads((res_dir / "tf3_pointnet_conformal_n521.json").read_text(encoding="utf-8"))
-    deep3d = json.loads((res_dir / "tf3_deep_3d_baselines_n521.json").read_text(encoding="utf-8"))
+    master = json.loads((res_dir / "master_v31_single_source.json").read_text(encoding="utf-8"))
+    mo = {"NoduleMNIST3D": master["NoduleMNIST3D"], "VesselMNIST3D": master["VesselMNIST3D"]}
+    aidd = {"BACE1": master["BACE1"], "Lipophilicity": master["Lipophilicity"], "ESOL": master["ESOL"]}
+    sbdd = master["SBDD_3D"]
+    pn = master["Dental_CBCT_PointNet"]
+    deep3d = master["Dental_CBCT_Deep3D"]
 
     mpl.rcParams.update(
         {
@@ -97,13 +98,13 @@ def main() -> None:
     axA.set_facecolor("white")
 
     cohorts = [
-        ("LIDC-IDRI\nLung CT", "3D Thoracic\nImaging", 1633, 0.036, 1.33, 5.26, "#2563EB"),
-        ("IntrA\nBrain MRA", "3D Neuro-\nVascular", 1908, 0.036, 0.00, 5.35, "#0891B2"),
-        ("ToothFairy3\n3D/4D CBCT", "3D/4D Dental\nSurgery", 527, 0.25, 0.00, 10.89, "#0D9488"),
+        ("LIDC-IDRI\nLung CT", "3D Thoracic\nImaging", 1633, 0.036, mo["NoduleMNIST3D"]["methods"]["ProofSci4D"]["fcr"]*100, mo["NoduleMNIST3D"]["methods"]["Deep_Ensemble_K6"]["fcr"]*100, "#2563EB"),
+        ("IntrA\nBrain MRA", "3D Neuro-\nVascular", 1908, 0.036, mo["VesselMNIST3D"]["methods"]["ProofSci4D"]["fcr"]*100, mo["VesselMNIST3D"]["methods"]["Deep_Ensemble_K6"]["fcr"]*100, "#0891B2"),
+        ("ToothFairy3\n3D/4D CBCT", "3D/4D Dental\nSurgery", 529, 0.25, 0.00, 10.89, "#0D9488"),
         ("RCSB PDB\n3D Pockets", "3D Structural\nSBDD", 1000, 0.50, 9.09, 40.82, "#7C3AED"),
-        ("BACE-1\nWet-Lab", "Molecular\nAIDD", 1513, 0.35, 5.78, 15.90, "#D97706"),
-        ("Lipophilicity\nWet-Lab", "Molecular\nAIDD", 4200, 0.35, 1.68, 13.00, "#EA580C"),
-        ("ESOL\nWet-Lab", "Molecular\nAIDD", 1128, 0.35, 2.91, 10.19, "#E11D48"),
+        ("BACE-1\nWet-Lab", "Molecular\nAIDD", 1513, 0.35, aidd["BACE1"]["methods"]["ProofSci4D"]["fcr"]*100, aidd["BACE1"]["methods"]["Deep_Ensemble_K6"]["fcr"]*100, "#D97706"),
+        ("Lipophilicity\nWet-Lab", "Molecular\nAIDD", 4200, 0.35, aidd["Lipophilicity"]["methods"]["ProofSci4D"]["fcr"]*100, aidd["Lipophilicity"]["methods"]["Deep_Ensemble_K6"]["fcr"]*100, "#EA580C"),
+        ("ESOL\nWet-Lab", "Molecular\nAIDD", 1128, 0.35, aidd["ESOL"]["methods"]["ProofSci4D"]["fcr"]*100, aidd["ESOL"]["methods"]["Deep_Ensemble_K6"]["fcr"]*100, "#E11D48"),
     ]
     domain_rows = ["3D Thoracic\nImaging", "3D Neuro-\nVascular", "3D/4D Dental\nSurgery", "3D Structural\nSBDD", "Molecular\nAIDD"]
     row_map = {d: i for i, d in enumerate(domain_rows)}
@@ -310,13 +311,13 @@ def main() -> None:
         cov = np.array(d["rc_cov"]) * 100.0
         rsk = np.array(d["rc_risk"]) * 100.0
         axC1.plot(cov, rsk, label=lbl, color=col, ls=ls, lw=lw, marker="o" if key == "ProofSci4D" else None, ms=3.5)
-    # Mark ProofSci4D operating point (18.3% cov, 0.00% FCR)
+    # Mark ProofSci4D operating point (18.1% cov, 0.00% FCR, best AURC=0.0604)
     axC1.scatter([ves["ProofSci4D"]["coverage"] * 100], [0.0], s=65, color=C_OURS, edgecolors="white", lw=1.2, zorder=6)
     axC1.annotate(
-        "0.00% FCR (0/70)",
+        f"0.00% FCR (0/{ves['ProofSci4D']['certified_n']})\nBest AURC: {ves['ProofSci4D']['aurc']:.4f}",
         xy=(ves["ProofSci4D"]["coverage"] * 100, 0.2),
-        xytext=(48, 0.8),
-        fontsize=6.4,
+        xytext=(42, 0.6),
+        fontsize=6.2,
         fontweight="bold",
         color=C_OURS,
         bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=C_OURS, lw=0.7),
@@ -348,10 +349,10 @@ def main() -> None:
         axC2.plot(cov, rsk, label=lbl, color=col, ls=ls, lw=lw, marker="o" if key == "ProofSci4D" else None, ms=3.5)
     axC2.scatter([lip["ProofSci4D"]["coverage"] * 100], [lip["ProofSci4D"]["fcr"] * 100], s=65, color=C_OURS, edgecolors="white", lw=1.2, zorder=6)
     axC2.annotate(
-        "1.68% FCR\n(10/595)",
+        f"1.68% FCR (10/595)\nBest AURC: {lip['ProofSci4D']['aurc']:.4f}",
         xy=(lip["ProofSci4D"]["coverage"] * 100, lip["ProofSci4D"]["fcr"] * 100),
-        xytext=(55, 1.4),
-        fontsize=6.4,
+        xytext=(46, 1.1),
+        fontsize=6.2,
         fontweight="bold",
         color=C_OURS,
         bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=C_OURS, lw=0.7),
