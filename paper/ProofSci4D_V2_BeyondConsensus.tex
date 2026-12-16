@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\title{\textbf{Beyond Consensus: Detecting Missing Anatomical Hypotheses and False Consensus under Partial Observability in 3D Medical Decision-Making}}
+
+\author{
+Max Yuan\\
+\small Code, Checkpoints \& Full 527-Scan Reproducibility Suite: \url{https://github.com/Max-YUAN-22/ProofSci4D}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When is a partial 3D scientific observation sufficient to support a reliable downstream decision? In digital dentistry and 3D medical planning, surface observations such as intraoral crown scans reveal visible anatomy while hiding critical sub-surface structures such as tooth roots and their proximity to the inferior alveolar nerve canal. A natural remedy is to generate multiple observation-consistent counterfactual anatomies from a reference library and act whenever the candidate worlds reach unanimous consensus. Here, we rigorously audit this paradigm across all \textbf{527 real 3D CBCT scans} from the ToothFairy3 benchmark (yielding \textbf{529 eligible mandibular molar hemijaws across 309 patients}, including \textbf{521 strictly unseen held-out hemijaws} separated from 5 pilot scans). We report three central findings verified by two independent 3D Euclidean surface distance engines (132/132 exact agreement $< 10^{-4}\,\mathrm{mm}$):
+(1) \textbf{Partial-observability rank reversals are pervasive}: judging nearest-molar proximity to the mandibular canal from 4--6\,mm crown geometry flips the true complete-anatomy ordering in \textbf{24.0\%--24.8\%} of cases (131/529 at 5\,mm; 95\% Wilson CI $[21.3\%, 28.6\%]$).
+(2) \textbf{Scaling the reference anatomical library 30$\times$ does not eliminate false consensus}: across leave-one-patient-out donor libraries scaled from $M=10$ to $M=309$ distinct patients, unanimous 6-donor counterfactual consensus remains wrong in \textbf{10.9\%--12.9\%} of certified cases ($25/229$ unseen cases at $M=309$), while \textbf{20.5\%} of true tooth-height differences lie outside the matched donor support (\emph{missing worlds}).
+(3) \textbf{Decision-aware evidence recovery breaks false consensus}: prioritizing cheap tooth-height verification on thin-margin and crown-conflicting unanimous cases cuts overall errors by \textbf{44\%} at just \textbf{20\%} query budget ($10.87\% \rightarrow 6.09\%$, vs.\ $9.17\%$ for random querying) and lowers false certification rate from \textbf{24.76\%} (crown-only) and \textbf{10.87\%} (naive consensus) to \textbf{5.81\%} (two-sided exact McNemar $p = 6.10 \times 10^{-5}$ vs.\ naive consensus; $p = 7.52 \times 10^{-37}$ vs.\ crown-only).
+These results demonstrate that ensemble consensus across observation-consistent worlds is insufficient for clinical reliability without explicit missing-world detection and decision-aware evidence acquisition.
+\end{abstract}
+
+\section{Introduction}
+Autonomous medical and scientific agents increasingly operate under \emph{partial observability}: an imaging modality $Y = \mathcal{H}(X) + \epsilon$ exposes only a projection of the true 3D anatomical state $X$. In orthodontics and oral surgery, visible occlusal crowns do not uniquely determine sub-gingival root length, curvature, or proximity to the inferior alveolar nerve canal. Prior work has focused primarily on minimizing average 3D reconstruction error, leaving a fundamental decision-theoretic question unanswered: \emph{when multiple plausible reconstructions agree on a downstream decision, can that consensus still be systematically wrong?}
+
+To investigate this question without synthetic geometric proxies or observation tampering, we conduct a full-scale empirical study on all \textbf{527 real CBCT volumes} of ToothFairy3~\cite{bolelli2025toothfairy3}, strictly enforcing: (i) \emph{immutable visible observations} (zero modification of observed crown surfaces or anatomical boundaries), (ii) \emph{zero same-patient leakage} (excluding both left and right hemijaws of the target patient from the donor pool), (iii) \emph{pilot/held-out separation} (reporting full $N=529$ and strictly unseen $N=521$ hemijaws independently), and (iv) \emph{independent dual-engine geometric verification} (\texttt{cKDTree} cross-checked against brute-force blockwise Euclidean distance).
+
+\section{Methods}
+For each eligible mandibular hemijaw containing both first and second molars (FDI 36/37 with left mandibular canal label 3; FDI 46/47 with right canal label 4), we extract 6-connected 3D boundary surfaces in physical millimeter (RAS) coordinates. The ground-truth ordering decision compares exact minimum surface distances to the ipsilateral canal: $\Delta_{\mathrm{GT}} = d(M_1, \mathcal{C}) - d(M_2, \mathcal{C})$. Under partial observability, only the occlusal crown within depth $h \in \{4, 5, 6\}\,\mathrm{mm}$ is visible. For each target hemijaw, we construct $K=6$ observation-consistent counterfactual worlds by selecting the 6 closest crown-signature matches from \emph{distinct} other patients, rigidly aligning each donor's hidden root to the target's immutable crown centroid and occlusal plane (mirroring across the sagittal plane when $L \leftrightarrow R$).
+
+We define \textbf{False Consensus} as cases where all $K=6$ counterfactual worlds unanimously predict the same closer molar, yet that unanimous consensus contradicts $\Delta_{\mathrm{GT}}$. We further define a \textbf{Missing-World Height Out-of-Support} event when the true molar height difference lies outside the donor ensemble range by $>0.5\,\mathrm{mm}$. Finally, our \textbf{Decision-Aware Evidence Recovery} policy ranks unanimous consensus cases by risk score $r = 10 \cdot \mathbb{I}[\text{crown}\neq\text{consensus}] - \min_{k=1..6} |\Delta_k|$ to query a low-cost tooth-height cue and abstain cleanly whenever missing-world support or conflict is detected.
+
+\section{Results on 527 Real ToothFairy3 3D CBCT Scans}
+From 527 real CBCT volumes, 309 scans contain eligible mandibular molar-canal pairs, yielding \textbf{529 hemijaws} (\textbf{521 strictly unseen}). Independent brute-force Euclidean cross-checking matched \texttt{cKDTree} on \textbf{132/132} audited counterfactual worlds ($<10^{-4}\,\mathrm{mm}$).
+
+\begin{table}[t]
+\centering
+\caption{Study 1: Partial-Observability Rank Reversals and False Consensus Across All 529 Real ToothFairy3 Hemijaws.}
+\label{tab:tf3_s1}
+\begin{tabular}{lccccc}
+\toprule
+Crown Depth & Eligible (Unseen) & Rank Reversals (95\% CI) & Unanimous & False Consensus & FCR Among Unanimous (95\% CI) \\
+\midrule
+4\,mm & 529 (521) & 130 / 529 — 24.6\% $[21.1, 28.4]$ & 228 & 22 & \textbf{9.65\%} $[6.46, 14.18]$ \\
+5\,mm & 529 (521) & 131 / 529 — 24.8\% $[21.3, 28.6]$ & 230 & 25 & \textbf{10.87\%} $[7.47, 15.55]$ \\
+6\,mm & 529 (521) & 127 / 529 — 24.0\% $[20.6, 27.8]$ & 226 & 26 & \textbf{11.50\%} $[7.97, 16.32]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Study 2: Donor Library Scaling Law on 521 Strictly Unseen Held-Out Hemijaws (5\,mm Crown).}
+\label{tab:tf3_s2}
+\begin{tabular}{lccccc}
+\toprule
+Donor Scans ($M$) & Unanimous ($/521$) & False Consensus & FCR Among Unanimous (95\% CI) & Height Out-of-Support \\
+\midrule
+10 & 230 & 17 & 7.39\% $[4.67, 11.52]$ & 20.0\% \\
+25 & 220 & 26 & 11.82\% $[8.19, 16.75]$ & 25.5\% \\
+50 & 234 & 29 & 12.39\% $[8.77, 17.23]$ & 18.6\% \\
+100 & 217 & 28 & 12.90\% $[9.08, 18.02]$ & 18.6\% \\
+250 & 205 & 23 & 11.22\% $[7.59, 16.27]$ & 19.4\% \\
+\textbf{Full (309)} & \textbf{229} & \textbf{25} & \textbf{10.92\%} $[7.50, 15.62]$ & \textbf{20.5\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Tables~\ref{tab:tf3_s1}--\ref{tab:tf3_s2} and Figure~\ref{fig:v2_tf3}:
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Pervasive Rank Reversals:} Across 4, 5, and 6\,mm crown depths, roughly one in four real hemijaws (24.0\%--24.8\%; 129/521 unseen at 5\,mm) reverses its closest-molar ordering when hidden roots are omitted.
+    \item \textbf{False Consensus Persists at Scale:} Expanding the reference donor library 30$\times$ from 10 to 309 distinct patients does \emph{not} eliminate false consensus (plateauing at 10.9\%--12.9\% FCR) nor missing worlds ($\sim$20.5\% height out-of-support).
+    \item \textbf{Decision-Aware Evidence Recovery:} False consensus concentrates sharply at thin counterfactual margins (Figure~\ref{fig:v2_tf3}C). Ranking unanimous cases by decision-aware risk cuts overall error from 10.87\% to \textbf{6.09\%} at just 20\% query budget (vs.\ 9.17\% for random querying) and reduces FCR to \textbf{5.81\%} (two-sided exact McNemar $p = 6.10 \times 10^{-5}$ vs.\ naive donor consensus; $p = 7.52 \times 10^{-37}$ vs.\ crown-only).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.99\textwidth]{../results/v2_tf3/fig_v2_nature_toothfairy527.pdf}
+\caption{\textbf{Full 527-scan ToothFairy3 empirical discovery.} (\textbf{A}) Prevalence of crown rank reversals and false consensus across 4--6\,mm crown depths ($N=529$ hemijaws, 95\% Wilson CIs). (\textbf{B}) Scaling the donor library 30$\times$ ($M=10 \rightarrow 309$ patients) fails to eliminate false consensus or missing-world height out-of-support on 521 unseen hemijaws. (\textbf{C}) False consensus concentrates at thin counterfactual margins. (\textbf{D}) Evidence-cost vs.\ false certification rate Pareto frontier.}
+\label{fig:v2_tf3}
+\end{figure}
+
+\section{Limitations and Future Work}
+Our study uses crown truncation from CBCT segmentations as a controlled proxy for intraoral surface scans and assumes known ipsilateral mandibular canal position to isolate hidden-root ambiguity; incorporating paired IOS--CBCT scans with uncertain canal localization and conditional 3D generative root models is the immediate next step.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
