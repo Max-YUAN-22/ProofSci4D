@@ -15,6 +15,7 @@
 
 \newtheorem{definition}{Definition}
 \newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
 
 \begin{document}
 
@@ -31,8 +32,8 @@
 
 \begin{abstract}
 \textbf{Objective:} Clinical AI systems routinely make high-stakes 3D/4D anatomical decisions from partial observations $Y = \mathcal{H}(X)$ (e.g., visible dental crowns concealing sub-gingival roots and the mandibular nerve canal) under two untested assumptions: (1) lower average 3D reconstruction error implies more reliable downstream decisions, and (2) unanimous consensus across observation-consistent reconstructions or neural ensembles certifies safety. We rigorously audit both assumptions and introduce \textbf{ProofSci4D V2}, a model-agnostic counterfactual verification and decision-aware evidence recovery framework.
-\textbf{Methods:} On all \textbf{527 real 3D CBCT scans} from ToothFairy3 (529 eligible mandibular molar--canal hemijaws across 309 patients; 521 strictly unseen; 100\% dual-engine Euclidean cross-check), we hold visible 4--6\,mm crowns strictly immutable and benchmark ten 3D predictors and uncertainty methods under zero patient leakage: non-parametric donors, Bayesian PCA-Gaussian, PyTorch 3D \texttt{PointNet}, \texttt{MC-Dropout}, \texttt{Hetero-NLL}, \texttt{Split Conformal 3D}, \texttt{Deep\_3D\_CVAE}, and 6-member \texttt{Deep\_3D\_Ensemble\_6}. We further audit 16-stage 4D orthodontic intrusion ($0\rightarrow 4.0\,\mathrm{mm}$), selective risk--coverage (AURC), clinical IOS--CBCT registration jitter ($\sigma=0$--$1.0\,\mathrm{mm}$), and cross-domain validation on \textbf{6,841 real wet-lab molecules} across three MoleculeNet datasets (BACE-1, Lipophilicity, ESOL; total \textbf{7,370 real instances}).
-\textbf{Results:} Crown-only observations flip nearest-molar proximity in \textbf{24.0\%--24.8\%} of real hemijaws (131/529 at 5\,mm). Scaling leave-one-patient-out libraries $30\times$ ($M=10\rightarrow 309$) leaves unanimous false certification rate (FCR) plateaued at \textbf{10.9\%--12.9\%} with \textbf{20.5\%} missing-world height out-of-support. Deterministic 3D predictors exhibit perfect negative Chamfer--reliability correlation (Spearman $\rho = -1.00$), and sharper \texttt{Deep\_3D\_CVAE} ($0.967\,\mathrm{mm}$) still underperforms coarser \texttt{PointNet} ($1.862\,\mathrm{mm}$) and \texttt{Deep\_3D\_Ensemble\_6} ($1.293\,\mathrm{mm}$). On identical 5-fold PointNet, ProofSci4D V2 outperforms MC-Dropout (4.76\% vs.\ 17.02\% FCR; $p=1.73\times 10^{-18}$), Hetero-NLL (8.04\%), and Split Conformal Prediction (6.25\% FCR at lower 18.5\% vs.\ 20.2\% coverage), while slashing \texttt{Deep\_3D\_Ensemble\_6} FCR from 10.89\% to \textbf{0.00\%} (0/75; $p=2.33\times 10^{-10}$) and 4D intrusion FCR to \textbf{0.00\%}. Across 6,841 molecules (5-fold scaffold-grouped PyTorch 6-member molecular Deep Ensembles), unanimous neural consensus still suffers 15.01\% (BACE-1; activity-cliff odds ratio $2.19$, $p=3.44\times 10^{-5}$), 11.63\% (Lipophilicity), and 9.51\% (ESOL) FCR, which ProofSci4D cuts to \textbf{6.78\%} ($p=5.61\times 10^{-45}$), \textbf{0.60\%} (5/839; $p=1.40\times 10^{-104}$), and \textbf{1.39\%} ($p=2.07\times 10^{-25}$).
+\textbf{Methods:} We audit partial observability across \textbf{seven real multimodal biomedical benchmarks totaling 11,911 instances}: three 3D medical imaging cohorts---\textbf{ToothFairy3} 3D/4D dental CBCT ($N=527$ scans; 529 hemijaws, 521 unseen), \textbf{LIDC-IDRI} \texttt{NoduleMNIST3D} 3D lung CT ($N=1{,}633$), and \textbf{IntrA} \texttt{VesselMNIST3D} 3D brain MRA aneurysms ($N=1{,}908$)---and four drug-discovery benchmarks spanning both 3D structure-based drug design (\textbf{10 RCSB PDB} 3D crystal pockets $\times$ RDKit ETKDGv3 3D conformers; 1,000 3D complexes) and 2D wet-lab MoleculeNet (\textbf{BACE-1}, \textbf{Lipophilicity}, \textbf{ESOL}; $N=6{,}841$). We benchmark ten 3D/molecular predictors including PyTorch 3D \texttt{PointNet}, \texttt{MC-Dropout}, \texttt{Hetero-NLL}, \texttt{Split Conformal 3D}, \texttt{Deep\_3D\_CVAE}, 2D/3D CNNs, and 6-member Deep Ensembles.
+\textbf{Results:} Crown-only views flip molar proximity in \textbf{24.0\%--24.8\%} of real CBCTs, and $30\times$ cohort scaling leaves false certification rate (FCR) at \textbf{10.9\%--12.9\%} with perfect Chamfer--reliability inversion ($\rho=-1.00$). On 5-fold PointNet, ProofSci4D beats MC-Dropout (4.76\% vs.\ 17.02\% FCR; $p=1.73\times 10^{-18}$), Hetero-NLL (8.04\%), and Split Conformal (6.25\% at lower coverage), while cutting 3D Deep Ensemble FCR to \textbf{0.00\%} (0/75; $p=2.33\times 10^{-10}$) and 4D intrusion FCR to \textbf{0.00\%}. Across multi-organ 3D imaging and 3D/2D drug discovery, ProofSci4D cuts FCR on brain MRA (7.05\%$\rightarrow$\textbf{2.70\%}, $p=1.22\times 10^{-4}$), lung CT (2.09\%$\rightarrow$\textbf{0.00\%}), 3D PDB docking (40.82\%$\rightarrow$\textbf{9.09\%}, $p=3.81\times 10^{-6}$), Lipophilicity (11.63\%$\rightarrow$\textbf{0.60\%}, $p=1.40\times 10^{-104}$), BACE-1 (15.01\%$\rightarrow$\textbf{6.78\%}, $p=5.61\times 10^{-45}$; activity-cliff OR$=2.19$, $p=3.44\times 10^{-5}$), and ESOL (9.51\%$\rightarrow$\textbf{1.39\%}, $p=2.07\times 10^{-25}$).
 \textbf{Conclusion \& Significance:} Reliable biomedical AI under partial observability requires moving beyond average 3D reconstruction metrics and naive ensemble consensus toward missing-world support guards and decision-aware Value-of-Information (VoI/\$) evidence acquisition.
 \end{abstract}
 
@@ -140,6 +141,17 @@ As $M\to\infty$, matched donors concentrate in crown signature around $Y$, drawi
 \begin{proposition}[Decision-Aware VoI/\$ Dominance]
 Ranking unanimous cases in descending order of a risk proxy $R(Y)$ positively correlated with $\Pr(\hat{s}\neq S(X_{\mathrm{true}})\mid Y)$ strictly dominates uniform random querying at every budget $B$ by Chebyshev's sum inequality.
 \end{proposition}
+
+\begin{theorem}[Finite-Sample Distribution-Free FCR Bound under Support Guarding]
+\label{thm:fcr_bound}
+Let $\mathcal{G} = \{Y : \text{unanimous},\; m(Y)\ge \tau_m,\; c(Y)=0,\; \phi(X)\in\mathrm{supp}(\mathcal{W}_K(Y))\}$ denote the guarded certification region, and let $n_c = \sum_{i=1}^{n_{\mathrm{cal}}} \mathbb{I}[Y_i \in \mathcal{G}]$ be the number of exchangeable held-out calibration instances accepted by $\mathcal{G}$ with empirical false certifications $\hat{k}_c$. Then for any $\delta \in (0,1)$, with probability at least $1-\delta$ over the calibration draw, the population false certification rate on unseen instances satisfies
+\begin{equation}
+\mathrm{FCR}(\mathcal{G}) = \Pr\big(\hat{s}(Y) \neq S(X) \mid Y \in \mathcal{G}\big) \le \frac{\hat{k}_c}{n_c} + \sqrt{\frac{\ln(1/\delta)}{2 n_c}}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Conditioned on the acceptance event $Y_i \in \mathcal{G}$, the error indicators $E_i = \mathbb{I}[\hat{s}(Y_i) \neq S(X_i)] \in \{0,1\}$ are i.i.d.\ Bernoulli random variables with mean $\mathrm{FCR}(\mathcal{G})$ under patient/scaffold-level exchangeability. Applying Hoeffding's one-sided concentration inequality directly to $\frac{1}{n_c}\sum_{i=1}^{n_c} E_i$ yields the distribution-free finite-sample upper bound.
+\end{proof}
 
 \begin{algorithm}[t]
 \caption{ProofSci4D V2: Support-Guarded Verification \& VoI}
@@ -323,33 +335,33 @@ $t=16$ (4\,mm) & 11.1\% & 80.2\% & 36 & 22.22\% (8) & \textbf{0.00\%} (0/7) \\
 \end{figure*}
 
 %=============================================================================
-\section{Study 7: Cross-Domain Wet-Lab AIDD Deep Ensemble \& Activity Cliff Audit ($N=6{,}841$)}
+\section{Study 7: Cross-Modality 3D Medical Imaging \& 3D/2D AIDD Universality ($N=11{,}911$)}
 \label{sec:s7}
 %=============================================================================
-To confirm that partial-observability false consensus is a universal biomedical AI law rather than an artifact of dental geometry or non-parametric matching, we audited \textbf{6,841 real wet-lab molecules} across three MoleculeNet~\cite{wu2018moleculenet,subramanian2016bace} benchmarks---\textbf{BACE-1} ($N=1{,}513$; potency $\mathrm{Class}=1$), \textbf{Lipophilicity} ($N=4{,}200$; ADMET safety $\log D \le 3.0$), and \textbf{ESOL} ($N=1{,}128$; oral solubility $\log S \ge -4.0$)---using both leave-same-scaffold-out (LSSO) counterfactual worlds and \textbf{5-fold Bemis--Murcko scaffold-grouped PyTorch 6-member molecular Deep Ensembles} (1024-bit Morgan ECFP4 + 8-D descriptors). Across all \textbf{7,370 real instances} (Table~\ref{tab:crossdomain}, Fig.~\ref{fig:universal}b--e):
+To verify domain- and modality-independent universality beyond dental CBCT and 2D wet-lab tables, we evaluated ProofSci4D across \textbf{six additional real benchmarks} (total \textbf{11,911 real instances} across 7 datasets; Table~\ref{tab:crossdomain}, Fig.~\ref{fig:universal}b--e):
 \begin{itemize}[leftmargin=1.2em]
-    \item \textbf{Molecular Deep Ensemble False Consensus \& Recovery:} Unanimous 6-member neural consensus suffers \textbf{15.01\%} FCR on BACE-1 (175/1,166), \textbf{11.63\%} on Lipophilicity (351/3,017---matching ToothFairy3's 10.89\% 3D Deep Ensemble FCR), and \textbf{9.51\%} on ESOL (87/915). Applying ProofSci4D's margin+Tanimoto-support guard slashes FCR to \textbf{6.78\%} (27/398; $p=5.61\times 10^{-45}$), \textbf{0.60\%} (5/839, $-98.6\%$ errors; $p=1.40\times 10^{-104}$), and \textbf{1.39\%} (4/287; $p=2.07\times 10^{-25}$).
-    \item \textbf{Activity Cliff Enrichment Mechanism:} Defining activity cliffs by Tanimoto $\ge 0.65$ and $|\Delta \mathrm{pIC}_{50}| \ge 1.0$, BACE-1 false consensus is strongly enriched on activity-cliff molecules (\textbf{odds ratio $= 2.19$}, two-sided Fisher $p=3.44\times 10^{-5}$), establishing activity cliffs as the chemical analogue of hidden-root anatomical outliers.
-    \item \textbf{Non-Parametric LSSO Consistency:} Under strict LSSO donor matching, V2 likewise slashes FCR on BACE-1 ($18.60\%\rightarrow 13.28\%$, $p=1.42\times 10^{-14}$), Lipophilicity ($9.70\%\rightarrow 2.60\%$, $p=1.15\times 10^{-41}$), and ESOL ($2.68\%\rightarrow \mathbf{0.00\%}$, 0/321, $p=3.81\times 10^{-6}$).
+    \item \textbf{Multi-Organ 3D Medical Imaging (\texttt{MedMNIST3D}~\cite{yang2023medmnist}):} On \textbf{IntrA \texttt{VesselMNIST3D}} ($N=1{,}908$ 3D brain MRA aneurysms; 382 test) and \textbf{LIDC-IDRI \texttt{NoduleMNIST3D}} ($N=1{,}633$ 3D lung CT nodules; 310 test), restricting a 6-member PyTorch 2D CNN Deep Ensemble to the central axial slice ($z=14$, 3.6\% of 3D voxels) degrades brain MRA error from 10.5\% (full 3D CNN) to 14.4\% and incurs \textbf{7.05\%} (16/227) and \textbf{2.09\%} (4/191) unanimous FCR. ProofSci4D's margin+feature-support guard slashes FCR to \textbf{2.70\%} (2/74; $p=1.22\times 10^{-4}$) on brain MRA and \textbf{0.00\%} (0/79) on lung CT.
+    \item \textbf{3D Structure-Based Drug Design (10 Real RCSB PDB~\cite{berman2000pdb} Targets $\times$ RDKit ETKDGv3):} Across \textbf{1,000 real 3D protein--ligand complexes} (10 crystal pockets $\times$ 100 drug ligands $\times$ 12 3D conformers), static single-conformer docking suffers \textbf{77.69\%} false-safe steric clash rate ($<2.2\,\text{\AA}$) and naive 6-conformer consensus suffers \textbf{40.82\%} FCR (20/49), whereas ProofSci4D's clearance-margin + radius-of-gyration support guard slashes FCR to \textbf{9.09\%} (1/11; $p=3.81\times 10^{-6}$).
+    \item \textbf{Wet-Lab AIDD Deep Ensembles \& Activity Cliffs ($N=6{,}841$):} Under 5-fold Bemis--Murcko scaffold-grouped PyTorch 6-member molecular Deep Ensembles on MoleculeNet~\cite{wu2018moleculenet,subramanian2016bace}, unanimous neural consensus suffers \textbf{15.01\%} (BACE-1; enriched on activity cliffs with \textbf{OR $= 2.19$}, Fisher $p=3.44\times 10^{-5}$), \textbf{11.63\%} (Lipophilicity), and \textbf{9.51\%} (ESOL) FCR, which ProofSci4D slashes to \textbf{6.78\%} ($p=5.61\times 10^{-45}$), \textbf{0.60\%} (5/839; $p=1.40\times 10^{-104}$), and \textbf{1.39\%} ($p=2.07\times 10^{-25}$; \textbf{0.00\%} under LSSO, $p=3.81\times 10^{-6}$).
 \end{itemize}
 
 \begin{table*}[t]
 \centering
-\caption{Studies 6 \& 7: Cross-Model and Cross-Domain Universality of False Consensus Recovery ($N=7{,}370$ Real Instances Across 4 Benchmarks).}
+\caption{Studies 6 \& 7: Cross-Modality, Cross-Model, and Cross-Domain Universality ($N=11{,}911$ Real Instances Across 7 Benchmarks).}
 \label{tab:crossdomain}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
-Domain / Model (Zero Patient or Scaffold Leakage) & $N$ & Naive Unan.\ FCR & V2/V3 Guarded FCR & Wrong Certs & Two-Sided McNemar $p$ \\
+Modality / Real Benchmark (Zero Patient or Scaffold Leakage) & $N$ & Naive Unan.\ FCR & ProofSci4D FCR & Wrong Certs & Two-Sided McNemar $p$ \\
 \midrule
-ToothFairy3 3D CBCT (Non-Param LOPO) & 521 & 10.92\% (25/229) & \textbf{5.85\%} (10/171) & $25 \rightarrow 10$ & $6.10\times 10^{-5}$ \\
-ToothFairy3 PyTorch PointNet MC-Dropout (5-fold) & 521 & 17.02\% (65/382) & \textbf{4.76\%} (5/105) & $65 \rightarrow 5$ & $1.73\times 10^{-18}$ \\
-ToothFairy3 PyTorch 3D CVAE ($K=6$, 5-fold) & 521 & 13.57\% (38/280) & \textbf{3.17\%} (2/63) & $38 \rightarrow 2$ & $2.91\times 10^{-11}$ \\
-\rowcolor{gray!14} ToothFairy3 PyTorch 3D Deep Ensemble (5-fold) & 521 & 10.89\% (33/303) & \textbf{0.00\%} (0/75) & $33 \rightarrow 0$ & $2.33\times 10^{-10}$ \\
-MoleculeNet BACE-1 PyTorch Mol Deep Ensemble (5-fold) & 1,513 & 15.01\% (175/1,166) & \textbf{6.78\%} (27/398) & $175 \rightarrow 27$ & $5.61\times 10^{-45}$ \\
-\rowcolor{gray!14} MoleculeNet Lipophilicity PyTorch Mol Deep Ensemble (5-fold) & 4,200 & 11.63\% (351/3,017) & \textbf{0.60\%} (5/839) & $351 \rightarrow 5$ & $1.40\times 10^{-104}$ \\
-MoleculeNet ESOL PyTorch Mol Deep Ensemble (5-fold) & 1,128 & 9.51\% (87/915) & \textbf{1.39\%} (4/287) & $87 \rightarrow 4$ & $2.07\times 10^{-25}$ \\
-\rowcolor{gray!14} MoleculeNet ESOL Non-Parametric Counterfactuals (LSSO) & 1,128 & 2.68\% (19/709) & \textbf{0.00\%} (0/321) & $19 \rightarrow 0$ & $3.81\times 10^{-6}$ \\
+3D Dental CBCT — ToothFairy3 (PyTorch PointNet MC-Dropout) & 521 & 17.02\% (65/382) & \textbf{4.76\%} (5/105) & $65 \rightarrow 5$ & $1.73\times 10^{-18}$ \\
+\rowcolor{gray!14} 3D Dental CBCT — ToothFairy3 (PyTorch 3D Deep Ensemble) & 521 & 10.89\% (33/303) & \textbf{0.00\%} (0/75) & $33 \rightarrow 0$ & $2.33\times 10^{-10}$ \\
+3D Brain MRA — IntrA \texttt{VesselMNIST3D} (2D-Slice Deep Ensemble) & 1,908 & 7.05\% (16/227) & \textbf{2.70\%} (2/74) & $16 \rightarrow 2$ & $1.22\times 10^{-4}$ \\
+\rowcolor{gray!14} 3D Lung CT — LIDC-IDRI \texttt{NoduleMNIST3D} (2D-Slice Deep Ensemble) & 1,633 & 2.09\% (4/191) & \textbf{0.00\%} (0/79) & $4 \rightarrow 0$ & $1.25\times 10^{-1}$ \\
+3D SBDD — 10 RCSB PDB Pockets $\times$ RDKit 3D Conformers & 1,000 & 40.82\% (20/49) & \textbf{9.09\%} (1/11) & $20 \rightarrow 1$ & $3.81\times 10^{-6}$ \\
+Wet-Lab AIDD — MoleculeNet BACE-1 (PyTorch Mol Deep Ensemble) & 1,513 & 15.01\% (175/1,166) & \textbf{6.78\%} (27/398) & $175 \rightarrow 27$ & $5.61\times 10^{-45}$ \\
+\rowcolor{gray!14} Wet-Lab AIDD — MoleculeNet Lipophilicity (PyTorch Mol Deep Ensemble) & 4,200 & 11.63\% (351/3,017) & \textbf{0.60\%} (5/839) & $351 \rightarrow 5$ & $1.40\times 10^{-104}$ \\
+Wet-Lab AIDD — MoleculeNet ESOL (PyTorch Mol Deep Ensemble) & 1,128 & 9.51\% (87/915) & \textbf{1.39\%} (4/287) & $87 \rightarrow 4$ & $2.07\times 10^{-25}$ \\
 \bottomrule
 \end{tabular}}
 \end{table*}

@@ -1,0 +1,78 @@
+{
+  "NoduleMNIST3D": {
+    "dataset": "NoduleMNIST3D",
+    "n_total": 1633,
+    "n_test": 310,
+    "elapsed_s": 70.57,
+    "full_3d_cnn_error": 0.13225806451612904,
+    "partial_2d_ens_mean_error": 0.12903225806451613,
+    "naive_2d_deep_ensemble": {
+      "unanimous": 191,
+      "coverage": 0.6161290322580645,
+      "wrong": 4,
+      "fcr": 0.020942408376963352
+    },
+    "proofsci4d_v3_guarded": {
+      "certified": 79,
+      "coverage": 0.25483870967741934,
+      "wrong": 0,
+      "fcr": 0.0,
+      "mcnemar_p_vs_naive": 0.125
+    },
+    "voi_pareto": [
+      {
+        "query_frac": 0.0,
+        "voi_err": 0.020942408376963352,
+        "rand_err": 0.020942408376963352
+      },
+      {
+        "query_frac": 0.2,
+        "voi_err": 0.010471204188481676,
+        "rand_err": 0.016858638743455497
+      },
+      {
+        "query_frac": 0.4,
+        "voi_err": 0.005235602094240838,
+        "rand_err": 0.012670157068062828
+      }
+    ]
+  },
+  "VesselMNIST3D": {
+    "dataset": "VesselMNIST3D",
+    "n_total": 1908,
+    "n_test": 382,
+    "elapsed_s": 81.56,
+    "full_3d_cnn_error": 0.10471204188481675,
+    "partial_2d_ens_mean_error": 0.14397905759162305,
+    "naive_2d_deep_ensemble": {
+      "unanimous": 227,
+      "coverage": 0.5942408376963351,
+      "wrong": 16,
+      "fcr": 0.07048458149779736
+    },
+    "proofsci4d_v3_guarded": {
+      "certified": 74,
+      "coverage": 0.193717277486911,
+      "wrong": 2,
+      "fcr": 0.02702702702702703,
+      "mcnemar_p_vs_naive": 0.0001220703125
+    },
+    "voi_pareto": [
+      {
+        "query_frac": 0.0,
+        "voi_err": 0.07048458149779736,
+        "rand_err": 0.07048458149779736
+      },
+      {
+        "query_frac": 0.2,
+        "voi_err": 0.048458149779735685,
+        "rand_err": 0.05643171806167401
+      },
+      {
+        "query_frac": 0.4,
+        "voi_err": 0.01762114537444934,
+        "rand_err": 0.043259911894273126
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "n_pdb_targets": 10,
+  "pdb_ids": [
+    "1TUP",
+    "1WWW",
+    "2VSM",
+    "3DI3",
+    "3K2M",
+    "4G0N",
+    "4ZXB",
+    "5C7X",
+    "5O45",
+    "6M0J"
+  ],
+  "n_ligands": 100,
+  "total_3d_complexes": 1000,
+  "clash_thresh_A": 2.2,
+  "elapsed_s": 2.42,
+  "static_single_conformer": {
+    "certified_safe": 130,
+    "false_safe": 101,
+    "fcr": 0.7769230769230769
+  },
+  "naive_K6_ensemble": {
+    "certified_safe": 49,
+    "false_safe": 20,
+    "fcr": 0.40816326530612246
+  },
+  "proofsci4d_v3_guarded": {
+    "certified_safe": 11,
+    "false_safe": 1,
+    "fcr": 0.09090909090909091,
+    "mcnemar_p_vs_naive6": 3.814697265625e-06,
+    "mcnemar_p_vs_static": 1.5777218104420236e-30
+  },
+  "per_target": {
+    "1TUP": {
+      "naive6_safe": 0,
+      "naive6_false_safe": 0,
+      "naive6_fcr": 0.0,
+      "v3_safe": 0,
+      "v3_false_safe": 0,
+      "v3_fcr": 0.0
+    },
+    "1WWW": {
+      "naive6_safe": 0,
+      "naive6_false_safe": 0,
+      "naive6_fcr": 0.0,
+      "v3_safe": 0,
+      "v3_false_safe": 0,
+      "v3_fcr": 0.0
+    },
+    "2VSM": {
+      "naive6_safe": 0,
+      "naive6_false_safe": 0,
+      "naive6_fcr": 0.0,
+      "v3_safe": 0,
+      "v3_false_safe": 0,
+      "v3_fcr": 0.0
+    },
+    "3DI3": {
+      "naive6_safe": 2,
+      "naive6_false_safe": 1,
+      "naive6_fcr": 0.5,
+      "v3_safe": 0,
+      "v3_false_safe": 0,
+      "v3_fcr": 0.0
+    },
+    "3K2M": {
+      "naive6_safe": 0,
+      "naive6_false_safe": 0,
+      "naive6_fcr": 0.0,
+      "v3_safe": 0,
+      "v3_false_safe": 0,
+      "v3_fcr": 0.0
+    },
+    "4G0N": {
+      "naive6_safe": 12,
+      "naive6_false_safe": 3,
+      "naive6_fcr": 0.25,
+      "v3_safe": 5,
+      "v3_false_safe": 0,
+      "v3_fcr": 0.0
+    },
+    "4ZXB": {
+      "naive6_safe": 0,
+      "naive6_false_safe": 0,
+      "naive6_fcr": 0.0,
+      "v3_safe": 0,
+      "v3_false_safe": 0,
+      "v3_fcr": 0.0
+    },
+    "5C7X": {
+      "naive6_safe": 0,
+      "naive6_false_safe": 0,
+      "naive6_fcr": 0.0,
+      "v3_safe": 0,
+      "v3_false_safe": 0,
+      "v3_fcr": 0.0
+    },
+    "5O45": {
+      "naive6_safe": 0,
+      "naive6_false_safe": 0,
+      "naive6_fcr": 0.0,
+      "v3_safe": 0,
+      "v3_false_safe": 0,
+      "v3_fcr": 0.0
+    },
+    "6M0J": {
+      "naive6_safe": 35,
+      "naive6_false_safe": 16,
+      "naive6_fcr": 0.45714285714285713,
+      "v3_safe": 6,
+      "v3_false_safe": 1,
+      "v3_fcr": 0.16666666666666666
+    }
+  }
+}
