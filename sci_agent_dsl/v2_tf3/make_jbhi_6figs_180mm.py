@@ -93,7 +93,8 @@ def _stars(p: float) -> str:
 
 
 # =============================================================================
-# FIG 2: Universal 8-Method SOTA Benchmark Atlas (7.09 x 5.20 in)
+# FIG 2: Clean, Minimalist 2-Panel Matched-Coverage & AURC Comparison (7.09 x 4.15 in)
+# ZERO legends or callouts inside plot areas; unified legend & colorbar cleanly BELOW!
 # =============================================================================
 def make_fig2(master: dict, res_dir: Path) -> None:
     nod = master["NoduleMNIST3D"]["methods"]
@@ -101,173 +102,191 @@ def make_fig2(master: dict, res_dir: Path) -> None:
     bac = master["BACE1"]["methods"]
     lip = master["Lipophilicity"]["methods"]
     eso = master["ESOL"]["methods"]
-    sbdd = master["SBDD_3D"]
-    pn = master["Dental_CBCT_PointNet"]
-    deep3d = master["Dental_CBCT_Deep3D"]
 
-    pn_single = pn["models"]["PointNet_Crown2Root"]["fcr_mean"] * 100.0
-    pn_mc = pn["pooled_counts"]["PointNet_MCDropout_12"]["fcr"] * 100.0
-    pn_het = pn["pooled_counts"]["PointNet_HeteroNLL_12"]["fcr"] * 100.0
-    pn_scp = pn["pooled_counts"]["Split_Conformal_3D"]["fcr"] * 100.0
-    pn_v3 = pn["pooled_counts"]["ProofSci4D_V2_on_PointNet"]["fcr"] * 100.0
-    d3_ens = deep3d["Deep_3D_Ensemble_6"]["naive_unanimous_6"]["fcr"] * 100.0
-    d3_cvae = deep3d["Deep_3D_CVAE"]["naive_consensus_by_K"]["K=6"]["fcr"] * 100.0
+    # Restrained Nature/IEEE palette (zero garish rainbow)
+    COL_ENS = "#334E68"       # Muted navy-slate
+    COL_BEST = "#B85A3A"      # Muted terracotta
+    COL_OURS = "#0F766E"      # Deep teal
+    COL_GRID = "#E2E8F0"
 
-    fig = plt.figure(figsize=(W_JBHI, 5.45), dpi=300, facecolor="white")
-    gs = gridspec.GridSpec(
-        2,
-        2,
-        height_ratios=[1.18, 1.0],
-        width_ratios=[1.05, 1.0],
-        hspace=0.42,
-        wspace=0.34,
-        left=0.22,
-        right=0.93,
-        top=0.94,
-        bottom=0.09,
+    cmap_soft = LinearSegmentedColormap.from_list(
+        "warm_minimal", ["#F8FAFC", "#FDE8DC", "#E8A587", "#C25E3E"]
     )
 
-    # --- Panel A (Top full width): 8-Method x 6-Benchmark SOTA FCR Heatmap ---
-    axA = fig.add_subplot(gs[0, :])
-    cols = ["Lung CT\n(1,633)", "Brain MRA\n(1,908)", "Dental CBCT\n(521)", "BACE-1\n(1,513)", "Lipo.\n(4,200)", "ESOL\n(1,128)"]
-    rows = [
-        "Single Model",
-        "TempScale / GBDT",
-        "MC-Dropout (T=20)",
-        "Evidential / Hetero",
-        "Deep Ens. (K=6)",
-        "Entropy / RF",
-        "Split Conformal",
-        "ProofSci4D (Ours)",
+    fig = plt.figure(figsize=(W_JBHI, 4.45), dpi=300, facecolor="white")
+    # Reserve top 10% for aligned panel headers & bottom 22% strictly for colorbar + legend (ZERO overlap!)
+    gs_main = gridspec.GridSpec(
+        1, 2, width_ratios=[1.12, 1.0], wspace=0.34,
+        left=0.145, right=0.975, top=0.845, bottom=0.235,
+    )
+    fig.text(0.025, 0.945, "a   Matched coverage: errors among top-k", fontsize=8.4, fontweight="bold", color=C_DARK)
+    fig.text(0.575, 0.945, "b   Risk ranking quality (AURC)", fontsize=8.4, fontweight="bold", color=C_DARK)
+
+    # -------------------------------------------------------------------------
+    # PANEL A: Matched-Coverage Errors Among Top-k (2 clean sub-blocks: Imaging & Molecular)
+    # -------------------------------------------------------------------------
+    gsA = gridspec.GridSpecFromSubplotSpec(2, 1, subplot_spec=gs_main[0, 0], height_ratios=[1, 1], hspace=0.30)
+
+    # Sub-block A1: 3D Imaging (Lung CT k=78, Brain Vessel k=69)
+    axA1 = fig.add_subplot(gsA[0, 0])
+    img_keys = [
+        ("Single_2D_CNN", "CNN"),
+        ("Temp_Scaling", "Temp. scaling"),
+        ("MC_Dropout", "MC dropout"),
+        ("Evidential_DL", "Evidential"),
+        ("Deep_Ensemble_K6", "Ensemble"),
+        ("Entropy_Abstention", "Entropy"),
+        ("Split_Conformal", "Conformal"),
+        ("ProofSci4D", "ProofSci4D"),
     ]
-    mat = np.array(
-        [
-            [nod["Single_2D_CNN"]["fcr"] * 100, ves["Single_2D_CNN"]["fcr"] * 100, pn_single, bac["Single_MLP"]["fcr"] * 100, lip["Single_MLP"]["fcr"] * 100, eso["Single_MLP"]["fcr"] * 100],
-            [nod["Temp_Scaling"]["fcr"] * 100, ves["Temp_Scaling"]["fcr"] * 100, d3_cvae, bac["HistGBDT"]["fcr"] * 100, lip["HistGBDT"]["fcr"] * 100, eso["HistGBDT"]["fcr"] * 100],
-            [nod["MC_Dropout"]["fcr"] * 100, ves["MC_Dropout"]["fcr"] * 100, pn_mc, bac["MC_Dropout"]["fcr"] * 100, lip["MC_Dropout"]["fcr"] * 100, eso["MC_Dropout"]["fcr"] * 100],
-            [nod["Evidential_DL"]["fcr"] * 100, ves["Evidential_DL"]["fcr"] * 100, pn_het, bac["Evidential_DER"]["fcr"] * 100, lip["Evidential_DER"]["fcr"] * 100, eso["Evidential_DER"]["fcr"] * 100],
-            [nod["Deep_Ensemble_K6"]["fcr"] * 100, ves["Deep_Ensemble_K6"]["fcr"] * 100, d3_ens, bac["Deep_Ensemble_K6"]["fcr"] * 100, lip["Deep_Ensemble_K6"]["fcr"] * 100, eso["Deep_Ensemble_K6"]["fcr"] * 100],
-            [nod["Entropy_Abstention"]["fcr"] * 100, ves["Entropy_Abstention"]["fcr"] * 100, np.nan, bac["Random_Forest"]["fcr"] * 100, lip["Random_Forest"]["fcr"] * 100, eso["Random_Forest"]["fcr"] * 100],
-            [nod["Split_Conformal"]["fcr"] * 100, ves["Split_Conformal"]["fcr"] * 100, pn_scp, bac["Split_Conformal"]["fcr"] * 100, lip["Split_Conformal"]["fcr"] * 100, eso["Split_Conformal"]["fcr"] * 100],
-            [nod["ProofSci4D"]["fcr"] * 100, ves["ProofSci4D"]["fcr"] * 100, pn_v3, bac["ProofSci4D"]["fcr"] * 100, lip["ProofSci4D"]["fcr"] * 100, eso["ProofSci4D"]["fcr"] * 100],
-        ],
-        dtype=float,
-    )
-    pmat = np.array(
-        [
-            [nod["Single_2D_CNN"]["mcnemar_p_vs_ours"], ves["Single_2D_CNN"]["mcnemar_p_vs_ours"], 1e-20, bac["Single_MLP"]["mcnemar_p_vs_ours"], lip["Single_MLP"]["mcnemar_p_vs_ours"], eso["Single_MLP"]["mcnemar_p_vs_ours"]],
-            [nod["Temp_Scaling"]["mcnemar_p_vs_ours"], ves["Temp_Scaling"]["mcnemar_p_vs_ours"], 2.91e-11, bac["HistGBDT"]["mcnemar_p_vs_ours"], lip["HistGBDT"]["mcnemar_p_vs_ours"], eso["HistGBDT"]["mcnemar_p_vs_ours"]],
-            [nod["MC_Dropout"]["mcnemar_p_vs_ours"], ves["MC_Dropout"]["mcnemar_p_vs_ours"], 1.73e-18, bac["MC_Dropout"]["mcnemar_p_vs_ours"], lip["MC_Dropout"]["mcnemar_p_vs_ours"], eso["MC_Dropout"]["mcnemar_p_vs_ours"]],
-            [nod["Evidential_DL"]["mcnemar_p_vs_ours"], ves["Evidential_DL"]["mcnemar_p_vs_ours"], 0.04, bac["Evidential_DER"]["mcnemar_p_vs_ours"], lip["Evidential_DER"]["mcnemar_p_vs_ours"], eso["Evidential_DER"]["mcnemar_p_vs_ours"]],
-            [nod["Deep_Ensemble_K6"]["mcnemar_p_vs_ours"], ves["Deep_Ensemble_K6"]["mcnemar_p_vs_ours"], 2.33e-10, bac["Deep_Ensemble_K6"]["mcnemar_p_vs_ours"], lip["Deep_Ensemble_K6"]["mcnemar_p_vs_ours"], eso["Deep_Ensemble_K6"]["mcnemar_p_vs_ours"]],
-            [nod["Entropy_Abstention"]["mcnemar_p_vs_ours"], ves["Entropy_Abstention"]["mcnemar_p_vs_ours"], 1.0, bac["Random_Forest"]["mcnemar_p_vs_ours"], lip["Random_Forest"]["mcnemar_p_vs_ours"], eso["Random_Forest"]["mcnemar_p_vs_ours"]],
-            [nod["Split_Conformal"]["mcnemar_p_vs_ours"], ves["Split_Conformal"]["mcnemar_p_vs_ours"], 0.25, bac["Split_Conformal"]["mcnemar_p_vs_ours"], lip["Split_Conformal"]["mcnemar_p_vs_ours"], eso["Split_Conformal"]["mcnemar_p_vs_ours"]],
-            [1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
-        ],
-        dtype=float,
-    )
-    cmap = LinearSegmentedColormap.from_list("fcr", ["#0F766E", "#5EEAD4", "#FEF9C3", "#FDBA74", "#EF4444", "#991B1B"])
-    cmap.set_bad("#F1F5F9")
-    im = axA.imshow(np.clip(mat, 0, 22), cmap=cmap, aspect="auto", vmin=0, vmax=22)
-    axA.set_xticks(np.arange(-0.5, 6, 1), minor=True)
-    axA.set_yticks(np.arange(-0.5, 8, 1), minor=True)
-    axA.grid(which="minor", color="white", lw=1.4)
-    axA.tick_params(which="minor", bottom=False, left=False)
+    k_nod, k_ves = master["NoduleMNIST3D"]["k_star"], master["VesselMNIST3D"]["k_star"]
+    img_err = np.array([[nod[k]["wrong_at_matched_cov"], ves[k]["wrong_at_matched_cov"]] for k, _ in img_keys])
+    img_fcr = np.array([[nod[k]["fcr_at_matched_cov"] * 100.0, ves[k]["fcr_at_matched_cov"] * 100.0] for k, _ in img_keys])
+
+    im1 = axA1.imshow(np.clip(img_fcr, 0, 10.5), cmap=cmap_soft, aspect="auto", vmin=0, vmax=10.5)
+    axA1.set_xticks(np.arange(-0.5, 2, 1), minor=True)
+    axA1.set_yticks(np.arange(-0.5, 8, 1), minor=True)
+    axA1.grid(which="minor", color="white", lw=1.4)
+    axA1.tick_params(which="minor", bottom=False, left=False)
     for r in range(8):
-        for c in range(6):
-            v = mat[r, c]
-            if np.isnan(v):
-                axA.text(c, r, "—", ha="center", va="center", fontsize=7.5, color="#94A3B8")
-                continue
-            st = _stars(pmat[r, c]) if r < 7 else ""
-            txt = f"{v:.1f}%{st}" if r < 7 else f"{v:.2f}%"
-            tc = "white" if (v >= 14.0 or v <= 2.3) else C_DARK
-            axA.text(c, r, txt, ha="center", va="center", fontsize=7.1, fontweight="bold" if r == 7 else "normal", color=tc)
-    axA.add_patch(plt.Rectangle((-0.48, 6.52), 5.96, 0.96, fill=False, edgecolor=C_DARK, lw=1.7, zorder=5))
-    axA.set_xticks(range(6))
-    axA.set_xticklabels(cols, fontsize=7.2, fontweight="bold")
-    axA.set_yticks(range(8))
-    axA.set_yticklabels(rows, fontsize=7.2)
-    axA.get_yticklabels()[-1].set_fontweight("bold")
-    axA.get_yticklabels()[-1].set_color(C_OURS)
-    axA.set_title("A   8-Method SOTA Certified FCR (%) Across 6 Real Cohorts (McNemar vs. Ours: *p<.05, **p<.01, ***p<.001)", loc="left", fontsize=8.0, pad=6)
-    cbar = fig.colorbar(im, ax=axA, fraction=0.022, pad=0.015)
-    cbar.set_label("FCR (%)", fontsize=7.2)
-    cbar.ax.tick_params(labelsize=7.0)
+        for c in range(2):
+            val = img_err[r, c]
+            col_min = img_err[:, c].min()
+            tc = "white" if img_fcr[r, c] >= 7.5 else C_DARK
+            axA1.text(c, r, f"{val}", ha="center", va="center", fontsize=7.2, fontweight="bold" if (val == col_min or r == 7) else "normal", color=tc)
+            if val == col_min:
+                axA1.add_patch(plt.Rectangle((c - 0.47, r - 0.46), 0.94, 0.92, fill=False, edgecolor=COL_OURS, lw=1.3, zorder=5))
+    axA1.set_xticks([0, 1])
+    axA1.set_xticklabels([f"Lung CT\n(k={k_nod})", f"Brain vessel\n(k={k_ves})"], fontsize=7.2, fontweight="bold")
+    axA1.xaxis.tick_top()
+    axA1.set_yticks(range(8))
+    axA1.set_yticklabels([lbl for _, lbl in img_keys], fontsize=7.0)
+    axA1.get_yticklabels()[-1].set_fontweight("bold")
+    axA1.get_yticklabels()[-1].set_color(COL_OURS)
+    for sp in axA1.spines.values():
+        sp.set_visible(False)
 
-    # --- Panel B (Bottom-Left): Brain MRA Risk-Coverage Curves ---
-    axB = fig.add_subplot(gs[1, 0])
-    # Shift axB slightly left so it uses left margin cleanly
-    posB = axB.get_position()
-    axB.set_position([0.08, posB.y0, 0.37, posB.height])
+    # Sub-block A2: Molecular AIDD (BACE-1 k=225, Lipo k=595, ESOL k=103)
+    axA2 = fig.add_subplot(gsA[1, 0])
+    mol_keys = [
+        ("Random_Forest", "Random forest"),
+        ("HistGBDT", "HistGBDT"),
+        ("Single_MLP", "MLP"),
+        ("MC_Dropout", "MC dropout"),
+        ("Evidential_DER", "Evidential"),
+        ("Deep_Ensemble_K6", "Ensemble"),
+        ("Split_Conformal", "Conformal"),
+        ("ProofSci4D", "ProofSci4D"),
+    ]
+    k_bac, k_lip, k_eso = master["BACE1"]["k_star"], master["Lipophilicity"]["k_star"], master["ESOL"]["k_star"]
+    mol_err = np.array([[bac[k]["wrong_at_matched_cov"], lip[k]["wrong_at_matched_cov"], eso[k]["wrong_at_matched_cov"]] for k, _ in mol_keys])
+    mol_fcr = np.array([[bac[k]["fcr_at_matched_cov"] * 100.0, lip[k]["fcr_at_matched_cov"] * 100.0, eso[k]["fcr_at_matched_cov"] * 100.0] for k, _ in mol_keys])
 
-    for key, lbl, col, ls, lw in [
-        ("Single_2D_CNN", "Single 2D-CNN", C_SLATE, "--", 1.2),
-        ("MC_Dropout", "MC-Dropout", C_RED, "-.", 1.3),
-        ("Evidential_DL", "Evidential DL", C_VIOLET, ":", 1.5),
-        ("Deep_Ensemble_K6", "Deep Ens. (K=6)", C_AMBER, "-", 1.4),
-        ("ProofSci4D", "ProofSci4D (Ours)", C_OURS, "-", 2.1),
-    ]:
-        d = ves[key]
-        axB.plot(np.array(d["rc_cov"]) * 100, np.array(d["rc_risk"]) * 100, label=lbl, color=col, ls=ls, lw=lw, marker="o" if key == "ProofSci4D" else None, ms=3.0)
-    axB.scatter([ves["ProofSci4D"]["coverage"] * 100], [0.0], s=48, color=C_OURS, edgecolors="white", lw=1.0, zorder=6)
-    axB.annotate(
-        "0.00% (0/69)\nBest AURC 0.0604",
-        xy=(ves["ProofSci4D"]["coverage"] * 100, 0.2),
-        xytext=(43, 1.0),
-        fontsize=7.0,
-        fontweight="bold",
-        color=C_OURS,
-        bbox=dict(boxstyle="round,pad=0.2", fc="white", ec=C_OURS, lw=0.7),
-        arrowprops=dict(arrowstyle="->", color=C_OURS, lw=0.9),
-    )
-    axB.set_title("B   Brain MRA Risk–Coverage (N=1,908)", loc="left", fontsize=8.0, pad=5)
-    axB.set_xlabel("Coverage (%)", fontsize=7.5)
-    axB.set_ylabel("Selective Error (%)", fontsize=7.5)
-    axB.set_xlim(8, 102)
-    axB.set_ylim(-1.2, 27)
-    axB.grid(True, ls=":", alpha=0.5)
+    axA2.imshow(np.clip(mol_fcr, 0, 10.5), cmap=cmap_soft, aspect="auto", vmin=0, vmax=10.5)
+    axA2.set_xticks(np.arange(-0.5, 3, 1), minor=True)
+    axA2.set_yticks(np.arange(-0.5, 8, 1), minor=True)
+    axA2.grid(which="minor", color="white", lw=1.4)
+    axA2.tick_params(which="minor", bottom=False, left=False)
+    for r in range(8):
+        for c in range(3):
+            val = mol_err[r, c]
+            col_min = mol_err[:, c].min()
+            tc = "white" if mol_fcr[r, c] >= 7.5 else C_DARK
+            axA2.text(c, r, f"{val}", ha="center", va="center", fontsize=7.2, fontweight="bold" if (val == col_min or r == 7) else "normal", color=tc)
+            if val == col_min:
+                axA2.add_patch(plt.Rectangle((c - 0.47, r - 0.46), 0.94, 0.92, fill=False, edgecolor=COL_OURS, lw=1.3, zorder=5))
+    axA2.set_xticks([0, 1, 2])
+    axA2.set_xticklabels([f"BACE-1\n(k={k_bac})", f"Lipo.\n(k={k_lip})", f"ESOL\n(k={k_eso})"], fontsize=7.2, fontweight="bold")
+    axA2.xaxis.tick_top()
+    axA2.set_yticks(range(8))
+    axA2.set_yticklabels([lbl for _, lbl in mol_keys], fontsize=7.0)
+    axA2.get_yticklabels()[-1].set_fontweight("bold")
+    axA2.get_yticklabels()[-1].set_color(COL_OURS)
+    for sp in axA2.spines.values():
+        sp.set_visible(False)
+
+    # -------------------------------------------------------------------------
+    # PANEL B: Risk Ranking (AURC with 95% Bootstrap CIs — ZERO internal legend!)
+    # -------------------------------------------------------------------------
+    axB = fig.add_subplot(gs_main[0, 1])
+    tasks = [
+        ("Lung CT", nod),
+        ("Brain vessel", ves),
+        ("BACE-1", bac),
+        ("Lipophilicity", lip),
+        ("ESOL", eso),
+    ]
+    y_base = np.arange(len(tasks))
+    for i, (tname, md) in enumerate(tasks):
+        if i % 2 == 0:
+            axB.axhspan(i - 0.44, i + 0.44, color="#F8FAFC", zorder=0)
+        # 1. Deep Ensemble (K=6)
+        de = md["Deep_Ensemble_K6"]
+        # 2. ProofSci4D (Ours)
+        pr = md["ProofSci4D"]
+        # 3. Best alternative comparator (excluding ProofSci4D & Deep Ensemble)
+        alts = [v for k, v in md.items() if k not in {"ProofSci4D", "Deep_Ensemble_K6"}]
+        best_alt = min(alts, key=lambda d: d["aurc"])
+
+        # Plot with clean vertical offsets
+        for off, d, col, mk, sz in [
+            (-0.18, de, COL_ENS, "o", 4.5),
+            (0.00, pr, COL_OURS, "D", 5.0),
+            (+0.18, best_alt, COL_BEST, "^", 4.8),
+        ]:
+            x = d["aurc"]
+            lo = x - d["aurc_ci_lo"]
+            hi = d["aurc_ci_hi"] - x
+            axB.errorbar(
+                x, i + off, xerr=[[lo], [hi]],
+                fmt=mk, color=col, ecolor=col, elinewidth=1.2, capsize=2.2, ms=sz, zorder=4,
+            )
+
+    axB.set_yticks(y_base)
+    axB.set_yticklabels([t[0] for t in tasks], fontsize=7.5, fontweight="bold", color=C_DARK)
+    axB.invert_yaxis()
+    axB.set_xlim(0.0, 0.16)
+    axB.set_xticks([0.00, 0.04, 0.08, 0.12, 0.16])
+    axB.set_xlabel("AURC (lower is better, 95% bootstrap CI)", fontsize=7.5)
+    axB.grid(axis="x", color=COL_GRID, ls=":", lw=0.8)
     axB.spines["top"].set_visible(False)
     axB.spines["right"].set_visible(False)
-    axB.legend(loc="upper left", frameon=True, framealpha=0.92, edgecolor="#CBD5E1", fontsize=6.9, handlelength=1.8, labelspacing=0.25)
 
-    # --- Panel C (Bottom-Right): 7-Benchmark Cross-Domain Dumbbell ---
-    axC = fig.add_subplot(gs[1, 1])
-    posC = axC.get_position()
-    axC.set_position([0.60, posC.y0, 0.37, posC.height])
+    # -------------------------------------------------------------------------
+    # UNIFIED BOTTOM BAR (BELOW BOTH PANELS — ZERO OCCLUSION!)
+    # -------------------------------------------------------------------------
+    # Left: Compact horizontal colorbar for Panel A
+    cax = fig.add_axes([0.145, 0.088, 0.28, 0.024])
+    cb = fig.colorbar(im1, cax=cax, orientation="horizontal")
+    cb.set_ticks([0, 5, 10])
+    cb.set_ticklabels(["0%", "5%", "10%+"])
+    cb.ax.tick_params(labelsize=6.9, pad=2)
+    cb.set_label("Cell color: conditional error (FCR)", fontsize=7.0, labelpad=3)
 
-    brows = [
-        ("3D PDB SBDD", sbdd["naive_K6_ensemble"]["fcr"] * 100, sbdd["proofsci4d_v3_guarded"]["fcr"] * 100, "-78%"),
-        ("BACE-1 AIDD", bac["Deep_Ensemble_K6"]["fcr"] * 100, bac["ProofSci4D"]["fcr"] * 100, "-64%"),
-        ("Lipophilicity", lip["Deep_Ensemble_K6"]["fcr"] * 100, lip["ProofSci4D"]["fcr"] * 100, "-87%"),
-        ("Dental CBCT", d3_ens, 0.00, "-100%"),
-        ("ESOL AIDD", eso["Deep_Ensemble_K6"]["fcr"] * 100, eso["ProofSci4D"]["fcr"] * 100, "-71%"),
-        ("Brain MRA", ves["Deep_Ensemble_K6"]["fcr"] * 100, ves["ProofSci4D"]["fcr"] * 100, "-100%"),
-        ("Lung 3D CT", nod["Deep_Ensemble_K6"]["fcr"] * 100, nod["ProofSci4D"]["fcr"] * 100, "-76%"),
+    # Right: Clean unified legend for Panel A outline + Panel B markers
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    handles = [
+        Patch(facecolor="white", edgecolor=COL_OURS, lw=1.3, label="Min errors (tie incl.)"),
+        Line2D([0], [0], marker="o", color=COL_ENS, lw=1.2, ms=4.5, label="Deep Ensemble (K=6)"),
+        Line2D([0], [0], marker="D", color=COL_OURS, lw=1.2, ms=4.8, label="ProofSci4D (Ours)"),
+        Line2D([0], [0], marker="^", color=COL_BEST, lw=1.2, ms=4.8, label="Best comparator"),
     ]
-    for i, (bn, bf, vf, pct) in enumerate(brows):
-        if i % 2 == 0:
-            axC.axhspan(i - 0.42, i + 0.42, color="#F8FAFC", zorder=0)
-        axC.annotate("", xy=(vf + 0.8, i), xytext=(bf - 0.8, i), arrowprops=dict(arrowstyle="-|>,head_length=0.35,head_width=0.18", color="#94A3B8", lw=1.3), zorder=2)
-        axC.scatter([bf], [i], s=42, color=C_RED, edgecolors="white", lw=0.7, zorder=4, label="Deep Ens." if i == 0 else None)
-        axC.scatter([vf], [i], s=48, color=C_OURS, marker="D", edgecolors="white", lw=0.7, zorder=5, label="ProofSci4D" if i == 0 else None)
-        axC.text(bf + 1.2, i, f"{bf:.1f}%$\\rightarrow${vf:.1f}% ({pct})", va="center", ha="left", fontsize=7.0, fontweight="semibold", color=C_DARK)
-
-    axC.set_yticks(range(len(brows)))
-    axC.set_yticklabels([r[0] for r in brows], fontsize=7.2, fontweight="bold")
-    axC.invert_yaxis()
-    axC.set_xlabel("Certified FCR (%)", fontsize=7.5)
-    axC.set_xlim(-2.5, 65)
-    axC.grid(axis="x", ls=":", alpha=0.5)
-    axC.spines["top"].set_visible(False)
-    axC.spines["right"].set_visible(False)
-    axC.set_title("C   7-Cohort FCR Drop (N=11,911)", loc="left", fontsize=8.0, pad=5)
-    axC.legend(loc="lower right", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=7.0, handletextpad=0.3)
+    fig.legend(
+        handles=handles,
+        loc="lower right",
+        bbox_to_anchor=(0.98, 0.015),
+        ncol=2,
+        frameon=False,
+        fontsize=7.0,
+        handletextpad=0.5,
+        columnspacing=1.1,
+    )
 
     fig.savefig(res_dir / "fig_jbhi_fig2_sota_atlas.pdf", dpi=300)
     fig.savefig(res_dir / "fig_jbhi_fig2_sota_atlas.png", dpi=300)
     plt.close(fig)
-    print("Saved fig_jbhi_fig2_sota_atlas.{pdf,png}")
+    print("Saved clean minimalist fig_jbhi_fig2_sota_atlas.{pdf,png}")
 
 
 # =============================================================================

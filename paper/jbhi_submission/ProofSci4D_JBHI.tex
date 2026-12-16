@@ -203,8 +203,8 @@ To verify domain- and model-independent universality across organs, modalities, 
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.94\textwidth]{../../results/v2_tf3/fig_jbhi_fig2_sota_atlas.pdf}
-\caption{\textbf{Universal 8-Method SOTA Benchmark Across 7 Real Biomedical Cohorts ($N=11{,}911$).} (\textbf{A}) Master 8-method $\times$ 6-benchmark certified FCR (\%) heatmap calibrated strictly on held-out validation/internal folds, annotated with exact two-sided McNemar stars vs.\ ProofSci4D. (\textbf{B}) Real selective Risk--Coverage curves on 3D Brain MRA (\texttt{VesselMNIST3D}, $N=1{,}908$; best AURC 0.0604, 0.00\% FCR). (\textbf{C}) Master 7-cohort dumbbell summary showing 64\%--100\% FCR elimination.}
+\includegraphics[width=0.96\textwidth]{../../results/v2_tf3/fig_jbhi_fig2_sota_atlas.pdf}
+\caption{\textbf{Matched-coverage error counts and risk-ranking quality (AURC) across five real biomedical benchmarks.} (\textbf{a}) Exact number of errors among the top-$k$ highest-confidence predictions at identical matched coverage for all eight SOTA methods; soft single-hue shading encodes conditional error (FCR \%) and teal frames mark the column minimum (ties included). (\textbf{b}) AURC point estimates with 95\% bootstrap confidence intervals comparing Deep Ensemble ($K=6$), ProofSci4D, and the strongest alternative comparator per task. All legends and colorbars are placed cleanly beneath the panels with zero occlusion.}
 \label{fig:v2_tf3}
 \end{figure*}
 
