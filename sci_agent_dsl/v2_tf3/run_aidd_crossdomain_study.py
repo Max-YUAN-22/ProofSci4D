@@ -255,7 +255,23 @@ def main() -> None:
         K=6,
     )
 
-    out = {"bace1": res_bace, "lipophilicity": res_lipo}
+    # 3. Load ESOL (Delaney wet-lab aqueous solubility; oral drug solubility threshold logS >= -4.0)
+    esol_rows: List[Tuple[str, float, int]] = []
+    with (data_dir / "delaney-processed.csv").open("r", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            val = float(row["measured log solubility in mols per litre"])
+            esol_rows.append((row["smiles"].strip(), val, 1 if val >= -4.0 else 0))
+
+    res_esol = evaluate_aidd_dataset(
+        name="MoleculeNet_ESOL",
+        rows=esol_rows,
+        threshold=-4.0,
+        margin_thresh=1.0,
+        support_quantile=0.70,
+        K=6,
+    )
+
+    out = {"bace1": res_bace, "lipophilicity": res_lipo, "esol": res_esol}
     out_path = res_dir / "aidd_crossdomain_validation.json"
     out_path.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print("Study 7 (Cross-Domain AIDD Validation) complete!")

@@ -1,0 +1,74 @@
+{
+  "n_unseen": 521,
+  "elapsed_s": 407.38,
+  "models": {
+    "PointNet_Crown2Root": {
+      "chamfer_mean": 1.8615792622676461,
+      "chamfer_sd": 0.022988536054164947,
+      "rel_mean": 0.7685107582091204,
+      "rel_sd": 0.0584034414234654,
+      "fcr_mean": 0.23148924179087965,
+      "fcr_sd": 0.058403441423465416,
+      "cov_mean": 1.0
+    },
+    "PointNet_MCDropout_12": {
+      "chamfer_mean": 1.8615792622676461,
+      "chamfer_sd": 0.022988536054164947,
+      "rel_mean": 0.8279700885466816,
+      "rel_sd": 0.06364034074998777,
+      "fcr_mean": 0.1720299114533183,
+      "fcr_sd": 0.06364034074998778,
+      "cov_mean": 0.733554989756303
+    },
+    "PointNet_HeteroNLL_12": {
+      "chamfer_mean": 1.8326534793134677,
+      "chamfer_sd": 0.024728651814664673,
+      "rel_mean": 0.9213656931303991,
+      "rel_sd": 0.048158381901604985,
+      "fcr_mean": 0.07863430686960098,
+      "fcr_sd": 0.04815838190160499,
+      "cov_mean": 0.4298483685486185
+    },
+    "Split_Conformal_3D": {
+      "chamfer_mean": 1.8615792622676461,
+      "chamfer_sd": 0.022988536054164947,
+      "rel_mean": 0.9258110516934046,
+      "rel_sd": 0.05208047353144601,
+      "fcr_mean": 0.07418894830659536,
+      "fcr_sd": 0.052080473531446014,
+      "cov_mean": 0.18492147208163678
+    },
+    "ProofSci4D_V2_on_PointNet": {
+      "chamfer_mean": 1.8615792622676461,
+      "chamfer_sd": 0.022988536054164947,
+      "rel_mean": 0.9492252370055574,
+      "rel_sd": 0.028820670118307103,
+      "fcr_mean": 0.050774762994442627,
+      "fcr_sd": 0.02882067011830712,
+      "cov_mean": 0.20187404601166045
+    }
+  },
+  "pooled_counts": {
+    "PointNet_MCDropout_12": {
+      "unanimous": 382,
+      "wrong": 65,
+      "fcr": 0.17015706806282724
+    },
+    "PointNet_HeteroNLL_12": {
+      "unanimous": 224,
+      "wrong": 18,
+      "fcr": 0.08035714285714286
+    },
+    "Split_Conformal_3D": {
+      "certified": 96,
+      "wrong": 6,
+      "fcr": 0.0625
+    },
+    "ProofSci4D_V2_on_PointNet": {
+      "certified": 105,
+      "wrong": 5,
+      "fcr": 0.047619047619047616,
+      "mcnemar_p_vs_mc": 1.734723475976807e-18
+    }
+  }
+}

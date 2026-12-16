@@ -288,5 +288,150 @@
         ]
       }
     }
+  },
+  "esol": {
+    "dataset": "MoleculeNet_ESOL",
+    "n_valid_molecules": 1128,
+    "K": 6,
+    "modes": {
+      "leave_one_molecule_out": {
+        "n_molecules": 1128,
+        "nn1_error_rate": 0.10372340425531915,
+        "naive_consensus": {
+          "unanimous": 736,
+          "coverage": 0.6524822695035462,
+          "wrong": 16,
+          "fcr": 0.021739130434782608,
+          "overall_error": 0.014184397163120567
+        },
+        "proofsci4d_v2_guarded": {
+          "margin_thresh": 1.0,
+          "dist_thresh": 0.7237701052000491,
+          "certified": 378,
+          "coverage": 0.3351063829787234,
+          "wrong": 0,
+          "fcr": 0.0,
+          "overall_error": 0.0,
+          "mcnemar_vs_naive": {
+            "n01": 0,
+            "n10": 16,
+            "p_two_sided": 3.0517578125e-05
+          }
+        },
+        "voi_pareto": [
+          {
+            "query_fraction": 0.0,
+            "queries": 0,
+            "voi_remaining_wrong": 16,
+            "voi_overall_error": 0.021739130434782608,
+            "random_overall_error": 0.021739130434782608
+          },
+          {
+            "query_fraction": 0.1,
+            "queries": 74,
+            "voi_remaining_wrong": 7,
+            "voi_overall_error": 0.009510869565217392,
+            "random_overall_error": 0.01967391304347826
+          },
+          {
+            "query_fraction": 0.2,
+            "queries": 147,
+            "voi_remaining_wrong": 1,
+            "voi_overall_error": 0.001358695652173913,
+            "random_overall_error": 0.017595108695652173
+          },
+          {
+            "query_fraction": 0.3,
+            "queries": 221,
+            "voi_remaining_wrong": 0,
+            "voi_overall_error": 0.0,
+            "random_overall_error": 0.015040760869565217
+          },
+          {
+            "query_fraction": 0.4,
+            "queries": 294,
+            "voi_remaining_wrong": 0,
+            "voi_overall_error": 0.0,
+            "random_overall_error": 0.01313858695652174
+          },
+          {
+            "query_fraction": 0.5,
+            "queries": 368,
+            "voi_remaining_wrong": 0,
+            "voi_overall_error": 0.0,
+            "random_overall_error": 0.011046195652173914
+          }
+        ]
+      },
+      "leave_same_scaffold_out": {
+        "n_molecules": 1128,
+        "nn1_error_rate": 0.12588652482269502,
+        "naive_consensus": {
+          "unanimous": 709,
+          "coverage": 0.6285460992907801,
+          "wrong": 19,
+          "fcr": 0.02679830747531735,
+          "overall_error": 0.016843971631205674
+        },
+        "proofsci4d_v2_guarded": {
+          "margin_thresh": 1.0,
+          "dist_thresh": 0.9854993823931404,
+          "certified": 321,
+          "coverage": 0.2845744680851064,
+          "wrong": 0,
+          "fcr": 0.0,
+          "overall_error": 0.0,
+          "mcnemar_vs_naive": {
+            "n01": 0,
+            "n10": 19,
+            "p_two_sided": 3.814697265625e-06
+          }
+        },
+        "voi_pareto": [
+          {
+            "query_fraction": 0.0,
+            "queries": 0,
+            "voi_remaining_wrong": 19,
+            "voi_overall_error": 0.02679830747531735,
+            "random_overall_error": 0.02679830747531735
+          },
+          {
+            "query_fraction": 0.1,
+            "queries": 71,
+            "voi_remaining_wrong": 8,
+            "voi_overall_error": 0.011283497884344146,
+            "random_overall_error": 0.024160789844851902
+          },
+          {
+            "query_fraction": 0.2,
+            "queries": 142,
+            "voi_remaining_wrong": 3,
+            "voi_overall_error": 0.004231311706629055,
+            "random_overall_error": 0.021325811001410438
+          },
+          {
+            "query_fraction": 0.3,
+            "queries": 213,
+            "voi_remaining_wrong": 1,
+            "voi_overall_error": 0.0014104372355430183,
+            "random_overall_error": 0.01854724964739069
+          },
+          {
+            "query_fraction": 0.4,
+            "queries": 284,
+            "voi_remaining_wrong": 0,
+            "voi_overall_error": 0.0,
+            "random_overall_error": 0.016445698166431592
+          },
+          {
+            "query_fraction": 0.5,
+            "queries": 354,
+            "voi_remaining_wrong": 0,
+            "voi_overall_error": 0.0,
+            "random_overall_error": 0.01320169252468265
+          }
+        ]
+      }
+    }
   }
 }
